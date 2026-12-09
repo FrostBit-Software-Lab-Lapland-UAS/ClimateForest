@@ -1,0 +1,4 @@
+{
+  "apiBase": "https://api.example.com/terrain-viewer",
+  "modelsBase": "https://assets.example.com/terrain-viewer"
+}

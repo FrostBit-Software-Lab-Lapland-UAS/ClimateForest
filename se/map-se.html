@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- build: map-se 2 (2026-12-09) -->
+<!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
+<title>Regional view (Sweden)</title>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "three": "https://esm.sh/three@0.160.0",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.15.19?deps=react@18.3.1,react-dom@18.3.1,three@0.160.0",
+    "@react-three/drei": "https://esm.sh/@react-three/drei@9.99.7?deps=react@18.3.1,react-dom@18.3.1,three@0.160.0,@react-three/fiber@8.15.19"
+  }
+}
+</script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body, #root { width: 100%; height: 100%; overflow: hidden; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f172a; }
+  .panel { background: rgba(255,255,255,.9); backdrop-filter: blur(8px); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); border: 1px solid #e2e8f0; }
+  .btn { width: 100%; text-align: left; padding: 6px 10px; border-radius: 8px; border: none; background: transparent; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: #f1f5f9; }
+  .btn.active { background: #1e293b; color: #fff; }
+  .btn.active .sub { color: #cbd5e1; }
+  .sub { font-size: 10px; color: #94a3b8; }
+  .name { font-weight: 600; font-size: 13px; }
+  input[type=text] { padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .coord { flex: 1; min-width: 0; width: 100%; }
+  .go { width: 100%; margin-top: 6px; padding: 5px 0; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .go:hover { background: #1d4ed8; }
+  .sect { border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+  .lbl { font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+  .stat { font-size: 11px; color: #64748b; line-height: 1.5; }
+  .stat b { color: #334155; }
+  .warn { color: #d97706; }
+  .fetching { color: #2563eb; }
+  input[type=range] { width: 100%; accent-color: #2563eb; }
+  .chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; margin-top: 8px; cursor: pointer; }
+  #hud { position: absolute; bottom: 16px; right: 16px; font-size: 11px; color: #475569; background: rgba(255,255,255,.8); border-radius: 8px; padding: 6px 12px; border: 1px solid #e2e8f0; }
+  #loader { position: absolute; bottom: 16px; left: 16px; padding: 8px 16px; font-size: 13px; color: #334155; }
+  /* Touch devices: the WebGL canvas must own all touch gestures. */
+  canvas { touch-action: none; }
+  /* Docked tabbed window (v14.6): tabs select content, fold collapses to
+     the tab bar — the whole UI tucks away (phone friendly). */
+  .dock { padding: 0; max-width: calc(100vw - 24px); }
+  .dock-head { display: flex; align-items: flex-start; gap: 6px; padding: 6px 6px 0 6px; }
+  .dock-tabs { display: flex; gap: 2px; flex: 1; flex-wrap: wrap; }
+  .dock-tab { border: none; background: none; padding: 5px 10px; font-size: 12px; font-weight: 700; color: #64748b; border-radius: 7px; cursor: pointer; }
+  .dock-tab:hover { color: #334155; background: #f1f5f9; }
+  .dock-tab.active { color: #2563eb; background: #eff6ff; }
+  .dock-fold { width: 26px; height: 26px; border: 1px solid #e2e8f0; background: #fff; border-radius: 7px; font-size: 13px; font-weight: 700; color: #475569; cursor: pointer; flex: none; margin-bottom: 5px; }
+  .dock-extra { flex: none; margin: 0 2px 5px 0; }
+  .dock-body { padding: 12px 14px 14px 14px; border-top: 1px solid #e2e8f0; max-height: min(70vh, 640px); overflow-y: auto; }
+  body.dark .dock-tab { color: #94a3b8; }
+  body.dark .dock-tab:hover { color: #cbd5e1; background: #1e293b; }
+  body.dark .dock-tab.active { color: #60a5fa; background: rgba(37,99,235,.18); }
+  body.dark .dock-fold { background: rgba(15,23,42,.92); border-color: #334155; color: #cbd5e1; }
+  body.dark .dock-body { border-top-color: #334155; }
+  /* Responsive (c19/v14.6): the dock fills the width on phones. */
+  @media (max-width: 640px), (max-height: 480px) {
+    .dock { width: calc(100vw - 24px) !important; }
+    .dock-body { max-height: 56vh; }
+    #hud { display: none; }
+  }
+  /* Dark theme (c22): shared with index.html via the same tcs_theme
+     localStorage key, so the choice applies globally. */
+  body.dark { background: #020617; }
+  body.dark .panel { background: rgba(15,23,42,.92) !important; border-color: #334155 !important; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+  body.dark .sub { color: #64748b; }
+  body.dark .stat { color: #94a3b8; }
+  body.dark .stat b { color: #e2e8f0 !important; }
+  body.dark .lbl { color: #cbd5e1; }
+  body.dark .chk { color: #cbd5e1; }
+  body.dark #hud { background: rgba(15,23,42,.85); color: #94a3b8; border-color: #334155; }
+  body.dark input[type=text] { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+  body.dark .go { background: #3b82f6; }
+  body.dark .go:hover { background: #2563eb; }
+  body.dark a { color: #93c5fd; }
+  body.dark .btn.active { background: #1d4ed8; }
+  body.dark .btn:hover { background: #1e293b; }
+  body.dark .name { color: #e2e8f0; }
+  /* Main UI titles: light gray in dark theme (c22). */
+  .title { color: #334155; }
+  body.dark .title { color: #cbd5e1; }
+  body.dark .compass-dial { background: #0f172a; }
+  .theme-btn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .theme-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .icon-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff; font-size: 16px; cursor: pointer; color: #334155; }
+  body.dark .icon-btn { background: rgba(15,23,42,.92); border-color: #334155; color: #cbd5e1; }
+  .icon-btn:hover { border-color: #2563eb; }
+  .menu-item { display: block; width: 100%; text-align: left; border: none; background: none; padding: 8px 10px; font-size: 13px; font-weight: 600; color: #334155; border-radius: 8px; cursor: pointer; }
+  .menu-item:hover { background: #f1f5f9; }
+  body.dark .menu-item { color: #cbd5e1; }
+  body.dark .menu-item:hover { background: #1e293b; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-type="module">
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { OrbitControls, Html } from "@react-three/drei";
+import * as THREE from "three";
+
+// ------------------------------------------------------------------
+// Elevation: AWS Terrain Tiles (Mapzen "Terrarium" PNG tiles), open data
+//   https://registry.opendata.aws/terrain-tiles/
+//   elevation_m = (R * 256 + G + B / 256) - 32768
+// Imagery: EOX s2cloudless-2020 (Sentinel-2 cloudless mosaic, open data)
+//
+// - Pannable 3x3 z12 elevation window; panning near the edge recenters
+//   the window and streams in neighboring tiles (cached per tile).
+// - Progressive LOD: zooming in overlays a finer elevation patch
+//   (z13 2x2 / z14 4x4 tiles) following the tile under the camera.
+// - The terrain mesh is textured with Sentinel-2 aerials; if imagery
+//   fails to load, the elevation color ramp is used instead.
+// ------------------------------------------------------------------
+
+const BASE_ZOOM = 12;
+const TILE_PX = 256;
+const TILE_WORLD = 20; // one z12 tile spans 20 world units
+const R = 1; // window radius in base tiles -> 3x3
+
+const LOCATIONS = [
+  // (v14.15) Example location list trimmed to one for now — place search
+  // covers everywhere in Finland.
+  { name: "Åre", lat: 63.4000, lon: 13.0833, note: "Jämtland ski fell" },
+];
+
+const LEVELS = [  { zoom: 13, grid: 2 }, // fine patch: 2x2 z13 tiles = 1 base tile
+  { zoom: 14, grid: 4 }, // finer patch: 4x4 z14 tiles = 1 base tile
+];
+
+// (map-se 1) Swedish cities and towns: the 25 largest Swedish cities
+// (population over ~30k) plus northern towns and mountain villages.
+// Coordinates are town-center approximations (~1-2 km accuracy, enough
+// for direction chips and overview pins). Same structure as the Finnish
+// map.html list; replaces it entirely in this SE build.
+const TOWNS = [
+  { name: "Stockholm", lat: 59.3293, lon: 18.0686, kind: "city" },
+  { name: "Göteborg", lat: 57.7089, lon: 11.9746, kind: "city" },
+  { name: "Malmö", lat: 55.6050, lon: 13.0038, kind: "city" },
+  { name: "Uppsala", lat: 59.8586, lon: 17.6389, kind: "city" },
+  { name: "Västerås", lat: 59.6099, lon: 16.5448, kind: "city" },
+  { name: "Örebro", lat: 59.2741, lon: 15.2066, kind: "city" },
+  { name: "Linköping", lat: 58.4109, lon: 15.4210, kind: "city" },
+  { name: "Norrköping", lat: 58.5877, lon: 16.1924, kind: "city" },
+  { name: "Jönköping", lat: 57.7826, lon: 14.1618, kind: "city" },
+  { name: "Umeå", lat: 63.8258, lon: 20.2630, kind: "city" },
+  { name: "Lund", lat: 55.7047, lon: 13.1910, kind: "city" },
+  { name: "Kiruna", lat: 67.8557, lon: 20.2253, kind: "city" },
+  { name: "Gävle", lat: 60.6749, lon: 17.1433, kind: "city" },
+  { name: "Sundsvall", lat: 62.3912, lon: 17.3063, kind: "city" },
+  { name: "Östersund", lat: 63.1767, lon: 14.6614, kind: "city" },
+  { name: "Luleå", lat: 65.5841, lon: 22.1547, kind: "city" },
+  { name: "Trollhättan", lat: 58.2835, lon: 12.2842, kind: "city" },
+  { name: "Borås", lat: 57.7210, lon: 12.9337, kind: "city" },
+  { name: "Helsingborg", lat: 56.0465, lon: 12.6945, kind: "city" },
+  { name: "Karlstad", lat: 59.3793, lon: 13.5036, kind: "city" },
+  { name: "Kalmar", lat: 56.6634, lon: 16.3540, kind: "city" },
+  { name: "Skövde", lat: 58.3904, lon: 13.8463, kind: "city" },
+  { name: "Växjö", lat: 56.8790, lon: 14.8059, kind: "city" },
+  { name: "Kristianstad", lat: 56.0294, lon: 14.0036, kind: "city" },
+  { name: "Karlskrona", lat: 56.1616, lon: 15.5866, kind: "city" },
+  { name: "Visby", lat: 57.4694, lon: 18.4869, kind: "city" },
+  { name: "Uddevalla", lat: 58.3498, lon: 11.9413, kind: "town" },
+  { name: "Örnsköldsvik", lat: 63.2900, lon: 18.7160, kind: "town" },
+  { name: "Landskrona", lat: 55.8703, lon: 12.8332, kind: "town" },
+  { name: "Nyköping", lat: 58.7528, lon: 17.0106, kind: "town" },
+  { name: "Piteå", lat: 65.3172, lon: 21.4793, kind: "town" },
+  { name: "Falun", lat: 60.6055, lon: 15.6351, kind: "town" },
+  { name: "Skellefteå", lat: 64.7507, lon: 20.9505, kind: "town" },
+  { name: "Varberg", lat: 57.1055, lon: 12.2512, kind: "town" },
+  { name: "Kungsbacka", lat: 57.4634, lon: 12.0773, kind: "town" },
+  { name: "Motala", lat: 58.5626, lon: 15.0378, kind: "town" },
+  { name: "Sandviken", lat: 60.1308, lon: 16.7764, kind: "town" },
+  { name: "Köping", lat: 59.5106, lon: 15.9947, kind: "town" },
+  { name: "Arvika", lat: 59.6554, lon: 12.8572, kind: "town" },
+  { name: "Borlänge", lat: 60.4861, lon: 15.4370, kind: "town" },
+  { name: "Värnamo", lat: 57.1890, lon: 14.0472, kind: "town" },
+  { name: "Alingsås", lat: 57.9306, lon: 12.5316, kind: "town" },
+  { name: "Ängelholm", lat: 56.2436, lon: 12.8632, kind: "town" },
+  { name: "Katrineholm", lat: 58.9883, lon: 16.0712, kind: "town" },
+  { name: "Västervik", lat: 57.7167, lon: 16.6450, kind: "town" },
+  { name: "Kramfors", lat: 63.0555, lon: 17.7711, kind: "town" },
+  { name: "Strängnäs", lat: 59.2315, lon: 16.8214, kind: "town" },
+  { name: "Söderhamn", lat: 61.3060, lon: 17.0500, kind: "town" },
+  { name: "Sala", lat: 59.9206, lon: 16.6078, kind: "town" },
+  { name: "Karlshamn", lat: 56.1670, lon: 14.8606, kind: "town" },
+  { name: "Söderköping", lat: 58.4786, lon: 16.3160, kind: "town" },
+  { name: "Lidköping", lat: 58.5036, lon: 13.1577, kind: "town" },
+  { name: "Trelleborg", lat: 55.3736, lon: 13.1561, kind: "town" },
+  { name: "Avesta", lat: 60.1470, lon: 16.2230, kind: "town" },
+  { name: "Hässleholm", lat: 56.1590, lon: 13.7665, kind: "town" },
+  { name: "Ludvika", lat: 60.1516, lon: 15.1870, kind: "town" },
+  { name: "Härnösand", lat: 62.6323, lon: 17.9360, kind: "town" },
+  { name: "Bollnäs", lat: 61.3490, lon: 16.3960, kind: "town" },
+  { name: "Gällivare", lat: 67.1340, lon: 20.6500, kind: "town" },
+  { name: "Boden", lat: 65.8250, lon: 21.6900, kind: "town" },
+  { name: "Åmål", lat: 59.0500, lon: 12.7000, kind: "town" },
+  { name: "Storuman", lat: 65.1000, lon: 17.1167, kind: "town" },
+  { name: "Vilhelmina", lat: 64.6167, lon: 16.2167, kind: "town" },
+  { name: "Dorotea", lat: 64.2667, lon: 16.3000, kind: "town" },
+  { name: "Arvidsjaur", lat: 65.5833, lon: 19.1833, kind: "town" },
+  { name: "Jokkmokk", lat: 66.6000, lon: 19.8333, kind: "town" },
+  { name: "Haparanda", lat: 65.8333, lon: 24.1333, kind: "town" },
+  { name: "Pajala", lat: 67.2000, lon: 23.4333, kind: "town" },
+  { name: "Sveg", lat: 62.0333, lon: 14.3500, kind: "village" },
+  { name: "Arjeplog", lat: 66.0500, lon: 17.8833, kind: "village" },
+  { name: "Åre", lat: 63.4000, lon: 13.0833, kind: "village" },
+  { name: "Sälen", lat: 61.3500, lon: 12.8500, kind: "village" },
+  { name: "Idre", lat: 61.8667, lon: 9.0667, kind: "village" },
+  { name: "Funäsdalen", lat: 62.5333, lon: 13.5333, kind: "village" },
+  { name: "Hemavan", lat: 65.0833, lon: 15.0667, kind: "village" },
+  { name: "Sorsele", lat: 65.5333, lon: 17.3333, kind: "village" },
+  { name: "Övertorneå", lat: 66.3833, lon: 24.1000, kind: "village" },
+  { name: "Abisko", lat: 68.3500, lon: 18.8167, kind: "village" },
+  { name: "Riksgränsen", lat: 68.4667, lon: 18.6667, kind: "village" },
+];
+
+// (map-se 1) Swedish fells/mountains shown as overview pins.
+const FELLS = [
+  { name: "Kebnekaise", lat: 67.9167, lon: 18.5833, kind: "fell" },
+  { name: "Sarek (Rapadalen)", lat: 67.3000, lon: 18.1000, kind: "fell" },
+  { name: "Helags", lat: 63.5500, lon: 12.8333, kind: "fell" },
+  { name: "Åreskutan", lat: 63.4000, lon: 13.0833, kind: "fell" },
+  { name: "Storulvån", lat: 63.2833, lon: 12.6500, kind: "fell" },
+  { name: "Dundret", lat: 67.4333, lon: 20.2333, kind: "fell" },
+  { name: "Nuolja (Abisko)", lat: 68.3667, lon: 18.7833, kind: "fell" },
+  { name: "Trappeforsberget", lat: 66.4000, lon: 20.4500, kind: "fell" },
+];
+
+function lonToTileXf(lon, z) {
+  return ((lon + 180) / 360) * Math.pow(2, z);
+}
+function latToTileYf(lat, z) {
+  const rad = (lat * Math.PI) / 180;
+  return (
+    ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) *
+    Math.pow(2, z)
+  );
+}
+
+// ---------------- elevation tiles ----------------
+
+const TILE_SOURCES = [
+  (z, x, y) =>
+    `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`,
+  // CORS-friendly proxies (fallbacks if direct fetch is blocked)
+  (z, x, y) =>
+    `https://images.weserv.nl/?url=${encodeURIComponent(
+      `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`
+    )}&n=-1`,
+  (z, x, y) =>
+    `https://corsproxy.io/?url=${encodeURIComponent(
+      `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`
+    )}`,
+  (z, x, y) =>
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(
+      `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`
+    )}`,
+];
+
+function decodeImage(img) {
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0);
+  return ctx.getImageData(0, 0, img.width, img.height).data;
+}
+
+function loadFromUrl(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        resolve(decodeImage(img));
+      } catch (e) {
+        reject(e); // tainted canvas (CORS)
+      }
+    };
+    img.onerror = () => reject(new Error("image load failed"));
+    img.src = url;
+  });
+}
+
+async function loadTileRgba(z, x, y) {
+  for (const src of TILE_SOURCES) {
+    try {
+      const rgba = await loadFromUrl(src(z, x, y));
+      if (rgba) return rgba;
+    } catch (e) {
+      /* try next source */
+    }
+  }
+  return null;
+}
+
+// --- Global tile cache: tiles stay cached across pans & location changes ---
+const tileCache = new Map(); // "z/x/y" -> Float32Array | null
+const MAX_CACHE_TILES = 300;
+
+async function loadTile(z, x, y) {
+  const key = `${z}/${x}/${y}`;
+  if (tileCache.has(key)) return tileCache.get(key);
+  const rgba = await loadTileRgba(z, x, y);
+  let h = null;
+  if (rgba) {
+    h = new Float32Array(TILE_PX * TILE_PX);
+    for (let i = 0; i < h.length; i++) {
+      const s = i * 4;
+      h[i] = rgba[s] * 256 + rgba[s + 1] + rgba[s + 2] / 256 - 32768;
+    }
+  }
+  tileCache.set(key, h);
+  if (tileCache.size > MAX_CACHE_TILES) {
+    const it = tileCache.keys();
+    for (let i = 0; i < 30; i++) {
+      const k = it.next();
+      if (k.done) break;
+      tileCache.delete(k.value);
+    }
+  }
+  return h;
+}
+
+// Build the 3x3 z12 window centered on base tile (cx, cy).
+// Missing tiles are filled with the average of what loaded.
+async function buildWindowGrid(cx, cy) {
+  const n = 2 * R + 1;
+  const size = TILE_PX * n;
+  const jobs = [];
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++)
+      jobs.push(loadTile(BASE_ZOOM, cx - R + i, cy - R + j));
+  const tiles = await Promise.all(jobs);
+
+  const heights = new Float32Array(size * size);
+  let found = 0,
+    sum = 0,
+    cnt = 0,
+    mn = Infinity,
+    mx = -Infinity;
+
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      const t = tiles[j * n + i];
+      if (!t) continue;
+      found++;
+      for (let py = 0; py < TILE_PX; py++) {
+        const dst = (j * TILE_PX + py) * size + i * TILE_PX;
+        const src = py * TILE_PX;
+        for (let px = 0; px < TILE_PX; px++) {
+          const v = t[src + px];
+          heights[dst + px] = v;
+          sum += v;
+          cnt++;
+          if (v < mn) mn = v;
+          if (v > mx) mx = v;
+        }
+      }
+    }
+  }
+
+  if (found > 0 && found < n * n) {
+    const avg = sum / cnt;
+    mn = Math.min(mn, avg);
+    mx = Math.max(mx, avg);
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        if (tiles[j * n + i]) continue;
+        for (let py = 0; py < TILE_PX; py++) {
+          const dst = (j * TILE_PX + py) * size + i * TILE_PX;
+          heights.fill(avg, dst, dst + TILE_PX);
+        }
+      }
+    }
+  }
+  return { heights, size, found, minH: mn, maxH: mx };
+}
+
+// Build a fine LOD patch covering base tile (fx, fy) at LEVELS[lvl].
+// Requires ALL tiles; returns null if any are unavailable.
+const fineCache = new Map(); // "lvl/fx/fy" -> grid | null
+const MAX_FINE_CACHE = 6;
+
+async function buildFineGrid(lvl, fx, fy) {
+  const key = `${lvl}/${fx}/${fy}`;
+  if (fineCache.has(key)) return fineCache.get(key);
+  const { zoom, grid: n } = LEVELS[lvl];
+  const size = TILE_PX * n;
+  const x0 = fx * n; // fine tiles are 1/n of a base tile
+  const y0 = fy * n;
+  const jobs = [];
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++)
+      jobs.push(loadTile(zoom, x0 + i, y0 + j));
+  const tiles = await Promise.all(jobs);
+
+  let result = null;
+  if (tiles.every((t) => t)) {
+    const heights = new Float32Array(size * size);
+    let mn = Infinity,
+      mx = -Infinity;
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        const t = tiles[j * n + i];
+        for (let py = 0; py < TILE_PX; py++) {
+          const dst = (j * TILE_PX + py) * size + i * TILE_PX;
+          const src = py * TILE_PX;
+          for (let px = 0; px < TILE_PX; px++) {
+            const v = t[src + px];
+            heights[dst + px] = v;
+            if (v < mn) mn = v;
+            if (v > mx) mx = v;
+          }
+        }
+      }
+    }
+    result = { heights, size, minH: mn, maxH: mx };
+  }
+  fineCache.set(key, result);
+  if (fineCache.size > MAX_FINE_CACHE) {
+    const it = fineCache.keys();
+    fineCache.delete(it.next().value);
+  }
+  return result;
+}
+
+// ---------------- imagery tiles (EOX s2cloudless-2020, CC BY-NC-SA 4.0) ----------------
+// Cloudless Sentinel-2 mosaic: https://cloudless.eox.at by EOX IT Services GmbH
+// (Contains modified Copernicus Sentinel data 2020; CC BY-NC-SA 4.0 non-commercial)
+// JPEG tiles, no alpha channel, max zoom ~15.
+
+function loadImg(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("image load failed"));
+    img.src = url;
+  });
+}
+
+async function loadImageryTile(z, x, y) {
+  const url =
+    `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/` +
+    `default/g/${z}/${y}/${x}.jpg`;
+  try {
+    return await loadImg(url);
+  } catch (e) {
+    return null;
+  }
+}
+
+// Stitch an n x n imagery grid covering base tiles [x0..x0+n-1] x [y0..y0+n-1]
+// into one canvas texture. Returns null when nothing loaded.
+function stitchTexture(z, x0, y0, n) {
+  return (async () => {
+    const c = document.createElement("canvas");
+    c.width = TILE_PX * n;
+    c.height = TILE_PX * n;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#5a6b5a"; // visible seam only if imagery fails
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    const jobs = [];
+    for (let j = 0; j < n; j++)
+      for (let i = 0; i < n; i++)
+        jobs.push(loadImageryTile(z, x0 + i, y0 + j));
+    const imgs = await Promise.all(jobs);
+
+    let found = 0;
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        const img = imgs[j * n + i];
+        if (!img) continue;
+        found++;
+        ctx.drawImage(img, i * TILE_PX, j * TILE_PX, TILE_PX, TILE_PX);
+      }
+    }
+    if (found === 0) return null;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  })();
+}
+
+// Coarse-window texture: 3x3 z12 imagery tiles.
+const buildWindowTexture = (cx, cy) =>
+  stitchTexture(BASE_ZOOM, cx - R, cy - R, 2 * R + 1);
+
+// Fine-patch texture: n x n imagery tiles at the fine zoom, covering
+// the same base tile as the fine elevation patch (resolution matches).
+const buildFineTexture = (lvl, fx, fy) => {
+  const { zoom, grid: n } = LEVELS[lvl];
+  return stitchTexture(zoom, fx * n, fy * n, n);
+};
+
+// --- Fallback: procedural fBm terrain if the network fetch fails ---
+function fbmFallback(size) {
+  const hash = (x, y) => {
+    const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  const noise = (x, y) => {
+    const xi = Math.floor(x),
+      yi = Math.floor(y);
+    const xf = x - xi,
+      yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf),
+      v = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi),
+      b = hash(xi + 1, yi);
+    const c = hash(xi, yi + 1),
+      d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  };
+  const h = new Float32Array(size * size);
+  for (let j = 0; j < size; j++) {
+    for (let i = 0; i < size; i++) {
+      let v = 0,
+        amp = 1,
+        f = 0.008,
+        tot = 0;
+      for (let o = 0; o < 6; o++) {
+        v += noise(i * f, j * f) * amp;
+        tot += amp;
+        amp *= 0.5;
+        f *= 2.1;
+      }
+      h[j * size + i] = 220 + (v / tot) * 480;
+    }
+  }
+  return h;
+}
+
+// --- Color ramp fallback: lakes → birch forest → tundra → rock → snow ---
+const STOPS = [
+  [0.0, new THREE.Color("#1e5f9e")],
+  [0.08, new THREE.Color("#2f6b33")],
+  [0.38, new THREE.Color("#3d6b2f")],
+  [0.55, new THREE.Color("#6d7a3c")],
+  [0.72, new THREE.Color("#8a8175")],
+  [0.88, new THREE.Color("#c9c6c0")],
+  [1.0, new THREE.Color("#f4f7fa")],
+];
+function rampColor(t, target) {
+  t = Math.min(1, Math.max(0, t));
+  for (let k = 0; k < STOPS.length - 1; k++) {
+    const [t0, c0] = STOPS[k];
+    const [t1, c1] = STOPS[k + 1];
+    if (t <= t1) {
+      const f = (t - t0) / (t1 - t0);
+      target.copy(c0).lerp(c1, Math.max(0, f));
+      return target;
+    }
+  }
+  return target.copy(STOPS[STOPS.length - 1][1]);
+}
+
+// heights: size x size grid covering `across` base tiles, with its
+// top-left corner at base tile (tx0, ty0). Origin tile (ox, oy) sits
+// at world (0, 0). UVs map the imagery canvas over the grid.
+function Terrain({
+  heights,
+  size,
+  across,
+  tx0,
+  ty0,
+  ox,
+  oy,
+  minH,
+  maxH,
+  exaggeration,
+  yLift,
+  zBias,
+  texture,
+}) {
+  const geometry = useMemo(() => {
+    const stride = Math.max(1, Math.ceil(size / 512));
+    const n = Math.floor((size - 1) / stride) + 1;
+
+    const positions = new Float32Array(n * n * 3);
+    const uvs = new Float32Array(n * n * 2);
+    const colors = new Float32Array(n * n * 3);
+    const col = new THREE.Color();
+    const span = Math.max(1, maxH - minH);
+    const vScale = exaggeration * 0.0084;
+
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        const idx = j * n + i;
+        const s = j * stride * size + i * stride;
+        const gx = (tx0 + (i * stride) / size * across - ox) * TILE_WORLD;
+        const gz = (ty0 + (j * stride) / size * across - oy) * TILE_WORLD;
+        const h = heights[s];
+        positions[idx * 3] = gx;
+        positions[idx * 3 + 1] = h * vScale + yLift;
+        positions[idx * 3 + 2] = gz;
+        uvs[idx * 2] = i / (n - 1);
+        uvs[idx * 2 + 1] = 1 - j / (n - 1);
+        rampColor((h - minH) / span, col);
+        colors[idx * 3] = col.r;
+        colors[idx * 3 + 1] = col.g;
+        colors[idx * 3 + 2] = col.b;
+      }
+    }
+
+    const indices = [];
+    for (let j = 0; j < n - 1; j++) {
+      for (let i = 0; i < n - 1; i++) {
+        const a = j * n + i;
+        const b = a + 1;
+        const c = a + n;
+        const d = c + 1;
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }, [heights, size, across, tx0, ty0, ox, oy, minH, maxH, exaggeration, yLift]);
+
+  useEffect(() => () => geometry.dispose(), [geometry]);
+
+  return (
+    <mesh geometry={geometry}>
+      <meshStandardMaterial
+        map={texture || undefined}
+        vertexColors={!texture}
+        roughness={0.95}
+        metalness={0}
+        side={THREE.DoubleSide}
+        polygonOffset={zBias}
+        polygonOffsetFactor={-2}
+        polygonOffsetUnits={-2}
+      />
+    </mesh>
+  );
+}
+
+// Pins for towns/cities/fells, projected onto the terrain and shown when
+// they fall inside the current coarse window.
+function TownPins({ ox, oy, coarse, exaggeration }) {
+  const pins = useMemo(() => {
+    if (!coarse) return [];
+    const { heights, size, cx, cy } = coarse;
+    const across = 2 * R + 1;
+    const tx0 = cx - R,
+      ty0 = cy - R;
+    const vScale = exaggeration * 0.0084;
+    const list = [];
+    for (const t of [...TOWNS, ...FELLS]) {
+      const gx =
+        (lonToTileXf(t.lon, BASE_ZOOM) - ox) * TILE_WORLD;
+      const gz =
+        (latToTileYf(t.lat, BASE_ZOOM) - oy) * TILE_WORLD;
+      // inside the coarse window? (tx0/ty0 are absolute tile coords)
+      const lonT = lonToTileXf(t.lon, BASE_ZOOM);
+      const latT = latToTileYf(t.lat, BASE_ZOOM);
+      const fx = (lonT - tx0) / across;
+      const fy = (latT - ty0) / across;
+      if (fx < 0 || fx >= 1 || fy < 0 || fy >= 1) continue;
+      // sample elevation from the window grid
+      const ix = Math.min(size - 1, Math.floor(fx * size));
+      const iy = Math.min(size - 1, Math.floor(fy * size));
+      const h = heights[iy * size + ix];
+      list.push({
+        ...t,
+        pos: [gx, h * vScale, gz],
+        big: t.kind === "city",
+      });
+    }
+    return list;
+  }, [coarse, ox, oy, exaggeration]);
+
+  return (
+    <group>
+      {pins.map((p) => (
+        <group key={p.name} position={p.pos}>
+          {p.kind === "fell" ? (
+            /* fell summit: dark cone marker */
+            <group>
+              <mesh position={[0, 0.75, 0]}>
+                <coneGeometry args={[0.35, 1.5, 12]} />
+                <meshBasicMaterial color="#1e293b" />
+              </mesh>
+              <Html
+                center
+                distanceFactor={30}
+                position={[0, 1.85, 0]}
+                style={{ pointerEvents: "none" }}
+              >
+                <div
+                  style={{
+                    fontFamily: "ui-sans-serif, system-ui, sans-serif",
+                    fontSize: 13,
+                    fontWeight: 700,
+                    color: "#f8fafc",
+                    background: "rgba(30,41,59,0.85)",
+                    padding: "2px 7px",
+                    borderRadius: 6,
+                    border: "1px solid rgba(248,250,252,0.35)",
+                    whiteSpace: "nowrap",
+                    userSelect: "none",
+                  }}
+                >
+                  ▲ {p.name}
+                </div>
+              </Html>
+            </group>
+          ) : (
+            <group>
+              {/* pin head */}
+              <mesh position={[0, p.big ? 1.4 : 1.05, 0]}>
+                <sphereGeometry args={[p.big ? 0.28 : 0.2, 16, 16]} />
+                <meshBasicMaterial
+                  color={
+                    p.kind === "city"
+                      ? "#dc2626"
+                      : p.kind === "town"
+                      ? "#2563eb"
+                      : "#0891b2"
+                  }
+                />
+              </mesh>
+              {/* stem */}
+              <mesh position={[0, (p.big ? 1.4 : 1.05) / 2, 0]}>
+                <cylinderGeometry
+                  args={[0.04, 0.04, p.big ? 1.4 : 1.05, 8]}
+                />
+                <meshBasicMaterial color="#ffffff" />
+              </mesh>
+              <Html
+                center
+                distanceFactor={30}
+                position={[0, p.big ? 1.9 : 1.45, 0]}
+                style={{ pointerEvents: "none" }}
+              >
+                <div
+                  style={{
+                    fontFamily: "ui-sans-serif, system-ui, sans-serif",
+                    fontSize: p.big ? 15 : 13,
+                    fontWeight: p.big ? 700 : 600,
+                    color: "#1e293b",
+                    background: "rgba(255,255,255,0.85)",
+                    padding: "2px 7px",
+                    borderRadius: 6,
+                    border: "1px solid rgba(15,23,42,0.25)",
+                    whiteSpace: "nowrap",
+                    userSelect: "none",
+                  }}
+                >
+                  {p.name}
+                </div>
+              </Html>
+            </group>
+          )}
+        </group>
+      ))}
+    </group>
+  );
+}
+
+// Tracks camera zoom distance + the base tile under the orbit target.
+function CameraProbe({ ox, oy, onState }) {
+  const camera = useThree((s) => s.camera);
+  const controls = useThree((s) => s.controls);
+  const last = useRef({ fx: null, fy: null, lvl: null, t: 0 });
+  useFrame(() => {
+    if (!controls) return;
+    const now = performance.now();
+    if (now - last.current.t < 250) return;
+    last.current.t = now;
+    const t = controls.target;
+    const d = camera.position.distanceTo(t);
+    const fx = Math.floor(ox + t.x / TILE_WORLD);
+    const fy = Math.floor(oy + t.z / TILE_WORLD);
+    const lvl = d > 16 ? 0 : d > 8 ? 1 : 2;
+    if (
+      last.current.fx !== fx ||
+      last.current.fy !== fy ||
+      last.current.lvl !== lvl
+    ) {
+      last.current.fx = fx;
+      last.current.fy = fy;
+      last.current.lvl = lvl;
+      onState({ fx, fy, lvl });
+    }
+  });
+  return null;
+}
+
+// Shared handle to the default OrbitControls so UI outside the Canvas
+// (the compass dial) can act on the camera (v14.9).
+let sharedControls = null;
+function ControlsGrabber() {
+  const controls = useThree((s) => s.controls);
+  useEffect(() => {
+    sharedControls = controls;
+  }, [controls]);
+  return null;
+}
+
+// Clicking the compass resets the view to face north: the camera swings
+// around the orbit target to due south of it, keeping its height and
+// horizontal distance — so the tilt and zoom stay exactly the same,
+// only the heading changes (v14.9).
+function resetNorth() {
+  const c = sharedControls;
+  if (!c || !c.object) return;
+  const t = c.target;
+  const p = c.object.position;
+  const r = Math.hypot(p.x - t.x, p.z - t.z);
+  if (r < 1e-6) return; // top-down view, nothing to rotate
+  p.set(t.x, p.y, t.z + r); // due south of target → looks north (-Z)
+  c.update();
+}
+
+// Rotates the top-right compass needle to match the camera's view
+// direction. North is -Z in world space.
+function CompassProbe() {
+  const camera = useThree((s) => s.camera);
+  const controls = useThree((s) => s.controls);
+  useFrame(() => {
+    if (!controls) return;
+    const el = document.getElementById("compass-needle");
+    if (!el) return;
+    const t = controls.target;
+    const dx = t.x - camera.position.x;
+    const dz = t.z - camera.position.z;
+    const heading = Math.atan2(dx, -dz); // 0 = facing north
+    el.style.transform = `rotate(${(-heading * 180) / Math.PI}deg)`;
+  });
+  return null;
+}
+
+// Bilinear world-Y height sampler over one terrain grid (heights, size,
+// tile origin tx0/ty0 spanning `across` base tiles). Returns null
+// outside the grid.
+function gridSampler(heights, size, tx0, ty0, across, ox, oy, vScale, yLift) {
+  return (x, z) => {
+    const fx = ((ox + x / TILE_WORLD) - tx0) / across * (size - 1);
+    const fz = ((oy + z / TILE_WORLD) - ty0) / across * (size - 1);
+    if (fx < 0 || fx > size - 1 || fz < 0 || fz > size - 1) return null;
+    const i0 = Math.min(size - 2, Math.floor(fx));
+    const j0 = Math.min(size - 2, Math.floor(fz));
+    const tx = fx - i0;
+    const tz = fz - j0;
+    const h =
+      heights[j0 * size + i0] * (1 - tx) * (1 - tz) +
+      heights[j0 * size + i0 + 1] * tx * (1 - tz) +
+      heights[(j0 + 1) * size + i0] * (1 - tx) * tz +
+      heights[(j0 + 1) * size + i0 + 1] * tx * tz;
+    return h * vScale + yLift;
+  };
+}
+
+// Keeps the orbit target glued to the terrain surface and the camera
+// above it while panning/zooming.
+function GroundProbe({ sampler, targetMargin, camMargin }) {
+  const camera = useThree((s) => s.camera);
+  const controls = useThree((s) => s.controls);
+  useFrame(() => {
+    if (!controls || !sampler) return;
+    const t = controls.target;
+    const th = sampler(t.x, t.z);
+    if (th !== null) {
+      // lift the whole orbit rig so the look-at point rides the ground
+      const dy = th + targetMargin - t.y;
+      t.y += dy;
+      camera.position.y += dy;
+    }
+    // never let the camera sink under the terrain when zooming close
+    const ch = sampler(camera.position.x, camera.position.z);
+    if (ch !== null && camera.position.y < ch + camMargin) {
+      camera.position.y = ch + camMargin;
+    }
+  });
+  return null;
+}
+
+// Hold-to-pick (c21): press & hold ~1 s on the terrain without moving;
+// the exact point under the pointer is captured (raycast + Web Mercator
+// inverse to lat/lon) and a submenu offers opening it in the close-up
+// view (index-se.html?lat=&lon=). Works with mouse and touch alike.
+const HOLD_MS = 1000;
+function HoldPicker({ origin, onPick }) {
+  const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    if (!origin) return;
+    const el = gl.domElement;
+    const ray = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    let timer = null, sx = 0, sy = 0;
+    const clear = () => { if (timer) { clearTimeout(timer); timer = null; } };
+    const toLatLon = (x, z) => {
+      const n = Math.pow(2, BASE_ZOOM);
+      const tx = origin.ox + x / TILE_WORLD;
+      const ty = origin.oy + z / TILE_WORLD;
+      const lon = (tx / n) * 360 - 180;
+      const lat =
+        (Math.atan(Math.sinh(Math.PI * (1 - (2 * ty) / n))) * 180) /
+        Math.PI;
+      return { lat, lon };
+    };
+    const fire = () => {
+      timer = null;
+      const r = el.getBoundingClientRect();
+      ndc.set(
+        ((sx - r.left) / r.width) * 2 - 1,
+        -((sy - r.top) / r.height) * 2 + 1
+      );
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(scene.children, true)[0];
+      if (!hit) return;
+      onPick({
+        ...toLatLon(hit.point.x, hit.point.z),
+        sx, sy,
+        x: hit.point.x, y: hit.point.y, z: hit.point.z,
+      });
+    };
+    const onDown = (ev) => {
+      if (ev.button !== undefined && ev.button !== 0) return;
+      sx = ev.clientX; sy = ev.clientY;
+      clear();
+      timer = setTimeout(fire, HOLD_MS);
+    };
+    const onMove = (ev) => {
+      if (!timer) return;
+      if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) clear();
+    };
+    const onUp = () => clear();
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    return () => {
+      clear();
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+    };
+  }, [gl, camera, scene, origin, onPick]);
+  return null;
+}
+
+// Red pin marking the held point while its submenu is open.
+function HoldMarker({ point }) {
+  const obj = useMemo(() => {
+    if (!point) return null;
+    const grp = new THREE.Group();
+    const mat = new THREE.MeshBasicMaterial({ color: "#dc2626" });
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), mat);
+    sph.position.set(point.x, point.y + 1.2, point.z);
+    const line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(point.x, point.y, point.z),
+        new THREE.Vector3(point.x, point.y + 1.1, point.z),
+      ]),
+      new THREE.LineBasicMaterial({ color: "#dc2626" })
+    );
+    grp.add(sph, line);
+    return grp;
+  }, [point]);
+  useEffect(() => () => {
+    if (!obj) return;
+    obj.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();
+    });
+  }, [obj]);
+  return obj ? <primitive object={obj} /> : null;
+}
+
+// ---------------- settings persistence (localStorage, c22) ----------------
+// The theme key (tcs_theme) is SHARED with index.html, so the light/
+// dark choice applies globally across both views. Map-specific choices
+// (location, wireframe) live under their own keys.
+
+const LS_THEME = "tcs_theme"; // shared with index.html
+const LS_MAP_SEL = "tcs_map_sel"; // selected location index
+const LS_MAP_WIRE = "tcs_map_wireframe"; // (removed v14.12; key kept so old saves don't break)
+
+function loadTheme() {
+  try {
+    const t = localStorage.getItem(LS_THEME);
+    return t === "dark" || t === "light" ? t : "light";
+  } catch (e) { return "light"; }
+}
+function loadSel() {
+  try {
+    const v = parseInt(localStorage.getItem(LS_MAP_SEL), 10);
+    return Number.isInteger(v) && v >= 0 && v < LOCATIONS.length ? v : 0;
+  } catch (e) { return 0; }
+}
+function loadWire() { // (removed v14.12)
+  try { return localStorage.getItem(LS_MAP_WIRE) === "1"; } catch (e) { return false; }
+}
+
+// Docked, tabbed, collapsible window (v14.6). ALL UI windows live in this
+// single dock at the top-left: tabs select the content, the fold button
+// (or the ☰ button beside the compass) collapses the window to just its
+// tab bar so the terrain fills the screen — phone friendly. Future
+// windows: add a tab id + a content branch where the dock is rendered.
+// (v14.18) Great-circle distance (km) and initial bearing (deg clockwise
+// from north) between two WGS84 points — used by the nearest-town chips.
+function townKm(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180;
+  const dLat = (lat2 - lat1) * r;
+  const dLon = (lon2 - lon1) * r;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * r) * Math.cos(lat2 * r) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return 2 * 6371 * Math.asin(Math.sqrt(a));
+}
+function townBearing(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180;
+  const y = Math.sin((lon2 - lon1) * r) * Math.cos(lat2 * r);
+  const x =
+    Math.cos(lat1 * r) * Math.sin(lat2 * r) -
+    Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lon2 - lon1) * r);
+  return (Math.atan2(y, x) / r + 360) % 360;
+}
+
+// (v14.18) Direction chips for the two nearest towns/cities: a small chip
+// floats at the screen edge in the real-world direction of the town, with
+// an arrow that follows the camera heading and the distance in km.
+// (v14.20) Tapping a chip flies to that town (onPick → applyCustom).
+// (v14.22) The chips follow the camera: a lightweight interval poller
+// converts the orbit target's ground position back to lat/lon and
+// refreshes the town list + km counts from it, at most once every 10 s
+// while panning. Everything is read through refs (originRef), so a
+// location jump can never be overwritten by stale closure data — the
+// v14.21 rAF-closure race made arrows revert to the previous location
+// after a jump. Jumps refresh immediately; a 1.5 s settle grace after
+// a jump keeps the reset camera out of the polling math.
+function TownArrows({ lat, lon, origin, onPick }) {
+  // Where the arrows point FROM: starts at the loaded target, then
+  // trails the camera as the user pans (updated ≤1×/10 s).
+  const [camLL, setCamLL] = useState({ lat, lon });
+  const originRef = useRef(origin);
+  originRef.current = origin; // always fresh — no stale closures
+  const jumpAtRef = useRef(0); // performance.now() of the last jump
+  const lastPanRef = useRef(0); // performance.now() of the last pan refresh
+  useEffect(() => {
+    // A jump (search / preset / chip click) refreshes immediately.
+    setCamLL({ lat, lon });
+    jumpAtRef.current = performance.now();
+    lastPanRef.current = 0;
+  }, [lat, lon]);
+  useEffect(() => {
+    // (v14.22) Poll ~1×/s; refresh at most once every 10 s while the
+    // user pans. Reads sharedControls + originRef directly, so the
+    // values are always current regardless of render timing.
+    const iv = setInterval(() => {
+      const c = sharedControls;
+      const o = originRef.current;
+      if (!c || !c.object || !c.target || !o) return;
+      if (performance.now() - jumpAtRef.current < 1500) return; // settle after a jump
+      if (performance.now() - lastPanRef.current < 10000) return;
+      const n = Math.pow(2, BASE_ZOOM);
+      const tx = o.ox + c.target.x / TILE_WORLD;
+      const ty = o.oy + c.target.z / TILE_WORLD;
+      const plon = (tx / n) * 360 - 180;
+      const plat =
+        (Math.atan(Math.sinh(Math.PI * (1 - (2 * ty) / n))) * 180) /
+        Math.PI;
+      setCamLL((prev) => {
+        if (prev.lat === plat && prev.lon === plon) return prev;
+        lastPanRef.current = performance.now();
+        return { lat: plat, lon: plon };
+      });
+    }, 1000);
+    return () => clearInterval(iv);
+  }, []);
+  const towns = useMemo(() => {
+    return [...TOWNS]
+      .filter((t) => t.kind === "city" || t.kind === "town")
+      .map((t) => ({
+        name: t.name,
+        tlat: t.lat,
+        tlon: t.lon,
+        km: townKm(camLL.lat, camLL.lon, t.lat, t.lon),
+        brg: townBearing(camLL.lat, camLL.lon, t.lat, t.lon),
+      }))
+      .sort((a, b) => a.km - b.km)
+      // (v14.19) Exclude a town we're basically inside (within 5 km) and
+      // show the next nearest ones instead — three in total.
+      .filter((t) => t.km >= 5)
+      .slice(0, 3);
+  }, [camLL.lat, camLL.lon]);
+  const refs = [useRef(null), useRef(null), useRef(null)];
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const c = sharedControls;
+      let heading = 0; // 0 = camera faces north (-Z)
+      if (c && c.object && c.target) {
+        const dx = c.target.x - c.object.position.x;
+        const dz = c.target.z - c.object.position.z;
+        heading = (Math.atan2(dx, -dz) * 180) / Math.PI;
+      }
+      const el = document.documentElement;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const cx = w / 2;
+      const cy = h / 2;
+      const rx = Math.max(30, cx - 80);
+      const ry = Math.max(30, cy - 80);
+      towns.forEach((t, i) => {
+        const e = refs[i].current;
+        if (!e) return;
+        const s = ((t.brg - heading) * Math.PI) / 180; // screen angle, 0 = up
+        e.style.left = cx + rx * Math.sin(s) + "px";
+        e.style.top = cy - ry * Math.cos(s) + "px";
+        const arrow = e.firstChild;
+        if (arrow) arrow.style.transform = "rotate(" + (t.brg - heading - 90) + "deg)";
+      });
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [towns]);
+  // (v14.19) zIndex 0 keeps the chips below every other UI element
+  // (dock, compass, loader, hud) — they paint first in DOM order.
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      {towns.map((t, i) => (
+        <div
+          key={t.name}
+          ref={refs[i]}
+          onClick={onPick ? () => onPick(t.tlat, t.tlon, t.name) : undefined}
+          title={"Fly to " + t.name}
+          style={{
+            position: "absolute",
+            transform: "translate(-50%, -50%)",
+            display: "flex",
+            alignItems: "center",
+            gap: 4,
+            padding: "3px 8px",
+            borderRadius: 8,
+            background: "rgba(255,255,255,.85)",
+            border: "1px solid #e2e8f0",
+            fontSize: 11,
+            fontWeight: 600,
+            color: "#334155",
+            whiteSpace: "nowrap",
+            boxShadow: "0 2px 6px rgba(0,0,0,.15)",
+            pointerEvents: "auto", // container is none — chips stay clickable
+            cursor: "pointer",
+          }}
+        >
+          <span style={{ display: "inline-block", fontSize: 13, color: "#2563eb" }}>➤</span>
+          {t.name} · {t.km < 10 ? t.km.toFixed(1) : Math.round(t.km)} km
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DockWindow({ tabs, tab, onTab, collapsed, onFold, extra, children }) {
+  return (
+    <div
+      className="panel dock"
+      style={{ position: "absolute", top: 12, left: 12, width: 280, fontSize: 13 }}
+    >
+      <div className="dock-head">
+        <div className="dock-tabs">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              className={"dock-tab" + (tab === t.id ? " active" : "")}
+              onClick={() => onTab(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        {extra && <div className="dock-extra">{extra}</div>}
+        <button
+          className="dock-fold"
+          onClick={onFold}
+          title={collapsed ? "Expand window" : "Collapse window"}
+        >
+          {collapsed ? "＋" : "－"}
+        </button>
+      </div>
+      {!collapsed && <div className="dock-body">{children}</div>}
+    </div>
+  );
+}
+
+// Compass dial (v14.7): the dial content only, without positioning — so
+// it can live top-right on wide screens or inside the dock header on
+// narrow ones (no overlap). CompassProbe rotates #compass-needle
+// wherever it is rendered.
+function CompassDial() {
+  return (
+    <div
+      onClick={resetNorth}
+      title="Click to face north"
+      style={{
+        position: "relative",
+        width: 56,
+        height: 56,
+        margin: "0 auto",
+        cursor: "pointer",
+      }}
+    >
+      {/* dial */}
+      <div
+        className="compass-dial"
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "50%",
+          border: "2px solid #cbd5e1",
+          background:
+            "conic-gradient(from 0deg, #ffffff 0deg, #f1f5f9 90deg, #ffffff 180deg, #e2e8f0 270deg, #ffffff 360deg)",
+        }}
+      />
+      {/* cardinal letters */}
+      <div
+        style={{
+          position: "absolute",
+          top: 1,
+          left: "50%",
+          transform: "translateX(-50%)",
+          fontSize: 10,
+          fontWeight: 700,
+          color: "#dc2626",
+        }}
+      >
+        N
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          right: 3,
+          top: "50%",
+          transform: "translateY(-50%)",
+          fontSize: 9,
+          fontWeight: 700,
+          color: "#64748b",
+        }}
+      >
+        E
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          bottom: 1,
+          left: "50%",
+          transform: "translateX(-50%)",
+          fontSize: 9,
+          fontWeight: 700,
+          color: "#64748b",
+        }}
+      >
+        S
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 3,
+          top: "50%",
+          transform: "translateY(-50%)",
+          fontSize: 9,
+          fontWeight: 700,
+          color: "#64748b",
+        }}
+      >
+        W
+      </div>
+      {/* needle pivot — CompassProbe rotates this element */}
+      <div
+        id="compass-needle"
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          width: 0,
+          height: 0,
+        }}
+      >
+        {/* north half (red) */}
+        <div
+          style={{
+            position: "absolute",
+            left: -1.5,
+            bottom: 3,
+            width: 3,
+            height: 22,
+            background: "#dc2626",
+            borderRadius: 2,
+          }}
+        />
+        {/* south half (gray) */}
+        <div
+          style={{
+            position: "absolute",
+            left: -1,
+            top: 3,
+            width: 2,
+            height: 20,
+            background: "#94a3b8",
+            borderRadius: 2,
+          }}
+        />
+      </div>
+      {/* center pivot dot */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          width: 8,
+          height: 8,
+          marginLeft: -4,
+          marginTop: -4,
+          borderRadius: "50%",
+          background: "#1e293b",
+        }}
+      />
+    </div>
+  );
+}
+
+function App() {
+  const [sel, setSel] = useState(loadSel); // persisted (c22)
+  const [custom, setCustom] = useState(null);
+  const [customName, setCustomName] = useState(""); // place name from search (v14.11)
+  const [searchInput, setSearchInput] = useState("");
+  const [searchResults, setSearchResults] = useState(null);
+  const [searching, setSearching] = useState(false);
+  const [searchErr, setSearchErr] = useState(null);
+
+  const [holdPick, setHoldPick] = useState(null); // held point → close-up (c21)
+  const [origin, setOrigin] = useState(null); // {ox, oy} EXACT target point (fractional tile coords) at world (0,0)
+  const [center, setCenter] = useState(null); // {cx, cy} window center tile
+  const [windows, setWindows] = useState([]); // accumulated coarse 3x3 windows; the oldest is dropped only after a newer one has fully loaded
+  const coarse = windows.length ? windows[windows.length - 1] : null;
+  const winTexture = coarse ? coarse.texture : null;
+  const [fine, setFine] = useState(null); // {heights,size,fx,fy,lvl,texture}
+  const [camState, setCamState] = useState(null); // {fx, fy, lvl}
+  const [winLoading, setWinLoading] = useState(false);
+  const [fineLoading, setFineLoading] = useState(false);
+  const [fallback, setFallback] = useState(false);
+  const exaggeration = 1.0; // fixed 1x (c22) — no exaggeration UI.
+  // (v14.10) Base vertical scale 0.0084 = ~1.5x effective relief vs the
+  // ~179 m/unit horizontal scale (the old 0.012 was ~2.15x).
+  const [theme, setTheme] = useState(loadTheme); // shared with index (c22)
+  const [uiTab, setUiTab] = useState("controls"); // dock window tab (v14.6)
+  // Dock window collapsed by default on phones (v14.6). On first visit
+  // without ?lat=&lon= URL params the dock starts expanded so the
+  // Controls are visible (v14.8).
+  const [uiCollapsed, setUiCollapsed] = useState(
+    () => typeof window !== "undefined" && window.innerWidth < 640
+  );
+  // Narrow layout (v14.7): the compass moves into the dock header instead
+  // of overlapping the dock at the top-right.
+  const [narrow, setNarrow] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 640px)").matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const fn = () => setNarrow(mq.matches);
+    if (mq.addEventListener) mq.addEventListener("change", fn);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", fn);
+    };
+  }, []);
+  // (v14.11) Coordinate inputs are gone from the UI; custom points come
+  // either from ?lat=&lon= URL params or the place search below.
+  const applyCustom = (la, lo, name) => {
+    setCustom({ lat: la, lon: lo });
+    setCustomName(name || "");
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lat", String(la));
+      url.searchParams.set("lon", String(lo));
+      window.history.replaceState(null, "", url);
+    } catch (e) {
+      /* URL API unavailable — ignore */
+    }
+  };
+
+  // (v14.13) Place search runs through search.php on the same server —
+  // it holds the MML key (config.php), tries both MML auth styles
+  // (api-key parameter and HTTP Basic), and avoids CORS entirely. The
+  // key is never fetched into the page.
+  const runSearch = async () => {
+    const q = searchInput.trim();
+    if (!q) return;
+    setSearching(true);
+    setSearchErr(null);
+    setSearchResults(null);
+    try {
+      const r = await fetch("se-search.php?text=" + encodeURIComponent(q));
+      const json = await r.json();
+      if (json && json.error) throw new Error(json.error);
+      const feats = (json.features || []).filter(
+        (f) => f.geometry && f.geometry.coordinates
+      );
+      if (!feats.length) {
+        setSearchErr("No places found — try another name");
+        return;
+      }
+      setSearchResults(
+        feats.map((f) => {
+          // (v14.14) Be defensive about property shapes — the MML response
+          // has a ready `label` and may have non-string fields that would
+          // render as "[object Object]". Prefer the formatted label; else
+          // join only plain-string name parts.
+          const p = f.properties || {};
+          const str = (v) =>
+            typeof v === "string" && v.trim() !== "" ? v.trim() : null;
+          let label = str(p.label);
+          if (!label) {
+            const parts = [str(p.name), str(p.locality), str(p.municipality)]
+              .filter(Boolean)
+              .filter((v, i, a) => a.indexOf(v) === i);
+            label = parts.join(", ");
+          }
+          if (!label) label = "Place";
+          return {
+            label,
+            lat: f.geometry.coordinates[1],
+            lon: f.geometry.coordinates[0],
+          };
+        })
+      );
+    } catch (e) {
+      setSearchErr("Search failed: " + String(e.message || e));
+    } finally {
+      setSearching(false);
+    }
+  };
+
+  const target = custom || {
+    lat: LOCATIONS[sel].lat,
+    lon: LOCATIONS[sel].lon,
+  };
+
+  // Apply + persist the (global) theme (c22).
+  useEffect(() => {
+    document.body.classList.toggle("dark", theme === "dark");
+    try { localStorage.setItem(LS_THEME, theme); } catch (e) {}
+  }, [theme]);
+
+  // Persist map choices: location (c22). Wireframe removed (v14.12).
+  useEffect(() => {
+    try { localStorage.setItem(LS_MAP_SEL, String(sel)); } catch (e) {}
+  }, [sel]);
+
+  // Reset theme + map choices to defaults.
+  const resetSettings = () => {
+    try {
+      localStorage.removeItem(LS_THEME);
+      localStorage.removeItem(LS_MAP_SEL);
+      localStorage.removeItem(LS_MAP_WIRE);
+    } catch (e) {}
+    setTheme("light");
+    setSel(0);
+    setCustom(null);
+    setCustomName("");
+  };
+
+  // (v14.11) Coordinate inputs removed from the UI; custom points still
+  // load from ?lat=&lon= URL params and the place search.
+
+  // On mount: load ?lat=&lon= from the URL automatically
+  useEffect(() => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const la = parseFloat(p.get("lat"));
+      const lo = parseFloat(p.get("lon"));
+      if (!isNaN(la) && !isNaN(lo)) {
+        setCustom({ lat: la, lon: lo });
+        setCustomName("URL point");
+      } else {
+        // v14.8: nothing loaded from the URL — expand the dock so the
+        // Controls are visible right away.
+        setUiCollapsed(false);
+      }
+    } catch (e) {
+      /* not in a browser context — ignore */
+    }
+  }, []);
+
+  // New location -> reset window & origin
+  useEffect(() => {
+    // (v14.17) Anchor the world at the EXACT target point (fractional tile
+    // coords), not at the corner of the tile containing it. Math.floor made
+    // world (0,0) — where the camera looks after a jump — sit up to one full
+    // tile (~3.6 km) away from the searched place, which varied per location.
+    const ox = lonToTileXf(target.lon, BASE_ZOOM);
+    const oy = latToTileYf(target.lat, BASE_ZOOM);
+    const fx = Math.floor(ox);
+    const fy = Math.floor(oy);
+    setOrigin({ ox, oy });
+    setCenter({ cx: fx, cy: fy });
+    setWindows((prev) => {
+      prev.forEach((w) => w.texture && w.texture.dispose());
+      return [];
+    });
+    setFine(null);
+    setCamState({ fx, fy, lvl: 0 });
+    fineCache.clear();
+    // (v14.16) The world re-anchors so the new location sits at (0,0),
+    // but the camera kept its old world position — so after a search or
+    // preset change the view did not jump to the target. Reset both the
+    // camera and the orbit target to the default framing.
+    const c = sharedControls;
+    if (c && c.object) {
+      c.object.position.set(24, 16, 24);
+      c.target.set(0, 0, 0);
+      c.update();
+    }
+  }, [target.lat, target.lon]);
+
+  // Recenter the window when panning near/over its edge
+  useEffect(() => {
+    if (!camState || !center) return;
+    if (
+      Math.abs(camState.fx - center.cx) >= 1 ||
+      Math.abs(camState.fy - center.cy) >= 1
+    ) {
+      setCenter({ cx: camState.fx, cy: camState.fy });
+    }
+  }, [camState, center]);
+
+  // Build the coarse window: elevation + imagery in parallel
+  useEffect(() => {
+    if (!center) return;
+    let cancelled = false;
+    setWinLoading(true);
+    Promise.all([
+      buildWindowGrid(center.cx, center.cy),
+      buildWindowTexture(center.cx, center.cy),
+    ]).then(([res, tex]) => {
+      if (cancelled) {
+        if (tex) tex.dispose();
+        return;
+      }
+      if (res.found === 0) {
+        setFallback(true);
+      } else {
+        setFallback(false);
+      }
+      // Accumulate: keep earlier windows visible until this one is fully
+      // loaded; only then prune the oldest beyond MAX_WINDOWS.
+      const MAX_WINDOWS = 4;
+      setWindows((prev) => {
+        const entry = {
+          ...((res.found === 0)
+            ? { heights: fbmFallback(res.size), size: res.size, found: 0, minH: 220, maxH: 700 }
+            : res),
+          cx: center.cx,
+          cy: center.cy,
+          texture: tex,
+        };
+        if (res.found === 0) {
+          prev.forEach((w) => w.texture && w.texture.dispose());
+          return [entry];
+        }
+        const next = prev.filter(
+          (w) => !(w.cx === entry.cx && w.cy === entry.cy)
+        );
+        next.push(entry);
+        while (next.length > MAX_WINDOWS) {
+          const old = next.shift();
+          if (old.texture) old.texture.dispose();
+        }
+        return next;
+      });
+      setWinLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [center]);
+
+  // Fine LOD patch following the tile under the camera (debounced)
+  useEffect(() => {
+    if (!camState || !origin || fallback) return;
+    if (camState.lvl === 0) {
+      setFine(null);
+      setFineLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setFineLoading(true);
+    const timer = setTimeout(() => {
+      Promise.all([
+        buildFineGrid(camState.lvl - 1, camState.fx, camState.fy),
+        buildFineTexture(camState.lvl - 1, camState.fx, camState.fy),
+      ]).then(([grid, tex]) => {
+        if (cancelled) {
+          if (tex) tex.dispose();
+          return;
+        }
+        if (grid) {
+          setFine((old) => {
+            if (old && old.texture) old.texture.dispose();
+            return {
+              ...grid,
+              fx: camState.fx,
+              fy: camState.fy,
+              lvl: camState.lvl,
+              texture: tex,
+            };
+          });
+        } else {
+          setFine(null);
+        }
+        setFineLoading(false);
+      });
+    }, 350);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [camState, origin, fallback]);
+
+  const colorMin = coarse ? coarse.minH : 0;
+  const colorMax = coarse ? coarse.maxH : 1;
+  const fineVisible =
+    fine &&
+    camState &&
+    fine.lvl === camState.lvl &&
+    fine.fx === camState.fx &&
+    fine.fy === camState.fy &&
+    !fallback;
+  const fineLevel = fineVisible ? LEVELS[fine.lvl - 1] : null;
+  const metersPerPx =
+    (156543.03 * Math.cos((target.lat * Math.PI) / 180)) /
+    Math.pow(2, fineLevel ? fineLevel.zoom : BASE_ZOOM);
+
+  // Terrain world-Y sampler (newest coarse window + fine LOD patch) for
+  // the ground clamp. Returns null outside loaded terrain.
+  const groundSampler = useMemo(() => {
+    if (!coarse || !origin) return null;
+    const vScale = exaggeration * 0.0084;
+    const coarseS = gridSampler(
+      coarse.heights, coarse.size,
+      coarse.cx - R, coarse.cy - R, 2 * R + 1,
+      origin.ox, origin.oy, vScale, 0
+    );
+    if (!fine || !fineVisible) return coarseS;
+    const fineS = gridSampler(
+      fine.heights, fine.size,
+      fine.fx, fine.fy, 1,
+      origin.ox, origin.oy, vScale, 0.02
+    );
+    return (x, z) => {
+      const h = fineS(x, z);
+      return h !== null ? h : coarseS(x, z);
+    };
+  }, [coarse, fine, fineVisible, origin, exaggeration]);
+
+  const panel =
+    "bg-white/90 backdrop-blur rounded-xl shadow-lg border border-slate-200";
+
+  return (
+    <div style={{ width: "100%", height: "100%", position: "relative", background: "#0f172a" }}>
+      <div style={{ position: "absolute", inset: 0 }}>
+        {coarse && origin && (
+          <Canvas
+            camera={{ position: [24, 16, 24], fov: 50, near: 0.1, far: 300 }}
+            gl={{ antialias: true }}
+          >
+            <color attach="background" args={[theme === "dark" ? "#22304a" : "#9fc4e8"]} />
+            <fog attach="fog" args={[theme === "dark" ? "#22304a" : "#9fc4e8", 60, 160]} />
+            <ambientLight intensity={0.75} />
+            <directionalLight position={[30, 40, 18]} intensity={1.1} />
+            <directionalLight position={[-20, 10, -25]} intensity={0.25} />
+            {/* Render every loaded window; the newest sits on top (tiny
+                y offsets prevent z-fighting on overlaps) */}
+            {windows.map((w, i) => (
+              <Terrain
+                key={`${w.cx}/${w.cy}`}
+                heights={w.heights}
+                size={w.size}
+                across={2 * R + 1}
+                tx0={w.cx - R}
+                ty0={w.cy - R}
+                ox={origin.ox}
+                oy={origin.oy}
+                minH={w.minH}
+                maxH={w.maxH}
+                exaggeration={exaggeration}
+                yLift={-0.002 * (windows.length - 1 - i)}
+                zBias={false}
+                texture={w.texture}
+              />
+            ))}
+            {fineVisible && (
+              <Terrain
+                heights={fine.heights}
+                size={fine.size}
+                across={1}
+                tx0={fine.fx}
+                ty0={fine.fy}
+                ox={origin.ox}
+                oy={origin.oy}
+                minH={colorMin}
+                maxH={colorMax}
+                exaggeration={exaggeration}
+                yLift={0.02}
+                zBias={true}
+                texture={fine.texture}
+              />
+            )}
+            <TownPins
+              ox={origin.ox}
+              oy={origin.oy}
+              coarse={coarse}
+              exaggeration={exaggeration}
+            />
+            <CameraProbe
+              ox={origin.ox}
+              oy={origin.oy}
+              onState={(s) => setCamState(s)}
+            />
+            <CompassProbe />
+            <ControlsGrabber />
+            <HoldPicker
+              origin={origin}
+              onPick={(p) => {
+                setHoldPick(p);
+                setUiTab("hold");
+                setUiCollapsed(false);
+              }}
+            />
+            {holdPick && <HoldMarker point={holdPick} />}
+            <GroundProbe
+              sampler={groundSampler}
+              targetMargin={0.1}
+              camMargin={0.4}
+            />
+            <OrbitControls
+              makeDefault
+              enableDamping
+              dampingFactor={0.08}
+              screenSpacePanning={false}
+              maxPolarAngle={Math.PI / 2.05}
+              minDistance={4}
+              maxDistance={90}
+            />
+          </Canvas>
+        )}
+      </div>
+
+      {/* (v14.18) Chips pointing to the two nearest towns/cities, with
+          live distance in km; the arrows follow the camera heading. */}
+      {/* (v14.20) Chips are clickable — tapping one flies to that town
+          (same path as a search result). */}
+      <TownArrows lat={target.lat} lon={target.lon} origin={origin} onPick={applyCustom} />
+
+      {/* Docked tabbed window (v14.6): all UI in one collapsible top-left
+          window — Controls / Settings / Hold tabs; fold button (or ☰)
+          collapses it so the terrain fills the screen. */}
+      <DockWindow
+        tab={uiTab}
+        onTab={(id) => {
+          setUiTab(id);
+          setUiCollapsed(false);
+        }}
+        collapsed={uiCollapsed}
+        onFold={() => setUiCollapsed((c) => !c)}
+        extra={narrow ? <CompassDial /> : null}
+        tabs={[
+          { id: "controls", label: "Regional view" },
+          { id: "settings", label: "Settings" },
+          ...(holdPick ? [{ id: "hold", label: "Hold" }] : []),
+        ]}
+      >
+        {uiTab === "hold" && holdPick ? (
+          <>
+            <div className="title" style={{ fontWeight: 700, fontSize: 15, marginBottom: 10 }}>
+              Held point
+            </div>
+            <button
+              className="btn"
+              onClick={() => {
+                window.location.href =
+                  "index-se.html?lat=" +
+                  holdPick.lat.toFixed(6) +
+                  "&lon=" +
+                  holdPick.lon.toFixed(6);
+              }}
+            >
+              <span className="name">Open close-up view here</span>
+              <div className="sub">
+                {holdPick.lat.toFixed(4)}°, {holdPick.lon.toFixed(4)}°
+              </div>
+            </button>
+            <button
+              className="btn"
+              onClick={() => {
+                setHoldPick(null);
+                setUiTab("controls");
+              }}
+            >
+              <span className="name">✕ Dismiss</span>
+            </button>
+          </>
+        ) : uiTab === "settings" ? (
+          <>
+            <div className="lbl">Theme</div>
+            <div style={{ display: "flex", gap: 8 }}>
+              <button
+                className={"theme-btn" + (theme === "light" ? " active" : "")}
+                onClick={() => setTheme("light")}
+              >
+                ☀️ Light
+              </button>
+              <button
+                className={"theme-btn" + (theme === "dark" ? " active" : "")}
+                onClick={() => setTheme("dark")}
+              >
+                🌙 Dark
+              </button>
+            </div>
+            <div className="sub" style={{ marginTop: 10 }}>
+              Theme is shared with the close-up view (saved in this browser,
+              localStorage). The selected location is
+              saved too.
+            </div>
+            <button
+              className="go"
+              onClick={resetSettings}
+              style={{ background: "#94a3b8" }}
+            >
+              Reset to defaults
+            </button>
+          </>
+        ) : (
+          <>
+
+        <div style={{ fontSize: 10, color: "#64748b", marginBottom: 12 }}>
+          Elevation: AWS Terrain Tiles (EU-DEM / SRTM) · Imagery: EOxCloudless 2020 (EOX, CC BY-NC-SA 4.0)
+        </div>
+        {/* (v14.18) Link to the close-up view removed — the 1 s hold on
+            the terrain (see Hold tab) opens the close-up at that exact
+            point, so a separate link is no longer needed. */}
+        <div style={{ fontSize: 11, color: "#64748b", marginBottom: 12 }}>
+          🖐️ Press &amp; hold ~1 s anywhere on the terrain to open the
+          2 m close-up view of that point.
+        </div>
+
+        <div style={{ marginBottom: 12 }}>
+          {LOCATIONS.map((loc, i) => {
+            const active = !custom && sel === i;
+            return (
+              <button
+                key={loc.name}
+                onClick={() => {
+                  setCustom(null);
+                  setCustomName("");
+                  setSel(i);
+                }}
+                className={"btn" + (active ? " active" : "")}
+              >
+                <div className="name">{loc.name}</div>
+                <div
+                  className="sub"
+                >
+                  {loc.note}
+                </div>
+              </button>
+            );
+          })}
+          {custom && (
+            <div className="btn active" style={{ cursor: "default" }}>
+              <div className="name">{customName || "Custom point"}</div>
+              <div className="sub">
+                {custom.lat.toFixed(4)}°N, {custom.lon.toFixed(4)}°E
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="sect">
+          <div className="lbl">
+            Search a place in Sweden
+          </div>
+          <div style={{ display: "flex", gap: 6, minWidth: 0 }}>
+            <input
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") runSearch();
+              }}
+              placeholder="e.g. Kiruna"
+              className="coord"
+              style={{ flex: 1, minWidth: 0, fontSize: 14 }}
+            />
+            <button
+              onClick={runSearch}
+              className="go"
+              style={{ width: "auto", padding: "5px 12px", marginTop: 0 }}
+              disabled={searching}
+            >
+              {searching ? "Searching…" : "Search"}
+            </button>
+          </div>
+          {searchErr && (
+            <div className="sub" style={{ marginTop: 6, color: "#b91c1c" }}>
+              {searchErr}
+            </div>
+          )}
+          {searchResults && (
+            <div
+              style={{
+                marginTop: 8,
+                display: "flex",
+                flexDirection: "column",
+                gap: 6,
+              }}
+            >
+              <div className="sub">Tap a result to fly there:</div>
+              {searchResults.map((r, i) => (
+                <button
+                  key={i}
+                  onClick={() => {
+                    applyCustom(r.lat, r.lon, r.label);
+                    setSearchResults(null);
+                  }}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    textAlign: "left",
+                    padding: "7px 10px",
+                    borderRadius: 8,
+                    border: "1px solid #e2e8f0",
+                    background: "#fff",
+                    cursor: "pointer",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: "#334155",
+                      whiteSpace: "normal",
+                      wordBreak: "break-word",
+                    }}
+                  >
+                    {r.label}
+                  </div>
+                  <div className="sub" style={{ marginTop: 2 }}>
+                    {r.lat.toFixed(4)}°N, {r.lon.toFixed(4)}°E
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* (v14.12) Wireframe checkbox removed — terrain is always solid. */}
+
+        {coarse && (
+          <div className="sect stat">
+            <div>
+              Texture:{" "}
+              {winTexture ? (
+                <b >s2cloudless aerials</b>
+              ) : (
+                <span className="warn">
+                  imagery unavailable — elevation colors
+                </span>
+              )}
+              {winLoading && (
+                <span className="fetching"> · streaming neighbors…</span>
+              )}
+            </div>
+            <div>
+              Fine patch:{" "}
+              {fineVisible ? (
+                <b >
+                  z{fineLevel.zoom} ({Math.round(metersPerPx)} m/px)
+                </b>
+              ) : (
+                <span>zoom in closer</span>
+              )}
+              {fineLoading && !fineVisible && (
+                <span className="fetching"> · fetching…</span>
+              )}
+              {camState && camState.lvl > 0 && !fineLoading && !fineVisible && (
+                <span style={{ color: "#94a3b8" }}> · not found here</span>
+              )}
+            </div>
+            <div>
+              Elevation:{" "}
+              <b >
+                {Math.round(colorMin)}–{Math.round(colorMax)} m
+              </b>
+            </div>
+            {fallback ? (
+              <div className="warn">
+                ⚠ Procedural fallback terrain — live tile fetch failed.
+              </div>
+            ) : (
+              <div>
+                <a href="https://cloudless.eox.at" target="_blank" rel="noopener noreferrer">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0) · Elevation: Mapzen/AWS Open Data (EU-DEM / Copernicus)
+              </div>
+            )}
+          </div>
+        )}
+          </>
+        )}
+      </DockWindow>
+
+      {/* Compass (top right) — on narrow screens it moves into the dock
+          header (v14.7), so it never overlaps the dock. The needle stays
+          put until terrain data arrives. */}
+      {!narrow && (
+        <div
+          className="panel"
+          style={{
+            position: "absolute",
+            top: 12,
+            right: 12,
+            padding: "8px 10px",
+            userSelect: "none",
+          }}
+        >
+          <CompassDial />
+          <div
+            style={{
+              fontSize: 9,
+              color: "#64748b",
+              textAlign: "center",
+              marginTop: 4,
+            }}
+          >
+            needle points N
+          </div>
+        </div>
+      )}
+
+      {!coarse && (
+        <div
+          id="loader" className="panel"
+        >
+          <span >⏳</span>
+          Fetching terrain + imagery tiles…
+        </div>
+      )}
+      {coarse && (
+        <div id="hud">
+          Pan over the edge to load neighboring tiles · zoom in for finer detail
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
+
+createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
