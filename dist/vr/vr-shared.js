@@ -188,7 +188,7 @@ export function buildLaserVisual(color = "#38bdf8", defaultLen = 6) {
     line,
     dot,
     setHit(dist, activeColor) {
-      const d = Math.max(0.05, Math.min(30, dist));
+      const d = Math.max(0.05, Math.min(450, dist));
       line.scale.z = d;
       dot.position.set(0, 0, -d);
       dot.visible = true;

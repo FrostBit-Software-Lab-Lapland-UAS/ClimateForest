@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- build: index-vr 1 (2026-12-11) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3C%2Fsvg%3E" />
+<title>ClimateForest VR — Close-Up Terrain (Quest 3)</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://esm.sh/three@0.160.0",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+    "geotiff": "https://esm.sh/geotiff@2.1.0"
+  }
+}
+</script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0f172a; color: #f8fafc; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #top-card {
+    position: fixed; top: 14px; left: 14px; z-index: 20;
+    background: rgba(15, 23, 42, 0.90); border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 14px; padding: 12px 14px; max-width: min(370px, calc(100vw - 28px));
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45); backdrop-filter: blur(8px);
+  }
+  #top-card h1 { font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 3px; }
+  #place-sub { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+  #search-row { display: flex; gap: 6px; margin-bottom: 8px; }
+  #search-in {
+    flex: 1; background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+    border-radius: 8px; padding: 6px 9px; font-size: 12px;
+  }
+  #search-go {
+    background: #2563eb; color: #fff; border: none; border-radius: 8px;
+    padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  #search-res { display: none; margin-bottom: 8px; max-height: 120px; overflow-y: auto; background: #0b1220; border: 1px solid #334155; border-radius: 8px; }
+  .sr-item { display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid #1e293b; color: #e2e8f0; padding: 6px 9px; font-size: 11px; cursor: pointer; }
+  .sr-item:hover { background: #1e293b; }
+  #place-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .place-btn {
+    background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 8px;
+    padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .place-btn.active { background: #0369a1; color: #f0f9ff; border-color: #38bdf8; }
+  #sel-box {
+    display: none; background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 10px; padding: 8px 10px; margin-bottom: 6px;
+  }
+  #sel-title { font-size: 12px; font-weight: 700; color: #38bdf8; margin-bottom: 4px; }
+  #sel-meta { font-size: 11px; color: #cbd5e1; line-height: 1.45; margin-bottom: 6px; }
+  #sel-open {
+    display: inline-block; background: #16a34a; color: #fff; text-decoration: none;
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+  }
+  #status-line { font-size: 11px; color: #38bdf8; }
+  #vr-bar {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    max-width: calc(100vw - 24px);
+  }
+  #vr-pill {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+    background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(56, 189, 248, 0.55);
+    border-radius: 999px; padding: 8px 14px; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  #btn-vr {
+    background: #0284c7; color: #fff; border: none; border-radius: 999px;
+    padding: 10px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  #btn-vr:disabled { background: #334155; cursor: wait; }
+  #vr-ready { font-size: 12px; color: #7dd3fc; }
+  .pill-link {
+    font-size: 12px; color: #93c5fd; text-decoration: none;
+    padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(147, 197, 253, 0.35);
+  }
+  #vr-err { display: none; font-size: 12px; color: #fecaca; background: rgba(127, 29, 29, 0.94); padding: 5px 12px; border-radius: 8px; }
+  #vr-diag { display: none; font-size: 11px; color: #bae6fd; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(56, 189, 248, 0.45); padding: 4px 10px; border-radius: 8px; font-family: monospace; }
+</style>
+</head>
+<body>
+<div id="top-card" class="hide-in-vr">
+  <h1>ClimateForest VR — Close-Up Terrain</h1>
+  <div id="place-sub">Loading 10 m DEM &amp; Metsäkeskus stands…</div>
+  <div id="search-row">
+    <input id="search-in" type="text" placeholder="Search Lapland place (e.g. Inari, Ylläs)…" />
+    <button id="search-go">Go</button>
+  </div>
+  <div id="search-res"></div>
+  <div id="place-row"></div>
+  <div id="sel-box">
+    <div id="sel-title">Selected Forest Stand</div>
+    <div id="sel-meta"></div>
+    <a id="sel-open" href="stand.html">Open Stand in VR (1:1) →</a>
+  </div>
+  <div id="status-line">Initializing…</div>
+</div>
+
+<div id="vr-bar" class="hide-in-vr">
+  <div id="vr-pill">
+    <button id="btn-vr" disabled>Loading Terrain…</button>
+    <span id="vr-ready">Checking WebXR · v1</span>
+    <a id="link-stand" class="pill-link" href="stand.html">Stand VR</a>
+    <a id="link-2d" class="pill-link" href="../index.html">2D View</a>
+  </div>
+  <div id="vr-err"></div>
+  <div id="vr-diag"></div>
+</div>
+
+<script type="text/babel" data-type="module">
+// Pure vanilla Three.js WebXR Close-Up Terrain Explorer (index-vr 1).
+// Built on the Quest-3-verified vr/stand.html (stand-vr 10) WebGL2 + WebXR pipeline:
+//   - MML 10 m DEM (korkeusmalli_2m with WCS scaleSize=x(50)&scaleSize=y(50))
+//   - Live Metsäkeskus WFS forest stands + MML water & roads + 3D GLB canopy trees
+//   - Dual-mode Quest 3 locomotion: Drone-Fly (default) <-> 1:1 Ground-Walk (Left X)
+//   - Right Controller laser stand picking -> WFS readout on 3D Tablet -> jump to /vr/stand.html
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import * as GeoTIFF from "geotiff";
+import {
+  checkXRSupport,
+  createXRRenderer,
+  startXRSession,
+  createEdgeTracker,
+  readQuestInput,
+  buildControllerGripVisual,
+  buildLaserVisual,
+  buildTeleportVisuals,
+  createVRPanel,
+} from "./vr-shared.js?v=11";
+
+// ---------------- constants & config ----------------
+const CELL_M = 500;
+const WCS = "https://avoin-karttakuva.maanmittauslaitos.fi/ortokuvat-ja-korkeusmallit/wcs/v2";
+const FEAT = "https://avoin-paikkatieto.maanmittauslaitos.fi/maastotiedot/features/v1";
+const MK_WFS = "https://avoin.metsakeskus.fi/rajapinnat/v1/stand/ows";
+const CRS3067 = "http://www.opengis.net/def/crs/EPSG/0/3067";
+
+const siteCfg = { apiBase: "", modelsBase: "" };
+const normBase = (u) => (typeof u === "string" && u.trim() ? u.trim().replace(/\/+$/, "") + "/" : "");
+const siteCfgReady = fetch("../site-config.json")
+  .then((r) => (r.ok ? r.json() : fetch("site-config.json").then((r2) => (r2.ok ? r2.json() : null))))
+  .then((j) => {
+    if (!j || typeof j !== "object") return;
+    siteCfg.apiBase = normBase(j.apiBase);
+    siteCfg.modelsBase = normBase(j.modelsBase);
+  })
+  .catch(() => {});
+
+const PLACES = [
+  { id: "ounasvaara", name: "Ounasvaara", sub: "Rovaniemi", lat: 66.5039, lon: 25.7595 },
+  { id: "kemijarvi", name: "Kemijärvi", sub: "Pine study", lat: 66.750509, lon: 27.370940 },
+  { id: "sodankyla", name: "Sodankylä", sub: "Mature pines", lat: 67.430011, lon: 26.612327 },
+  { id: "yllas", name: "Ylläs", sub: "Fell slopes", lat: 67.5655, lon: 24.2280 },
+  { id: "inari", name: "Inari", sub: "Lake & pine", lat: 68.9060, lon: 27.0275 },
+  { id: "saariselka", name: "Saariselkä", sub: "Urho Kekkonen", lat: 68.4195, lon: 27.4165 },
+];
+
+const SPECIES_NAME = { 1: "Scots Pine", 2: "Norway Spruce", 3: "Silver Birch", 4: "Downy Birch", 5: "Aspen", 6: "Alder" };
+
+// ---------------- DOM refs ----------------
+const elSub = document.getElementById("place-sub");
+const elSearchIn = document.getElementById("search-in");
+const elSearchGo = document.getElementById("search-go");
+const elSearchRes = document.getElementById("search-res");
+const elPlaceRow = document.getElementById("place-row");
+const elSelBox = document.getElementById("sel-box");
+const elSelTitle = document.getElementById("sel-title");
+const elSelMeta = document.getElementById("sel-meta");
+const elSelOpen = document.getElementById("sel-open");
+const elStatus = document.getElementById("status-line");
+const btnVR = document.getElementById("btn-vr");
+const elReady = document.getElementById("vr-ready");
+const elLink2D = document.getElementById("link-2d");
+const elErr = document.getElementById("vr-err");
+const elDiag = document.getElementById("vr-diag");
+const hideEls = [...document.querySelectorAll(".hide-in-vr")];
+
+const setStatus = (m) => { elStatus.textContent = m; };
+const setErr = (m) => { elErr.style.display = m ? "block" : "none"; elErr.textContent = m || ""; };
+const setDiag = (m) => { elDiag.style.display = m ? "block" : "none"; elDiag.textContent = m || ""; };
+
+// ---------------- TM35 projection & geometry ----------------
+function toTM35(lat, lon) {
+  const a = 6378137.0, f = 1 / 298.257222101, k0 = 0.9996, rad = Math.PI / 180;
+  const e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const phi = lat * rad, lam = lon * rad - 27 * rad;
+  const N = a / Math.sqrt(1 - e2 * Math.sin(phi) ** 2);
+  const T = Math.tan(phi) ** 2, C = ep2 * Math.cos(phi) ** 2, A = lam * Math.cos(phi);
+  const M = a * (
+    (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 ** 3) / 256) * phi -
+    ((3 * e2) / 8 + (3 * e2 * e2) / 32 + (45 * e2 ** 3) / 1024) * Math.sin(2 * phi) +
+    ((15 * e2 * e2) / 256 + (45 * e2 ** 3) / 1024) * Math.sin(4 * phi) -
+    ((35 * e2 ** 3) / 3072) * Math.sin(6 * phi)
+  );
+  const easting = k0 * N * (A + ((1 - T) * A ** 3) / 6 + ((5 - 18 * T + T * T + 72 * C) * A ** 5) / 120) + 500000;
+  const northing = k0 * (M + N * Math.tan(phi) * ((A * A) / 2 + ((5 - T + 9 * C + 4 * C * C) * A ** 4) / 24 + ((61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6) / 720));
+  return [easting, northing];
+}
+
+function fromTM35(easting, northing) {
+  const a = 6378137.0, f = 1 / 298.257222101, k0 = 0.9996, rad = Math.PI / 180;
+  const e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const X = (easting - 500000) / k0, M = northing / k0;
+  const mu = M / (a * (1 - e2 / 4 - (3 * e2 * e2) / 64 - (5 * e2 ** 3) / 256));
+  const phi1 = mu + ((3 * e1) / 2 - (27 * e1 ** 3) / 32) * Math.sin(2 * mu) + ((21 * e1 * e1) / 16 - (55 * e1 ** 4) / 32) * Math.sin(4 * mu) + ((151 * e1 ** 3) / 96) * Math.sin(6 * mu) + ((1097 * e1 ** 4) / 512) * Math.sin(8 * mu);
+  const s1 = Math.sin(phi1), C1 = ep2 * Math.cos(phi1) ** 2, T1 = Math.tan(phi1) ** 2;
+  const N1 = a / Math.sqrt(1 - e2 * s1 * s1), R1 = (a * (1 - e2)) / Math.pow(1 - e2 * s1 * s1, 1.5), D = X / N1;
+  const phi = phi1 - ((N1 * Math.tan(phi1)) / R1) * ((D * D) / 2 - ((5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * D ** 4) / 24 + ((61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * D ** 6) / 720);
+  const lam = 27 * rad + (D - ((1 + 2 * T1 + C1) * D ** 3) / 6 + ((5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * D ** 5) / 120) / Math.cos(phi1);
+  return [phi / rad, lam / rad];
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function ringBBox(ring) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const pt of ring) {
+    if (pt[0] < x0) x0 = pt[0]; if (pt[0] > x1) x1 = pt[0];
+    if (pt[1] < y0) y0 = pt[1]; if (pt[1] > y1) y1 = pt[1];
+  }
+  return [x0, y0, x1, y1];
+}
+
+function pointInRing(x, y, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function polyContainsPoint(g, e, n) {
+  if (!g) return false;
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+  for (const rings of polys) {
+    if (!rings || !rings[0] || !pointInRing(e, n, rings[0])) continue;
+    let hole = false;
+    for (let k = 1; k < rings.length; k++) if (rings[k] && rings[k].length > 2 && pointInRing(e, n, rings[k])) { hole = true; break; }
+    if (!hole) return true;
+  }
+  return false;
+}
+
+function standCenter(g) {
+  if (!g) return null;
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+  let best = null, bestA = -1;
+  for (const rings of polys) {
+    const r = rings && rings[0];
+    if (!r || r.length < 3) continue;
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const f = r[j][0] * r[i][1] - r[i][0] * r[j][1];
+      a += f; cx += (r[j][0] + r[i][0]) * f; cy += (r[j][1] + r[i][1]) * f;
+    }
+    const aa = Math.abs(a * 0.5);
+    if (aa > bestA && Math.abs(a) > 1e-6) { bestA = aa; best = [cx / (3 * a), cy / (3 * a)]; }
+  }
+  if (best && polyContainsPoint(g, best[0], best[1])) return best;
+  const r0 = polys[0] && polys[0][0];
+  if (!r0) return null;
+  const bb = ringBBox(r0);
+  return [(bb[0] + bb[2]) * 0.5, (bb[1] + bb[3]) * 0.5];
+}
+
+function distSqToSeg(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+  if (l2 < 1e-6) return (px - ax) ** 2 + (py - ay) ** 2;
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2));
+  return (px - (ax + t * dx)) ** 2 + (py - (ay + t * dy)) ** 2;
+}
+
+// ---------------- data fetching (10 m DEM + WFS stands + water + roads) ----------------
+async function fetchWithFallback(url, asBuffer) {
+  const urls = [url, `https://corsproxy.io/?url=${encodeURIComponent(url)}`];
+  let lastErr = null;
+  for (const u of urls) {
+    for (let a = 0; a < 2; a++) {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return asBuffer ? await res.arrayBuffer() : await res.json();
+      } catch (e) { lastErr = e; if (a === 0) await new Promise((r) => setTimeout(r, 250)); }
+    }
+  }
+  throw lastErr || new Error("fetch failed");
+}
+
+function pixBilinear(heights, w, h, fi, fj) {
+  const ci = Math.max(0, Math.min(w - 2, Math.floor(fi)));
+  const cj = Math.max(0, Math.min(h - 2, Math.floor(fj)));
+  const tx = Math.max(0, Math.min(1, fi - ci)), ty = Math.max(0, Math.min(1, fj - cj));
+  const h00 = heights[cj * w + ci], h10 = heights[cj * w + ci + 1];
+  const h01 = heights[(cj + 1) * w + ci], h11 = heights[(cj + 1) * w + ci + 1];
+  return h00 * (1 - tx) * (1 - ty) + h10 * tx * (1 - ty) + h01 * (1 - tx) * ty + h11 * tx * ty;
+}
+
+function sampleDem(dem, e, n) {
+  return pixBilinear(dem.heights, dem.w, dem.h, (e - dem.be0) / dem.res - 0.5, (dem.bn1 - n) / dem.res - 0.5);
+}
+
+async function fetchDEMCell10m(i, j, key) {
+  const e0 = i * CELL_M, n0 = j * CELL_M;
+  // Same 10 m WCS Scaling extension as desktop index.html (c62): 26x smaller payload!
+  const q = `?service=WCS&version=2.0.1&request=GetCoverage&CoverageID=korkeusmalli_2m` +
+    `&SUBSET=E(${e0},${e0 + CELL_M})&SUBSET=N(${n0},${n0 + CELL_M})` +
+    `&scaleSize=x(50)&scaleSize=y(50)&format=image/tiff&geotiff:compression=LZW&api-key=${encodeURIComponent(key)}`;
+  const buf = await fetchWithFallback(WCS + q, true);
+  const tiff = await GeoTIFF.fromArrayBuffer(buf);
+  const image = await tiff.getImage();
+  const raster = await image.readRasters();
+  const w = image.getWidth(), h = image.getHeight(), data = raster[0];
+  const f32 = new Float32Array(w * h);
+  let mn = Infinity, mx = -Infinity;
+  const valid = [];
+  let nodata = 0;
+  for (let k = 0; k < w * h; k++) {
+    const v = data[k];
+    if (isFinite(v) && v > -1000 && v < 3000) { f32[k] = v; if (v < mn) mn = v; if (v > mx) mx = v; valid.push(v); }
+    else { f32[k] = NaN; nodata++; }
+  }
+  if (nodata) {
+    const fill = valid.length ? (valid.sort((a, b) => a - b), valid[valid.length >> 1]) : 0;
+    for (let k = 0; k < w * h; k++) if (isNaN(f32[k])) f32[k] = fill;
+    if (!valid.length) { mn = 0; mx = 0; }
+  }
+  let be0 = e0, bn0 = n0, be1 = e0 + CELL_M, bn1 = n0 + CELL_M;
+  try {
+    const bb = image.getBoundingBox();
+    if (bb && bb.length === 4 && isFinite(bb[0])) { be0 = bb[0]; bn0 = bb[1]; be1 = bb[2]; bn1 = bb[3]; }
+  } catch {}
+  return { heights: f32, w, h, res: (be1 - be0) / w, be0, bn0, be1, bn1, minH: mn, maxH: mx };
+}
+
+async function fetchFeatures(col, i, j, key) {
+  const m = 35, e0 = i * CELL_M - m, n0 = j * CELL_M - m, e1 = (i + 1) * CELL_M + m, n1 = (j + 1) * CELL_M + m;
+  const q = `?limit=350&bbox=${e0},${n0},${e1},${n1}&bbox-crs=${encodeURIComponent(CRS3067)}&crs=${encodeURIComponent(CRS3067)}&api-key=${encodeURIComponent(key)}`;
+  try {
+    const json = await fetchWithFallback(`${FEAT}/collections/${col}/items${q}`, false);
+    return (json && json.features) || [];
+  } catch { return []; }
+}
+
+async function fetchForests(i, j) {
+  const m = 35, e0 = i * CELL_M - m, n0 = j * CELL_M - m, e1 = (i + 1) * CELL_M + m, n1 = (j + 1) * CELL_M + m;
+  const q = `?service=WFS&version=2.0.0&request=GetFeature&typeNames=v1:stand&bbox=${e0},${n0},${e1},${n1},urn:ogc:def:crs:EPSG::3067&outputFormat=application/json`;
+  try {
+    const json = await fetchWithFallback(MK_WFS + q, false);
+    return (json && json.features) || [];
+  } catch { return []; }
+}
+
+// ---------------- GLB tree loader (LOW LOD for fast 1 km x 1 km Quest 3 landscape) ----------------
+const gltfLoader = new GLTFLoader();
+const treeModelCache = new Map();
+const treeModelListeners = new Set();
+
+function treeModelUrl(species, size) {
+  const name = species === 1 ? "Pine" : species === 2 ? "Spruce" : "Birch";
+  const base = siteCfg.modelsBase;
+  const prefix = /\/models\/$/i.test(base) ? base : `${base}models/`;
+  return `${prefix}Tree_${name}_${size}_LOW.glb`;
+}
+
+function loadLowModel(species, size) {
+  const key = `${species}/${size}`;
+  let entry = treeModelCache.get(key);
+  if (entry) return entry;
+  entry = { done: false, model: null };
+  treeModelCache.set(key, entry);
+  siteCfgReady.then(() => gltfLoader.load(
+    treeModelUrl(species, size),
+    (gltf) => {
+      const parts = [];
+      let bb = null;
+      gltf.scene.updateMatrixWorld(true);
+      gltf.scene.traverse((o) => {
+        if (!o.isMesh) return;
+        const g = o.geometry.clone();
+        g.applyMatrix4(o.matrixWorld);
+        g.computeBoundingBox();
+        parts.push({ geometry: g, material: o.material });
+        bb = bb ? bb.union(g.boundingBox.clone()) : g.boundingBox.clone();
+      });
+      if (parts.length && bb) entry.model = { parts, height: Math.max(0.001, bb.max.y - bb.min.y), minY: bb.min.y };
+      entry.done = true;
+      treeModelListeners.forEach((fn) => fn());
+    },
+    undefined,
+    () => { entry.done = true; treeModelListeners.forEach((fn) => fn()); }
+  ));
+  return entry;
+}
+
+// ---------------- Three.js scene & renderer (Quest-3-verified pure vanilla WebXR!) ----------------
+const canvas = document.createElement("canvas");
+document.body.appendChild(canvas);
+const renderer = createXRRenderer(canvas, { antialias: false });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+renderer.xr.enabled = true;
+renderer.shadowMap.enabled = false;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#87ceeb");
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.15, 3200);
+camera.position.set(160, 140, 160);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI / 2.04;
+controls.minDistance = 15;
+controls.maxDistance = 1200;
+
+scene.add(new THREE.AmbientLight("#ffffff", 0.58));
+scene.add(new THREE.HemisphereLight("#e0f2fe", "#14532d", 0.92));
+const sunA = new THREE.DirectionalLight("#fff8eb", 1.15); sunA.position.set(200, 260, 140); scene.add(sunA);
+const sunB = new THREE.DirectionalLight("#bae6fd", 0.35); sunB.position.set(-180, 110, -200); scene.add(sunB);
+
+// World-pivot groups keep camera.parent === null (native Quest 3 6DoF head tracking!)
+const worldRot = new THREE.Group();
+const worldShift = new THREE.Group();
+worldRot.add(worldShift);
+scene.add(worldRot);
+
+const terrainGroup = new THREE.Group();
+const treesGroup = new THREE.Group();
+const bordersGroup = new THREE.Group();
+const highlightGroup = new THREE.Group();
+worldShift.add(terrainGroup, treesGroup, bordersGroup, highlightGroup);
+
+// Glowing terrain hover ring for laser stand picking
+const pickRing = new THREE.Mesh(
+  new THREE.RingGeometry(1.8, 2.8, 24),
+  new THREE.MeshBasicMaterial({ color: "#38bdf8", side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false })
+);
+pickRing.rotation.x = -Math.PI / 2;
+pickRing.visible = false;
+scene.add(pickRing);
+
+window.addEventListener("resize", () => {
+  if (renderer.xr.isPresenting) return;
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ---------------- XR Controllers, Teleport, 3D Tablet ----------------
+const edges = createEdgeTracker();
+const raycaster = new THREE.Raycaster();
+const teleportVis = buildTeleportVisuals(28);
+const rightLaser = buildLaserVisual("#38bdf8", 40);
+const leftLaser = buildLaserVisual("#4ade80", 3.5);
+const rightGripMesh = buildControllerGripVisual("right");
+const leftGripMesh = buildControllerGripVisual("left");
+const vrPanel = createVRPanel({ widthM: 0.68, heightM: 0.46 });
+
+const c0 = renderer.xr.getController(0);
+const c1 = renderer.xr.getController(1);
+const g0 = renderer.xr.getControllerGrip(0);
+const g1 = renderer.xr.getControllerGrip(1);
+const ctrlMap = { left: null, right: null };
+
+function bindCtrl(ctrl, grip) {
+  ctrl.addEventListener("connected", (e) => {
+    const hand = e.data && e.data.handedness;
+    if (hand === "right") {
+      ctrlMap.right = ctrl;
+      if (rightLaser.group.parent !== ctrl) ctrl.add(rightLaser.group);
+      if (rightGripMesh.parent !== grip) grip.add(rightGripMesh);
+    } else if (hand === "left") {
+      ctrlMap.left = ctrl;
+      if (leftLaser.group.parent !== ctrl) ctrl.add(leftLaser.group);
+      if (leftGripMesh.parent !== grip) grip.add(leftGripMesh);
+    }
+  });
+}
+bindCtrl(c0, g0);
+bindCtrl(c1, g1);
+
+// ---------------- App state ----------------
+let apiKey = "";
+let anchor = null; // { e, n, h }
+let curLat = PLACES[0].lat, curLon = PLACES[0].lon, curPlaceId = PLACES[0].id, placeName = PLACES[0].name;
+const cellCache = new Map(); // "i/j" -> cell
+const inFlightCells = new Set();
+let visibleCells = [];
+let allForests = []; // deduplicated WFS stands across visibleCells
+let selStand = null;
+let showTrees = true;
+let showBorders = true;
+
+let vrActive = false;
+let droneMode = true; // Drone-Fly default (+45 m), toggle to 1:1 Ground-Walk with Left X
+let droneAlt = 45; // meters above ground (5..220 m)
+let vrPanelOpen = true;
+let vrTab = "stand";
+let vrComfort = { snapTurn: true, fastMove: false, foveation: false };
+let teleporting = false, teleportHit = null;
+let player = { x: 0, y: 45, z: 0, yaw: 0 };
+let xrDiag = { frames: 0, xrFrames: 0, ctxLost: false, rig: "", err: "" };
+let lastStreamSig = "";
+
+canvas.addEventListener("webglcontextlost", () => { xrDiag.ctxLost = true; });
+
+function sampleGroundM(xM, zM) {
+  if (!anchor || !visibleCells.length || !Number.isFinite(xM) || !Number.isFinite(zM)) return null;
+  const E = anchor.e + xM, N = anchor.n - zM;
+  const c = cellCache.get(`${Math.floor(E / CELL_M)}/${Math.floor(N / CELL_M)}`);
+  if (!c) return null;
+  return sampleDem(c.dem, E, N) - anchor.h;
+}
+
+function applyWorldPivot() {
+  worldRot.rotation.set(0, -player.yaw, 0);
+  worldShift.position.set(-player.x, -player.y, -player.z);
+}
+
+function localToWorldXZ(lx, lz) {
+  const c = Math.cos(player.yaw), s = Math.sin(player.yaw);
+  return [player.x + lx * c + lz * s, player.z - lx * s + lz * c];
+}
+
+function localGroundM(lx, lz) {
+  const [wx, wz] = localToWorldXZ(lx, lz);
+  const gh = sampleGroundM(wx, wz);
+  return gh === null ? null : gh - player.y;
+}
+
+const _headW = new THREE.Vector3();
+const _headDir = new THREE.Vector3();
+const _rayOrigin = new THREE.Vector3();
+const _rayDir = new THREE.Vector3();
+const _rayQuat = new THREE.Quaternion();
+const _up = new THREE.Vector3(0, 1, 0);
+
+function summonPanelInFront() {
+  const xrCam = renderer.xr.isPresenting ? renderer.xr.getCamera() : camera;
+  xrCam.getWorldPosition(_headW);
+  xrCam.getWorldDirection(_headDir);
+  _headDir.y = 0;
+  if (_headDir.lengthSq() < 1e-4) _headDir.set(0, 0, -1);
+  _headDir.normalize();
+  vrPanel.mesh.position.set(
+    _headW.x + _headDir.x * 0.88,
+    Math.max(0.85, _headW.y - 0.12),
+    _headW.z + _headDir.z * 0.88
+  );
+  vrPanel.mesh.lookAt(_headW.x, _headW.y - 0.04, _headW.z);
+}
+
+function teleportPlayerTo(destX, destZ, useDrone = droneMode) {
+  const xrCam = renderer.xr.isPresenting ? renderer.xr.getCamera() : camera;
+  xrCam.getWorldPosition(_headW);
+  const c = Math.cos(player.yaw), s = Math.sin(player.yaw);
+  const hx = Number.isFinite(_headW.x) ? _headW.x : 0;
+  const hz = Number.isFinite(_headW.z) ? _headW.z : 0;
+  player.x = destX - (hx * c + hz * s);
+  player.z = destZ - (-hx * s + hz * c);
+  const gh = sampleGroundM(destX, destZ);
+  const headY = Number.isFinite(_headW.y) ? _headW.y : 1.5;
+  const eyeLift = headY < 0.45 ? 1.55 : 0.12;
+  player.y = gh !== null ? (useDrone ? gh + droneAlt : gh + eyeLift) : player.y;
+  applyWorldPivot();
+}
+
+// ---------------- cell building & rendering ----------------
+function clearGroup(grp) {
+  while (grp.children.length) {
+    const ch = grp.children[0];
+    grp.remove(ch);
+    ch.traverse((o) => {
+      if (o.geometry && o.geometry._owned) o.geometry.dispose();
+      if (o.material) {
+        if (Array.isArray(o.material)) o.material.forEach((m) => { if (m && m._owned) m.dispose(); });
+        else if (o.material._owned) o.material.dispose();
+      }
+    });
+  }
+}
+
+function buildCellTerrainMesh(cell) {
+  const { dem, water, roads, forests } = cell;
+  const { heights, w, h, res, be0, bn1 } = dem;
+  // W = w + 1 spans the full 500 m cell boundary [be0..be1] x [bn0..bn1] so adjacent cells meet seamlessly!
+  const W = w + 1, H = h + 1;
+  const pos = new Float32Array(W * H * 3);
+  const col = new Float32Array(W * H * 3);
+
+  // Precompute road segments & polygon bboxes for fast per-vertex coloring
+  const roadSegs = [];
+  for (const r of roads) {
+    const g = r.geometry;
+    const lines = g && g.type === "LineString" ? [g.coordinates] : g && g.type === "MultiLineString" ? g.coordinates : [];
+    for (const ln of lines) for (let k = 0; k + 1 < ln.length; k++) roadSegs.push([ln[k][0], ln[k][1], ln[k + 1][0], ln[k + 1][1]]);
+  }
+  const waterBBs = water.map((f) => {
+    const g = f.geometry;
+    const r0 = g && (g.type === "Polygon" ? g.coordinates[0] : g.type === "MultiPolygon" && g.coordinates[0] ? g.coordinates[0][0] : null);
+    return r0 ? { f, bb: ringBBox(r0) } : null;
+  }).filter(Boolean);
+  const forestBBs = forests.map((f) => {
+    const g = f.geometry;
+    const r0 = g && (g.type === "Polygon" ? g.coordinates[0] : g.type === "MultiPolygon" && g.coordinates[0] ? g.coordinates[0][0] : null);
+    return r0 ? { f, bb: ringBBox(r0) } : null;
+  }).filter(Boolean);
+
+  for (let J = 0; J < H; J++) {
+    const nPos = bn1 - J * res;
+    const z = anchor.n - nPos;
+    for (let I = 0; I < W; I++) {
+      const ePos = be0 + I * res;
+      // Sample neighboring cell seam seamlessly via sampleGroundM fallback or local pixBilinear
+      const hv = pixBilinear(heights, w, h, I - 0.5, J - 0.5);
+      const k = (J * W + I) * 3;
+      pos[k] = ePos - anchor.e;
+      pos[k + 1] = hv - anchor.h;
+      pos[k + 2] = z;
+
+      let r = 0.44, g = 0.52, b = 0.34;
+      let isWater = false;
+      for (const wb of waterBBs) {
+        if (ePos >= wb.bb[0] && ePos <= wb.bb[2] && nPos >= wb.bb[1] && nPos <= wb.bb[3] && polyContainsPoint(wb.f.geometry, ePos, nPos)) {
+          isWater = true; break;
+        }
+      }
+      if (isWater) {
+        r = 0.14; g = 0.38; b = 0.62;
+      } else {
+        let isRoad = false;
+        for (const s of roadSegs) {
+          if (distSqToSeg(ePos, nPos, s[0], s[1], s[2], s[3]) < 36) { isRoad = true; break; }
+        }
+        if (isRoad) {
+          r = 0.62; g = 0.56; b = 0.48;
+        } else {
+          for (const fb of forestBBs) {
+            if (ePos >= fb.bb[0] && ePos <= fb.bb[2] && nPos >= fb.bb[1] && nPos <= fb.bb[3] && polyContainsPoint(fb.f.geometry, ePos, nPos)) {
+              const p = fb.f.properties || {};
+              const sp = parseInt(p.MAINTREESPECIES) || 1;
+              const ht = Math.min(1, (parseFloat(p.MEANHEIGHT) || 10) / 22);
+              if (sp === 1) { r = 0.24 - ht * 0.06; g = 0.40 - ht * 0.06; b = 0.19 - ht * 0.04; }
+              else if (sp === 2) { r = 0.16 - ht * 0.04; g = 0.34 - ht * 0.06; b = 0.20 - ht * 0.03; }
+              else { r = 0.34 - ht * 0.05; g = 0.48 - ht * 0.05; b = 0.20 - ht * 0.03; }
+              break;
+            }
+          }
+        }
+      }
+      col[k] = r; col[k + 1] = g; col[k + 2] = b;
+    }
+  }
+
+  const idx = new Uint32Array((W - 1) * (H - 1) * 6);
+  let p = 0;
+  for (let J = 0; J < H - 1; J++) {
+    for (let I = 0; I < W - 1; I++) {
+      const a = J * W + I, b = a + 1, c = a + W, d = c + 1;
+      idx[p++] = a; idx[p++] = c; idx[p++] = b;
+      idx[p++] = b; idx[p++] = c; idx[p++] = d;
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo._owned = true;
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, side: THREE.FrontSide });
+  mat._owned = true;
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.userData.cellKey = cell.key;
+  return mesh;
+}
+
+const _mat4 = new THREE.Matrix4();
+const _quat = new THREE.Quaternion();
+const _pos = new THREE.Vector3();
+const _scl = new THREE.Vector3();
+
+function rebuildLandscape() {
+  clearGroup(terrainGroup);
+  clearGroup(treesGroup);
+  clearGroup(bordersGroup);
+  if (!anchor || !visibleCells.length) return;
+
+  // Deduplicate stands across visible cells
+  const seen = new Set();
+  allForests = [];
+  for (const c of visibleCells) {
+    terrainGroup.add(buildCellTerrainMesh(c));
+    for (const f of c.forests) {
+      const id = f.id != null ? String(f.id) : JSON.stringify(f.geometry && f.geometry.coordinates && f.geometry.coordinates[0] && f.geometry.coordinates[0][0]);
+      if (!seen.has(id)) { seen.add(id); allForests.push(f); }
+    }
+  }
+
+  // Stand borders
+  if (showBorders) {
+    const bMat = new THREE.LineBasicMaterial({ color: "#e2e8f0", transparent: true, opacity: 0.28 });
+    bMat._owned = true;
+    const segPos = [];
+    for (const f of allForests) {
+      const g = f.geometry;
+      const polys = g && g.type === "Polygon" ? [g.coordinates] : g && g.type === "MultiPolygon" ? g.coordinates : [];
+      for (const rings of polys) {
+        const ring = rings && rings[0];
+        if (!ring || ring.length < 3) continue;
+        for (let k = 0; k < ring.length - 1; k++) {
+          const x0 = ring[k][0] - anchor.e, z0 = anchor.n - ring[k][1];
+          const x1 = ring[k + 1][0] - anchor.e, z1 = anchor.n - ring[k + 1][1];
+          const y0 = sampleGroundM(x0, z0), y1 = sampleGroundM(x1, z1);
+          if (y0 === null || y1 === null) continue;
+          segPos.push(x0, y0 + 0.4, z0, x1, y1 + 0.4, z1);
+        }
+      }
+    }
+    if (segPos.length) {
+      const bg = new THREE.BufferGeometry(); bg._owned = true;
+      bg.setAttribute("position", new THREE.Float32BufferAttribute(segPos, 3));
+      bordersGroup.add(new THREE.LineSegments(bg, bMat));
+    }
+  }
+
+  rebuildTrees();
+  rebuildStandHighlight();
+}
+
+function rebuildTrees() {
+  clearGroup(treesGroup);
+  if (!showTrees || !anchor || !allForests.length) return;
+
+  // Lightweight deterministic 3D canopy scatter (LOW LOD GLBs, capped at 2,200 trees across 1 km x 1 km)
+  const MAX_LANDSCAPE_TREES = 2200;
+  const buckets = new Map();
+  let total = 0;
+  for (const f of allForests) {
+    if (total >= MAX_LANDSCAPE_TREES) break;
+    const p = f.properties || {};
+    if (parseInt(p.MAINGROUP) !== 1 && !parseFloat(p.MEANHEIGHT)) continue;
+    const H = parseFloat(p.MEANHEIGHT) || 0;
+    if (H < 1.2) continue;
+    const area = parseFloat(p.AREA) || 0.5;
+    const nTrees = Math.min(140, Math.max(4, Math.round(area * 28)));
+    const sp = parseInt(p.MAINTREESPECIES) || 1;
+    const species = sp === 1 ? 1 : sp === 2 ? 2 : 3;
+    const size = H <= 5 ? "S" : H <= 12 ? "M" : "L";
+    const key = `${species}/${size}`;
+    const g = f.geometry;
+    const r0 = g && (g.type === "Polygon" ? g.coordinates[0] : g.type === "MultiPolygon" && g.coordinates[0] ? g.coordinates[0][0] : null);
+    if (!r0) continue;
+    const bb = ringBBox(r0);
+    const seed = parseInt(String(f.id || "99").replace(/\D/g, "").slice(-7)) || 77;
+    const rnd = mulberry32(seed);
+    let arr = buckets.get(key);
+    if (!arr) { arr = []; buckets.set(key, arr); }
+    for (let t = 0, tries = 0; t < nTrees && tries < nTrees * 4 && total < MAX_LANDSCAPE_TREES; tries++) {
+      const e = bb[0] + rnd() * (bb[2] - bb[0]);
+      const n = bb[1] + rnd() * (bb[3] - bb[1]);
+      if (!polyContainsPoint(g, e, n)) continue;
+      const x = e - anchor.e, z = anchor.n - n;
+      const y = sampleGroundM(x, z);
+      if (y === null) continue;
+      arr.push({ x, y, z, hM: H * (0.82 + rnd() * 0.36), rotY: rnd() * Math.PI * 2 });
+      t++; total++;
+    }
+  }
+
+  for (const [key, arr] of buckets.entries()) {
+    const [spStr, size] = key.split("/");
+    const entry = loadLowModel(parseInt(spStr, 10), size);
+    if (!entry.model) continue;
+    const m = entry.model;
+    for (const part of m.parts) {
+      const im = new THREE.InstancedMesh(part.geometry, part.material, arr.length);
+      im.frustumCulled = false;
+      for (let i = 0; i < arr.length; i++) {
+        const it = arr[i], s = it.hM / m.height;
+        _pos.set(it.x, it.y - m.minY * s, it.z);
+        _quat.setFromAxisAngle(_up, it.rotY);
+        _scl.set(s, s, s);
+        _mat4.compose(_pos, _quat, _scl);
+        im.setMatrixAt(i, _mat4);
+      }
+      im.instanceMatrix.needsUpdate = true;
+      treesGroup.add(im);
+    }
+  }
+}
+
+let treeTimer = null;
+treeModelListeners.add(() => {
+  if (treeTimer) return;
+  treeTimer = setTimeout(() => { treeTimer = null; rebuildTrees(); }, 150);
+});
+
+function rebuildStandHighlight() {
+  clearGroup(highlightGroup);
+  if (!selStand || !anchor) return;
+  const g = selStand.geometry;
+  const polys = g && g.type === "Polygon" ? [g.coordinates] : g && g.type === "MultiPolygon" ? g.coordinates : [];
+  const mat = new THREE.LineBasicMaterial({ color: "#38bdf8" }); mat._owned = true;
+  const mat2 = new THREE.LineBasicMaterial({ color: "#facc15" }); mat2._owned = true;
+  for (const rings of polys) {
+    const ring = rings && rings[0];
+    if (!ring || ring.length < 3) continue;
+    const pts1 = [], pts2 = [];
+    for (const pt of ring) {
+      const x = pt[0] - anchor.e, z = anchor.n - pt[1];
+      const y = sampleGroundM(x, z);
+      const yy = y !== null ? y : 0;
+      pts1.push(new THREE.Vector3(x, yy + 0.9, z));
+      pts2.push(new THREE.Vector3(x, yy + 2.2, z));
+    }
+    const g1 = new THREE.BufferGeometry().setFromPoints(pts1); g1._owned = true;
+    const g2 = new THREE.BufferGeometry().setFromPoints(pts2); g2._owned = true;
+    highlightGroup.add(new THREE.LineLoop(g1, mat), new THREE.LineLoop(g2, mat2));
+  }
+}
+
+// ---------------- Stand selection & jump to /vr/stand.html ----------------
+function getStandUrl(stand) {
+  if (!stand) return "stand.html";
+  const c = standCenter(stand.geometry);
+  if (!c) return "stand.html";
+  const [lat, lon] = fromTM35(c[0], c[1]);
+  const fid = stand.id != null ? `&fid=${encodeURIComponent(String(stand.id))}` : "";
+  return `stand.html?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}${fid}`;
+}
+
+function openSelectedStandInVR() {
+  if (!selStand) return;
+  const url = getStandUrl(selStand);
+  const s = renderer.xr.getSession();
+  if (s) {
+    s.end().catch(() => {}).finally(() => { window.location.href = url; });
+  } else {
+    window.location.href = url;
+  }
+}
+
+function selectStandAtWorldXZ(wx, wz) {
+  if (!anchor || !allForests.length) return false;
+  const E = anchor.e + wx, N = anchor.n - wz;
+  const found = allForests.find((f) => polyContainsPoint(f.geometry, E, N)) || null;
+  if (!found) return false;
+  selStand = found;
+  rebuildStandHighlight();
+  updateSelectedUI();
+  vrTab = "stand";
+  redrawVRPanel();
+  return true;
+}
+
+function updateSelectedUI() {
+  if (!selStand) { elSelBox.style.display = "none"; return; }
+  const p = selStand.properties || {};
+  const sp = SPECIES_NAME[parseInt(p.MAINTREESPECIES)] || "Mixed Forest";
+  const pSum = (parseFloat(p.PROPORTIONPINE) || 0) + (parseFloat(p.PROPORTIONSPRUCE) || 0) + (parseFloat(p.PROPORTIONOTHER) || 0);
+  const mul = pSum <= 1.05 ? 100 : 1;
+  elSelBox.style.display = "block";
+  elSelTitle.textContent = `${sp} · ${selStand.id || "Stand"}`;
+  elSelMeta.textContent = `Area: ${p.AREA ? Number(p.AREA).toFixed(2) + " ha" : "—"} · Height: ${p.MEANHEIGHT ? Number(p.MEANHEIGHT).toFixed(1) + " m" : "—"} · Stems: ${p.STEMCOUNT ? Math.round(Number(p.STEMCOUNT)) + "/ha" : "—"} · Mix: ${Math.round((p.PROPORTIONPINE || 0) * mul)}/${Math.round((p.PROPORTIONSPRUCE || 0) * mul)}/${Math.round((p.PROPORTIONOTHER || 0) * mul)}%`;
+  elSelOpen.href = getStandUrl(selStand);
+}
+
+// 2D desktop click-to-pick stand
+let downXY = null;
+canvas.addEventListener("pointerdown", (e) => { downXY = [e.clientX, e.clientY]; });
+canvas.addEventListener("pointerup", (e) => {
+  if (vrActive || !downXY) return;
+  if (Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 6) return;
+  const ndc = new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObjects(terrainGroup.children, false);
+  if (hits.length) selectStandAtWorldXZ(hits[0].point.x, hits[0].point.z);
+});
+
+// ---------------- Cell loading & dynamic streaming ----------------
+async function ensureCellsAround(centerE, centerN) {
+  if (!apiKey || !anchor) return;
+  const ci = Math.floor(centerE / CELL_M), cj = Math.floor(centerN / CELL_M);
+  const fx = centerE / CELL_M - ci, fy = centerN / CELL_M - cj;
+  const i0 = fx < 0.5 ? ci - 1 : ci;
+  const j0 = fy < 0.5 ? cj - 1 : cj;
+  const sig = `${i0}/${j0}`;
+  if (sig === lastStreamSig && visibleCells.length === 4) return;
+  lastStreamSig = sig;
+
+  const wantKeys = [];
+  for (let jj = j0; jj <= j0 + 1; jj++) for (let ii = i0; ii <= i0 + 1; ii++) wantKeys.push([ii, jj, `${ii}/${jj}`]);
+
+  const missing = wantKeys.filter(([, , k]) => !cellCache.has(k) && !inFlightCells.has(k));
+  if (missing.length) {
+    setStatus(`Loading ${missing.length} terrain cell(s)…`);
+    await Promise.all(missing.map(async ([ii, jj, k]) => {
+      inFlightCells.add(k);
+      try {
+        const [dem, forests, jarvi, meri, virta, roads] = await Promise.all([
+          fetchDEMCell10m(ii, jj, apiKey),
+          fetchForests(ii, jj),
+          fetchFeatures("jarvi", ii, jj, apiKey),
+          fetchFeatures("meri", ii, jj, apiKey),
+          fetchFeatures("virtavesialue", ii, jj, apiKey),
+          fetchFeatures("tieviiva", ii, jj, apiKey),
+        ]);
+        if (anchor && anchor.h === null) anchor.h = dem.minH;
+        cellCache.set(k, { key: k, i: ii, j: jj, dem, forests, water: [...jarvi, ...meri, ...virta], roads });
+      } finally {
+        inFlightCells.delete(k);
+      }
+    }));
+  }
+
+  visibleCells = wantKeys.map(([, , k]) => cellCache.get(k)).filter(Boolean);
+  if (anchor.h === null && visibleCells.length) anchor.h = visibleCells[0].dem.minH;
+  rebuildLandscape();
+  setStatus(`Ready · ${(visibleCells.length * 0.25).toFixed(2)} km² · ${allForests.length} forest stands`);
+}
+
+async function loadLocation(lat, lon, label, placeId = "") {
+  setErr("");
+  curLat = lat; curLon = lon; curPlaceId = placeId; placeName = label || `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E`;
+  elSub.textContent = placeName;
+  elLink2D.href = `../index.html?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}`;
+  for (const b of elPlaceRow.querySelectorAll(".place-btn")) b.classList.toggle("active", b.dataset.id === placeId);
+  btnVR.disabled = true;
+  btnVR.textContent = "Loading Terrain…";
+  selStand = null;
+  updateSelectedUI();
+  cellCache.clear();
+  lastStreamSig = "";
+
+  try {
+    await siteCfgReady;
+    if (!apiKey) {
+      const r = await fetch(siteCfg.apiBase + "key.php");
+      const j = r.ok ? await r.json() : null;
+      if (!j || !j.mml_api_key) throw new Error("Could not load MML API key from key.php");
+      apiKey = j.mml_api_key;
+    }
+    const [e, n] = toTM35(lat, lon);
+    anchor = { e, n, h: null };
+    await ensureCellsAround(e, n);
+
+    const gh = sampleGroundM(0, 0) || 0;
+    if (vrActive) {
+      teleportPlayerTo(0, 0, droneMode);
+    } else {
+      controls.target.set(0, gh + 8, 0);
+      camera.position.set(150, gh + 125, 150);
+      controls.update();
+    }
+    btnVR.disabled = false;
+    btnVR.textContent = "Enter VR (Quest 3)";
+    redrawVRPanel();
+  } catch (err) {
+    setErr("Load error: " + String((err && err.message) || err));
+    setStatus("Failed to load terrain");
+  }
+}
+
+// 2D Place search (via search.php)
+async function runSearch() {
+  const q = elSearchIn.value.trim();
+  if (!q) return;
+  elSearchRes.style.display = "block";
+  elSearchRes.innerHTML = `<div class="sr-item">Searching…</div>`;
+  try {
+    await siteCfgReady;
+    const r = await fetch(siteCfg.apiBase + "search.php?text=" + encodeURIComponent(q));
+    const j = await r.json();
+    const feats = (j && j.features || []).filter((f) => f.geometry && f.geometry.coordinates).slice(0, 6);
+    if (!feats.length) { elSearchRes.innerHTML = `<div class="sr-item">No places found</div>`; return; }
+    elSearchRes.innerHTML = "";
+    for (const f of feats) {
+      const [lon, lat] = f.geometry.coordinates;
+      const lbl = (f.properties && (f.properties.label || f.properties.name)) || `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+      const btn = document.createElement("button");
+      btn.className = "sr-item";
+      btn.textContent = lbl;
+      btn.onclick = () => { elSearchRes.style.display = "none"; loadLocation(lat, lon, lbl, ""); };
+      elSearchRes.appendChild(btn);
+    }
+  } catch (e) {
+    elSearchRes.innerHTML = `<div class="sr-item">Search unavailable</div>`;
+  }
+}
+elSearchGo.onclick = runSearch;
+elSearchIn.onkeydown = (e) => { if (e.key === "Enter") runSearch(); };
+
+for (const pl of PLACES) {
+  const b = document.createElement("button");
+  b.className = "place-btn";
+  b.dataset.id = pl.id;
+  b.textContent = pl.name;
+  b.onclick = () => loadLocation(pl.lat, pl.lon, `${pl.name} · ${pl.sub}`, pl.id);
+  elPlaceRow.appendChild(b);
+}
+
+// ---------------- 3D VR Control Tablet ----------------
+function exitVR() {
+  const s = renderer.xr.getSession();
+  if (s) s.end().catch(() => {});
+}
+
+function redrawVRPanel() {
+  const sp = (selStand && selStand.properties) || null;
+  const rows = [];
+  if (vrTab === "stand") {
+    if (sp) {
+      const pSum = (parseFloat(sp.PROPORTIONPINE) || 0) + (parseFloat(sp.PROPORTIONSPRUCE) || 0) + (parseFloat(sp.PROPORTIONOTHER) || 0);
+      const mul = pSum <= 1.05 ? 100 : 1;
+      rows.push({
+        type: "stats",
+        items: [
+          { label: "SPECIES", value: SPECIES_NAME[parseInt(sp.MAINTREESPECIES)] || "Mixed", color: "#4ade80" },
+          { label: "AREA", value: sp.AREA ? Number(sp.AREA).toFixed(2) + " ha" : "—", color: "#38bdf8" },
+          { label: "HEIGHT", value: sp.MEANHEIGHT ? Number(sp.MEANHEIGHT).toFixed(1) + " m" : "—", color: "#facc15" },
+          { label: "PINE/SPR/OTH", value: `${Math.round((sp.PROPORTIONPINE || 0) * mul)}/${Math.round((sp.PROPORTIONSPRUCE || 0) * mul)}/${Math.round((sp.PROPORTIONOTHER || 0) * mul)}%`, color: "#e2e8f0" },
+        ],
+      });
+      rows.push({
+        type: "buttons", height: 60,
+        items: [
+          { id: "open-stand", label: "Open Stand in VR (1:1)", sub: "Full 2 m DEM + Blister Rust · Right A", active: true, accent: "#16a34a", onClick: openSelectedStandInVR },
+          { id: "fly-stand", label: "Jump to Stand", sub: "Center camera over stand", accent: "#0369a1", onClick: () => {
+            const c = standCenter(selStand.geometry);
+            if (c && anchor) teleportPlayerTo(c[0] - anchor.e, anchor.n - c[1], droneMode);
+          } },
+        ],
+      });
+    } else {
+      rows.push({ type: "section", label: "Point Right Laser at Terrain + Pull Trigger to Pick a Stand" });
+      rows.push({
+        type: "stats",
+        items: [
+          { label: "LOADED AREA", value: `${visibleCells.length} cells`, color: "#38bdf8" },
+          { label: "WFS STANDS", value: String(allForests.length), color: "#4ade80" },
+          { label: "MODE", value: droneMode ? `Drone +${Math.round(droneAlt)}m` : "1:1 Walk", color: "#facc15" },
+        ],
+      });
+    }
+    rows.push({ type: "section", label: "Navigation Mode & Layers" });
+    rows.push({
+      type: "buttons", height: 54,
+      items: [
+        { id: "tog-mode", label: droneMode ? "Switch to 1:1 Ground Walk" : "Switch to Drone Fly", sub: "Left X button", active: !droneMode, accent: "#0d9488", onClick: () => {
+          droneMode = !droneMode;
+          const [wx, wz] = localToWorldXZ(_headW.x || 0, _headW.z || 0);
+          teleportPlayerTo(wx, wz, droneMode);
+          redrawVRPanel();
+        } },
+        { id: "tog-trees", label: showTrees ? "3D Trees: ON" : "3D Trees: OFF", active: showTrees, onClick: () => { showTrees = !showTrees; rebuildTrees(); redrawVRPanel(); } },
+        { id: "tog-bdr", label: showBorders ? "Borders: ON" : "Borders: OFF", active: showBorders, onClick: () => { showBorders = !showBorders; rebuildLandscape(); redrawVRPanel(); } },
+      ],
+    });
+    rows.push({
+      type: "buttons", height: 46,
+      items: [
+        { id: "go-stand-def", label: "Open Stand VR (Kemijärvi)", onClick: () => { const s = renderer.xr.getSession(); if (s) s.end().catch(() => {}).finally(() => { window.location.href = "stand.html"; }); else window.location.href = "stand.html"; } },
+        { id: "vr-exit", label: "Exit VR", bg: "#7f1d1d", border: "#ef4444", onClick: exitVR },
+      ],
+    });
+  } else if (vrTab === "places") {
+    rows.push({ type: "section", label: "Jump to Lapland Destinations (MML 10 m DEM + WFS)" });
+    for (let i = 0; i < PLACES.length; i += 2) {
+      rows.push({
+        type: "buttons", height: 56,
+        items: PLACES.slice(i, i + 2).map((pl) => ({
+          id: "pl-" + pl.id, label: pl.name, sub: pl.sub,
+          active: curPlaceId === pl.id, accent: "#0369a1",
+          onClick: () => loadLocation(pl.lat, pl.lon, `${pl.name} · ${pl.sub}`, pl.id),
+        })),
+      });
+    }
+  } else {
+    rows.push({ type: "section", label: "Quest 3 Flight & Comfort Settings" });
+    rows.push({
+      type: "buttons", height: 56,
+      items: [
+        { id: "c-snap", label: vrComfort.snapTurn ? "Turn: Snap 30°" : "Turn: Smooth", sub: "Right Stick ←→", active: vrComfort.snapTurn, onClick: () => { vrComfort.snapTurn = !vrComfort.snapTurn; redrawVRPanel(); } },
+        { id: "c-spd", label: vrComfort.fastMove ? "Speed: Fast" : "Speed: Normal", sub: "Left Stick move", active: vrComfort.fastMove, onClick: () => { vrComfort.fastMove = !vrComfort.fastMove; redrawVRPanel(); } },
+      ],
+    });
+    rows.push({
+      type: "buttons", height: 56,
+      items: [
+        { id: "c-fov", label: vrComfort.foveation ? "Foveation: HIGH" : "Foveation: OFF", sub: "Stereo FPS boost", active: vrComfort.foveation, onClick: () => {
+          vrComfort.foveation = !vrComfort.foveation;
+          if (typeof renderer.xr.setFoveation === "function") { try { renderer.xr.setFoveation(vrComfort.foveation ? 1.0 : 0.0); } catch {} }
+          redrawVRPanel();
+        } },
+        { id: "c-exit2", label: "Exit VR", bg: "#7f1d1d", border: "#ef4444", onClick: exitVR },
+      ],
+    });
+  }
+
+  vrPanel.draw({
+    title: "ClimateForest VR — Close-Up Terrain",
+    subtitle: placeName || "Lapland 10 m DEM · Metsäkeskus WFS",
+    badge: droneMode ? `DRONE +${Math.round(droneAlt)} m` : "1:1 GROUND WALK",
+    tabs: [
+      { id: "stand", label: selStand ? "Selected Stand" : "Terrain & Pick" },
+      { id: "places", label: "Lapland Places" },
+      { id: "comfort", label: "VR Comfort" },
+    ],
+    activeTab: vrTab,
+    onTab: (id) => { vrTab = id; redrawVRPanel(); },
+    footer: droneMode
+      ? "L-Stick: Fly · R-Stick ↑↓: Altitude · R-Stick ←→: Turn · Trigger: Pick Stand · A: Open Stand · X: Walk · Y: Menu"
+      : "L-Stick: Walk · R-Stick ↑: Teleport · R-Stick ←→: Turn · Trigger: Pick Stand · A: Open Stand · X: Drone · Y: Menu",
+    rows,
+  });
+}
+
+// ---------------- Unified Animation Loop (100% proven Quest 3 pattern!) ----------------
+let lastTs = 0;
+let streamAcc = 0;
+
+renderer.setAnimationLoop((ts, xrFrame) => {
+  const dt = Math.min(0.05, lastTs ? (ts - lastTs) / 1000 : 0.016);
+  lastTs = ts;
+
+  if (vrActive && renderer.xr.isPresenting) {
+    xrDiag.frames++;
+    if (xrFrame) xrDiag.xrFrames++;
+    try {
+      const xrCam = renderer.xr.getCamera();
+      const session = renderer.xr.getSession();
+      const inp = readQuestInput(session);
+
+      // Left Y -> toggle 3D VR Control Tablet
+      if (edges.pressed("L_Y", inp.left.btnSecondary)) {
+        vrPanelOpen = !vrPanelOpen;
+        vrPanel.mesh.visible = vrPanelOpen;
+        if (vrPanelOpen) summonPanelInFront();
+      }
+
+      // Left X -> toggle Drone-Fly <-> 1:1 Ground-Walk
+      if (edges.pressed("L_X", inp.left.btnPrimary)) {
+        droneMode = !droneMode;
+        xrCam.getWorldPosition(_headW);
+        const [wx, wz] = localToWorldXZ(_headW.x, _headW.z);
+        const gh = sampleGroundM(wx, wz);
+        if (gh !== null) {
+          const eyeLift = _headW.y < 0.45 ? 1.55 : 0.12;
+          player.y = droneMode ? gh + droneAlt : gh + eyeLift;
+          applyWorldPivot();
+        }
+        redrawVRPanel();
+      }
+
+      // Right A -> open selected stand in /vr/stand.html
+      if (edges.pressed("R_A", inp.right.btnPrimary) && selStand) {
+        openSelectedStandInVR();
+      }
+
+      // Left Stick -> smooth head-directed flight (Drone) or walk (Ground)
+      let moved = false;
+      if (Math.abs(inp.left.sx) > 0.01 || Math.abs(inp.left.sy) > 0.01) {
+        xrCam.getWorldDirection(_headDir);
+        _headDir.y = 0;
+        if (_headDir.lengthSq() > 1e-4) _headDir.normalize();
+        _headDir.applyAxisAngle(_up, player.yaw);
+        const rx = -_headDir.z, rz = _headDir.x;
+        const speed = droneMode
+          ? (vrComfort.fastMove ? 42 : 20)
+          : (vrComfort.fastMove ? 6.5 : 3.2);
+        const fwd = -inp.left.sy, strafe = inp.left.sx;
+        player.x += (_headDir.x * fwd + rx * strafe) * speed * dt;
+        player.z += (_headDir.z * fwd + rz * strafe) * speed * dt;
+        moved = true;
+      }
+
+      // Right Stick Up/Down in Drone mode -> smooth altitude climb/descent (5..220 m)
+      if (droneMode && Math.abs(inp.right.sy) > 0.12) {
+        droneAlt = Math.max(5, Math.min(220, droneAlt - inp.right.sy * (vrComfort.fastMove ? 55 : 28) * dt));
+        moved = true;
+      }
+
+      // Ground / altitude tracking
+      xrCam.getWorldPosition(_headW);
+      const headY = Number.isFinite(_headW.y) ? _headW.y : 1.5;
+      const eyeLift = headY < 0.45 ? 1.55 : 0.12;
+      const [curWx, curWz] = localToWorldXZ(_headW.x, _headW.z);
+      const curGh = sampleGroundM(curWx, curWz);
+      if (curGh !== null) {
+        const targetY = droneMode ? curGh + droneAlt : curGh + eyeLift;
+        if (Math.abs(targetY - player.y) > 0.02) {
+          player.y += (targetY - player.y) * Math.min(1, dt * 8);
+          moved = true;
+        }
+      }
+
+      // Right Stick Left/Right -> Snap 30° or Smooth Turn around head XZ
+      const snapR = edges.pressed("R_SR", inp.right.sx > 0.65);
+      const snapL = edges.pressed("R_SL", inp.right.sx < -0.65);
+      let turnDelta = 0;
+      if (vrComfort.snapTurn) {
+        if (snapR) turnDelta = -Math.PI / 6;
+        else if (snapL) turnDelta = Math.PI / 6;
+      } else if (Math.abs(inp.right.sx) > 0.05) {
+        turnDelta = -inp.right.sx * 1.65 * dt;
+      }
+      if (turnDelta !== 0) {
+        const hx = _headW.x, hz = _headW.z;
+        const [hwx, hwz] = localToWorldXZ(hx, hz);
+        player.yaw += turnDelta;
+        const c = Math.cos(player.yaw), s = Math.sin(player.yaw);
+        player.x = hwx - (hx * c + hz * s);
+        player.z = hwz - (-hx * s + hz * c);
+        moved = true;
+      }
+      if (moved) applyWorldPivot();
+
+      // Ground-Walk mode: Right Stick Forward -> Parabolic Teleport Arc
+      const rCtrl = ctrlMap.right || c1;
+      const aimTp = !droneMode && inp.right.sy < -0.58;
+      if (aimTp && rCtrl) {
+        teleporting = true;
+        teleportHit = teleportVis.update(rCtrl, localGroundM);
+      } else if (teleporting) {
+        teleporting = false;
+        teleportVis.hide();
+        if (teleportHit) {
+          const [dwx, dwz] = localToWorldXZ(teleportHit.x, teleportHit.z);
+          teleportPlayerTo(dwx, dwz, false);
+          teleportHit = null;
+        }
+      }
+
+      // Right Controller Laser -> 1) 3D VR Tablet, 2) Terrain Forest Stand Picking!
+      const trigPress = edges.pressed("R_TRIG", inp.right.trigger);
+      pickRing.visible = false;
+      if (rCtrl) {
+        rCtrl.getWorldPosition(_rayOrigin);
+        rCtrl.getWorldQuaternion(_rayQuat);
+        _rayDir.set(0, 0, -1).applyQuaternion(_rayQuat).normalize();
+        raycaster.set(_rayOrigin, _rayDir);
+
+        let hitPanel = false;
+        if (vrPanelOpen && vrPanel.mesh.visible) {
+          const pHits = raycaster.intersectObject(vrPanel.mesh, false);
+          if (pHits.length && pHits[0].uv) {
+            hitPanel = true;
+            rightLaser.setHit(pHits[0].distance, inp.right.trigger ? "#4ade80" : "#38bdf8");
+            vrPanel.setHover(pHits[0].uv, inp.right.trigger, trigPress);
+          } else {
+            vrPanel.setHover(null, inp.right.trigger, false);
+          }
+        }
+        if (!hitPanel) {
+          raycaster.far = 420;
+          const tHits = raycaster.intersectObjects(terrainGroup.children, false);
+          if (tHits.length) {
+            const pt = tHits[0].point; // in XR room local space!
+            rightLaser.setHit(tHits[0].distance, "#facc15");
+            pickRing.position.set(pt.x, pt.y + 0.35, pt.z);
+            pickRing.visible = true;
+            if (trigPress) {
+              const [wx, wz] = localToWorldXZ(pt.x, pt.z);
+              selectStandAtWorldXZ(wx, wz);
+            }
+          } else {
+            rightLaser.setIdle(12, "#38bdf8");
+          }
+        }
+      }
+
+      // Dynamic cell streaming as user flies/walks across Lapland
+      streamAcc += dt;
+      if (streamAcc > 1.0 && anchor) {
+        streamAcc = 0;
+        ensureCellsAround(anchor.e + curWx, anchor.n - curWz);
+      }
+
+      xrDiag.rig = `${player.x.toFixed(0)},${player.y.toFixed(1)},${player.z.toFixed(0)} alt=${Math.round(droneAlt)} gh=${curGh !== null ? curGh.toFixed(1) : "null"}`;
+    } catch (e) {
+      xrDiag.err = String((e && e.message) || e);
+    }
+  } else {
+    controls.update();
+    pickRing.visible = false;
+  }
+
+  renderer.render(scene, camera);
+});
+
+// ---------------- Enter VR button (exact proven vr/stand.html v10 flow!) ----------------
+btnVR.onclick = async () => {
+  setErr("");
+  setDiag("");
+  xrDiag = { frames: 0, xrFrames: 0, ctxLost: false, rig: "", err: "" };
+  try {
+    await startXRSession(renderer, {
+      mode: "immersive-vr",
+      foveation: vrComfort.foveation ? 1.0 : 0.0,
+      beforeSetSession: () => {
+        vrActive = true;
+        droneMode = true;
+        droneAlt = 45;
+        controls.enabled = false;
+        hideEls.forEach((el) => { el.style.display = "none"; });
+
+        const gh = sampleGroundM(0, 0) || 0;
+        player = { x: 0, y: gh + droneAlt, z: 0, yaw: 0 };
+        applyWorldPivot();
+
+        scene.add(c0, c1, g0, g1, teleportVis.group, vrPanel.mesh);
+        edges.reset();
+        vrPanelOpen = true;
+        vrPanel.mesh.visible = true;
+        vrPanel.mesh.position.set(0, 1.38, -0.95);
+        vrPanel.mesh.rotation.set(0, 0, 0);
+        redrawVRPanel();
+      },
+      onEnd: () => {
+        vrActive = false;
+        scene.remove(c0, c1, g0, g1, teleportVis.group, vrPanel.mesh);
+        teleportVis.hide();
+        pickRing.visible = false;
+        worldRot.rotation.set(0, 0, 0);
+        worldShift.position.set(0, 0, 0);
+        controls.enabled = true;
+        hideEls.forEach((el) => { el.style.display = ""; });
+        setDiag(`index-vr v1 diag: frames=${xrDiag.frames} xrFrames=${xrDiag.xrFrames} ctxLost=${xrDiag.ctxLost} rig=[${xrDiag.rig}]${xrDiag.err ? " err=" + xrDiag.err : ""}`);
+      },
+    });
+  } catch (e) {
+    vrActive = false;
+    controls.enabled = true;
+    hideEls.forEach((el) => { el.style.display = ""; });
+    setErr("VR Error: " + String((e && e.message) || e));
+  }
+};
+
+// ---------------- Startup ----------------
+checkXRSupport().then((sup) => {
+  elReady.textContent = sup.vr ? "WebXR Ready · Drone + 1:1 Walk · v1" : "Desktop Preview · Open in Quest 3 Browser · v1";
+});
+
+const params = new URLSearchParams(window.location.search);
+const pLat = parseFloat(params.get("lat"));
+const pLon = parseFloat(params.get("lon"));
+if (!isNaN(pLat) && !isNaN(pLon)) {
+  loadLocation(pLat, pLon, `URL Point (${pLat.toFixed(4)}°N, ${pLon.toFixed(4)}°E)`, "");
+} else {
+  loadLocation(PLACES[0].lat, PLACES[0].lon, `${PLACES[0].name} · ${PLACES[0].sub}`, PLACES[0].id);
+}
+</script>
+</body>
+</html>
