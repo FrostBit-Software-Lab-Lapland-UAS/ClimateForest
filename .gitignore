@@ -1,3 +1,4 @@
 build/babel.min.js
+config.php
 site-config.json
 dist/site-config.json

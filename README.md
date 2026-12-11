@@ -11,6 +11,7 @@ The deployed site consists of **standalone single-file HTML apps** (React via es
 - `index.html` — close-up 3D terrain view, 500 m cells, MML 2 m DEM, forest stands (WMS/WFS)
 - `stand.html` — single forest-stand view (opened from index.html's stand info window)
 - `map.html` — regional view (MML WMTS orthophotos CC BY 4.0 via `key.php` + AWS Terrarium elevation; falls back cleanly to elevation colors without `key.php`)
+- `key.php`, `search.php`, `config.example.php` — server-side PHP endpoints and config template for the MML API key and Finnish place-name geocoding (copy `config.example.php` to `config.php` outside your web root)
 - `se/` — Swedish edition (index-se.html, stand-se.html, map-se.html + PHP proxies); data proxies are skeletons pending Lantmäteriet/Skogsstyrelsen API accounts, except `se-search.php` (OSM Nominatim, working)
 
 ## Production build (precompiled JSX, no in-browser Babel)
@@ -43,7 +44,7 @@ The Finnish 2 m DEM and geocoding endpoints require a free **MML (National Land 
    echo '<?php echo "php-ok"; ?>' > /path/to/webroot/php-test.php
    ```
    Open `https://your-host/php-test.php` and confirm it prints `php-ok` (not raw PHP source), then delete `php-test.php`.
-2. **Keep `config.php` outside the web root** (e.g. `../config.php` or `../../config.php`, referenced by `key.php` and `search.php`) so your MML API key can never be served as plain text if PHP is ever disabled.
+2. **Keep `config.php` outside the web root** — copy `config.example.php` to `../config.php` or `../../config.php` (automatically checked by `key.php` and `search.php`) and insert your MML API key so it can never be served as plain text if PHP is ever disabled.
 3. **Clone or upload the project** to your web server:
    ```bash
    git clone https://github.com/FrostBit-Software-Lab-Lapland-UAS/ClimateForest.git
