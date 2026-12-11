@@ -39,31 +39,31 @@ You can link directly to any location or specific forest stand in emails, slides
 
 ### Ready-to-Use Email Links
 
-Direct links to the deployed site (`https://frostbit-software-lab-lapland-uas.github.io/climateforest`):
+Direct links to the deployed site (`https://frostbit-software-lab-lapland-uas.github.io/ClimateForest`):
 
 - **Regional overview — Rovaniemi / Ounasvaara:**
   ```text
-  https://frostbit-software-lab-lapland-uas.github.io/climateforest/map.html?lat=66.503900&lon=25.729400
+  https://frostbit-software-lab-lapland-uas.github.io/ClimateForest/map.html?lat=66.503900&lon=25.729400
   ```
 - **Close-up forest stands — Syväsenvaara, Rovaniemi:**
   ```text
-  https://frostbit-software-lab-lapland-uas.github.io/climateforest/index.html?lat=66.559223&lon=25.860784
+  https://frostbit-software-lab-lapland-uas.github.io/ClimateForest/index.html?lat=66.559223&lon=25.860784
   ```
 - **Specific forest stand (exact WFS `fid`) — Kemijärvi fertile pure pine (`stand.24022641`):**
   ```text
-  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=66.750509&lon=27.370940&fid=stand.24022641
+  https://frostbit-software-lab-lapland-uas.github.io/ClimateForest/stand.html?lat=66.750509&lon=27.370940&fid=stand.24022641
   ```
 - **Specific forest stand — Sodankylä young pole pine (`stand.41374131`):**
   ```text
-  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=67.428352&lon=26.629639&fid=stand.41374131
+  https://frostbit-software-lab-lapland-uas.github.io/ClimateForest/stand.html?lat=67.428352&lon=26.629639&fid=stand.41374131
   ```
 - **Specific forest stand — Rovaniemi mixed pine–birch (`stand.28504916`):**
   ```text
-  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=66.559223&lon=25.860784&fid=stand.28504916
+  https://frostbit-software-lab-lapland-uas.github.io/ClimateForest/stand.html?lat=66.559223&lon=25.860784&fid=stand.28504916
   ```
 - **Specific forest stand — Sodankylä 5.2 ha mature stand for split comparison & trail (`stand.41375531`):**
   ```text
-  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=67.430011&lon=26.612327&fid=stand.41375531
+  https://frostbit-software-lab-lapland-uas.github.io/ClimateForest/stand.html?lat=67.430011&lon=26.612327&fid=stand.41375531
   ```
 
 ---
