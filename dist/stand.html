@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand 51 (2026-12-11) -->
+<!-- build: stand 52 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>Forest stand</title>
@@ -3235,7 +3235,8 @@ function Forests({
         let cankerHero = null;
         const rrC = mulberry32((seed ^ 0x6c4a9b17) >>> 0);
         if (heroTree) {
-          // Aim lesion face toward open direction (toward centroid or healthy edge)
+          // Aim lesion face toward open direction with a raking-sunlight bias (+X/+Z)
+          // so the macro close-up catches directional light on bark relief & glossy resin
           const cxW = (ctr[0] - anchor.e) * U_PER_M;
           const czW = (anchor.n - ctr[1]) * U_PER_M;
           let fx = cxW - heroTree.x,
@@ -3245,9 +3246,15 @@ function Forests({
             fx /= fl;
             fz /= fl;
           } else {
-            fx = 0;
-            fz = 1;
+            fx = 0.5;
+            fz = 0.86;
           }
+          // Blend toward a ~35 deg raking angle off FIXED_SUN_DIR (30, 18) -> (0.45, 0.89)
+          fx = fx * 0.35 + 0.45 * 0.65;
+          fz = fz * 0.35 + 0.89 * 0.65;
+          const fl2 = Math.hypot(fx, fz) || 1;
+          fx /= fl2;
+          fz /= fl2;
           // Face angle: +Z local cylinder face rotated by faceYaw aligns with (fx, fz)
           const faceYaw = Math.atan2(fx, fz);
           const cankerYM = Math.min(1.55, Math.max(0.85, heroTree.hM * 0.28));
@@ -3621,264 +3628,512 @@ function Forests({
   }));
 }
 
-// (s46) Procedural Cronartium pini (tervasroso) 3D stem canker generator:
-// creates cached canvas diffuse/bump/roughness textures (tarry blackened bark
-// lesion, glossy amber/cream resin flow, powdery orange spore margins) plus
-// swollen spindle sleeve geometry, 3D orange aecial blister clusters, and
-// glistening resin drips. Rendered in just 3 InstancedMesh draw calls total.
+// (s46, s52) Procedural Cronartium pini (tervasroso) 3D stem canker generator:
+// creates cached 1024px (512px touch) procedural PBR diffuse + Sobel normal +
+// roughness textures (layered Scots pine bark plates, sunken tarry blackened
+// core, rolled callus lips, powdery orange spore crust, wet resin runs) plus
+// two-tier (hero high-detail + stand instanced) sculpted sleeve geometry,
+// vertex-colored ruptured aecial blister colonies, and clinging bulbous resin
+// rivulets with physical clearcoat.
 let _cankerRes = null;
 function mergeSimpleGeoms(geoms) {
   let totalV = 0;
-  for (const g of geoms) totalV += g.attributes.position.count;
+  let hasColor = false;
+  for (const g of geoms) {
+    totalV += g.attributes.position.count;
+    if (g.attributes.color) hasColor = true;
+  }
   const pos = new Float32Array(totalV * 3);
   const norm = new Float32Array(totalV * 3);
+  const col = hasColor ? new Float32Array(totalV * 3) : null;
   let off = 0;
   for (const g of geoms) {
     const p = g.attributes.position.array;
     const n = g.attributes.normal.array;
     pos.set(p, off);
     norm.set(n, off);
+    if (col) {
+      if (g.attributes.color) col.set(g.attributes.color.array, off);else col.fill(1, off, off + p.length);
+    }
     off += p.length;
     g.dispose();
   }
   const out = new THREE.BufferGeometry();
   out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   out.setAttribute("normal", new THREE.BufferAttribute(norm, 3));
+  if (col) out.setAttribute("color", new THREE.BufferAttribute(col, 3));
   return out;
 }
-function getCankerResources() {
-  if (_cankerRes) return _cankerRes;
-  const rng = mulberry32(0x7e4a5050);
-  const W = 256,
-    H = 256;
-  const cDiff = document.createElement("canvas");
-  cDiff.width = W;
-  cDiff.height = H;
-  const ctxD = cDiff.getContext("2d");
-  const cBump = document.createElement("canvas");
-  cBump.width = W;
-  cBump.height = H;
-  const ctxB = cBump.getContext("2d");
-  const cRough = document.createElement("canvas");
-  cRough.width = W;
-  cRough.height = H;
-  const ctxR = cRough.getContext("2d");
 
-  // Base pine bark tone (roughness matte = 235, bump mid = 128)
-  ctxD.fillStyle = "#5a3e2b";
-  ctxD.fillRect(0, 0, W, H);
-  ctxB.fillStyle = "rgb(128,128,128)";
-  ctxB.fillRect(0, 0, W, H);
-  ctxR.fillStyle = "rgb(235,235,235)";
-  ctxR.fillRect(0, 0, W, H);
+// Shared gnarled canker surface radius evaluator (theta = 0 at +Z front lesion,
+// vy in [-0.5, 0.5]). Tight organic fusiform bulge (no giant barrel collar) with
+// a slightly sunken necrotic core, rolled callus lips, and bark-ridge relief.
+function evalCankerRadius(theta, vy) {
+  const s = Math.max(0, Math.sin((vy + 0.5) * Math.PI));
+  const env = Math.pow(s, 0.85);
+  const front = Math.max(0, Math.cos(theta));
+  const front2 = front * front;
+  // Subtle localized fusiform swelling on infected side (+Z), tapering flush to trunk
+  const fusiform = env * (0.006 + 0.095 * front2);
+  // Slightly sunken dead necrotic furrow flanked by rolled living callus lips
+  const coreY = Math.exp(-Math.pow((vy - 0.02) / 0.25, 2));
+  const furrow = Math.exp(-Math.pow(theta / 0.28, 2)) * coreY;
+  const callusL = Math.exp(-Math.pow((theta - 0.48) / 0.26, 2)) * coreY;
+  const callusR = Math.exp(-Math.pow((theta + 0.48) / 0.26, 2)) * coreY;
+  const anatomy = env * (-0.048 * furrow + 0.058 * (callusL + callusR));
+  // Fine vertical pine bark fissures sculpted into the mesh
+  const bark1 = Math.sin(theta * 11 + 0.55 * Math.sin(vy * 6.0));
+  const bark2 = Math.sin(theta * 21 - vy * 4.8 + 1.3);
+  const crack = Math.pow(Math.max(0, Math.sin(theta * 13 + vy * 2.5 + 0.35 * Math.sin(vy * 8))), 4);
+  const gnarl = env * front * (0.015 * bark1 + 0.010 * bark2 - 0.014 * crack);
+  return 1.003 + fusiform + anatomy + gnarl;
+}
 
-  // Vertical rough pine bark fissures
-  for (let i = 0; i < 95; i++) {
-    const x = rng() * W;
-    const w = 1.5 + rng() * 4;
-    ctxD.fillStyle = rng() < 0.5 ? "rgba(38,24,15,0.65)" : "rgba(112,76,48,0.45)";
-    ctxD.fillRect(x, 0, w, H);
-    ctxB.fillStyle = rng() < 0.5 ? "rgba(55,55,55,0.75)" : "rgba(200,200,200,0.5)";
-    ctxB.fillRect(x, 0, w, H);
-  }
+// Build sculpted sleeve, natural small aecial blister clusters nestled in fissures,
+// and outward-wound clinging bulbous resin rivulets (hero macro + stand instanced).
+function buildCankerGeomTier(isHero, isTouch) {
+  const rng = mulberry32(isHero ? 0x7e4a5051 : 0x7e4a5059);
+  const radSegs = isHero ? isTouch ? 48 : 64 : isTouch ? 26 : 36;
+  const hSegs = isHero ? isTouch ? 32 : 48 : isTouch ? 18 : 24;
+  // Typical lenU / radU ratio (~4.4) so sculpted blisters stay proportionally round in world space
+  const Y_ASPECT = 4.4;
 
-  // Central dark tarry resin-soaked lesion (tervasroso) on front face (u ~ 0.5 -> +Z)
-  const cx = W * 0.5,
-    cy = H * 0.46;
-  const gradLesion = ctxD.createRadialGradient(cx, cy, 8, cx, cy, W * 0.34);
-  gradLesion.addColorStop(0.0, "rgba(18,11,7,0.98)");
-  gradLesion.addColorStop(0.55, "rgba(34,20,12,0.95)");
-  gradLesion.addColorStop(0.82, "rgba(120,62,22,0.75)");
-  gradLesion.addColorStop(1.0, "rgba(90,62,43,0)");
-  ctxD.fillStyle = gradLesion;
-  ctxD.beginPath();
-  ctxD.ellipse(cx, cy, W * 0.30, H * 0.36, 0, 0, Math.PI * 2);
-  ctxD.fill();
-
-  // Glossy pitch sheen inside blackened lesion
-  const gradGloss = ctxR.createRadialGradient(cx, cy, 6, cx, cy, W * 0.28);
-  gradGloss.addColorStop(0.0, "rgba(55,55,55,0.95)");
-  gradGloss.addColorStop(0.7, "rgba(110,110,110,0.75)");
-  gradGloss.addColorStop(1.0, "rgba(235,235,235,0)");
-  ctxR.fillStyle = gradGloss;
-  ctxR.beginPath();
-  ctxR.ellipse(cx, cy, W * 0.28, H * 0.34, 0, 0, Math.PI * 2);
-  ctxR.fill();
-
-  // Deep vertical bark cracks splitting through the tarry core
-  for (let i = 0; i < 16; i++) {
-    const x0 = cx + (rng() - 0.5) * W * 0.36;
-    const y0 = H * (0.18 + rng() * 0.22);
-    const len = H * (0.28 + rng() * 0.32);
-    ctxD.strokeStyle = "rgba(10,6,4,0.95)";
-    ctxD.lineWidth = 1.5 + rng() * 2.8;
-    ctxD.beginPath();
-    ctxD.moveTo(x0, y0);
-    ctxD.quadraticCurveTo(x0 + (rng() - 0.5) * 10, y0 + len * 0.5, x0 + (rng() - 0.5) * 8, y0 + len);
-    ctxD.stroke();
-    ctxB.strokeStyle = "rgb(15,15,15)";
-    ctxB.lineWidth = ctxD.lineWidth + 1;
-    ctxB.beginPath();
-    ctxB.moveTo(x0, y0);
-    ctxB.quadraticCurveTo(x0 + (rng() - 0.5) * 10, y0 + len * 0.5, x0 + (rng() - 0.5) * 8, y0 + len);
-    ctxB.stroke();
-  }
-
-  // Powdery yellow-orange Cronartium pini aecial spore stipple around lesion margins
-  for (let i = 0; i < 140; i++) {
-    const ang = rng() * Math.PI * 2;
-    const rad = 0.55 + rng() * 0.55;
-    const px = cx + Math.cos(ang) * W * 0.22 * rad;
-    const py = cy + Math.sin(ang) * H * 0.27 * rad;
-    const pr = 1.5 + rng() * 3.8;
-    ctxD.fillStyle = rng() < 0.65 ? "rgba(249,115,22,0.88)" : "rgba(250,204,21,0.82)";
-    ctxD.beginPath();
-    ctxD.arc(px, py, pr, 0, Math.PI * 2);
-    ctxD.fill();
-    ctxB.fillStyle = "rgba(245,245,245,0.8)";
-    ctxB.beginPath();
-    ctxB.arc(px, py, pr, 0, Math.PI * 2);
-    ctxB.fill();
-  }
-
-  // Glistening amber & crystallized pale-cream resin streaks dripping downward
-  for (let i = 0; i < 24; i++) {
-    const rx = cx + (rng() - 0.5) * W * 0.44;
-    const ry = H * (0.34 + rng() * 0.24);
-    const rLen = H * (0.18 + rng() * 0.34);
-    const rw = 1.8 + rng() * 3.2;
-    const gDrip = ctxD.createLinearGradient(rx, ry, rx, ry + rLen);
-    gDrip.addColorStop(0, "rgba(245,158,11,0.92)");
-    gDrip.addColorStop(0.5, "rgba(254,243,199,0.88)");
-    gDrip.addColorStop(1, "rgba(253,230,138,0.05)");
-    ctxD.strokeStyle = gDrip;
-    ctxD.lineWidth = rw;
-    ctxD.lineCap = "round";
-    ctxD.beginPath();
-    ctxD.moveTo(rx, ry);
-    ctxD.lineTo(rx + (rng() - 0.5) * 4, Math.min(H - 12, ry + rLen));
-    ctxD.stroke();
-    // Wet glossy streak in roughness map
-    ctxR.strokeStyle = "rgb(35,35,35)";
-    ctxR.lineWidth = rw + 1;
-    ctxR.beginPath();
-    ctxR.moveTo(rx, ry);
-    ctxR.lineTo(rx, Math.min(H - 12, ry + rLen));
-    ctxR.stroke();
-    ctxB.strokeStyle = "rgba(230,230,230,0.75)";
-    ctxB.lineWidth = rw;
-    ctxB.beginPath();
-    ctxB.moveTo(rx, ry);
-    ctxB.lineTo(rx, Math.min(H - 12, ry + rLen));
-    ctxB.stroke();
-  }
-
-  // Smooth vertical alpha feather at top & bottom edges so sleeve merges seamlessly into bark
-  const imgD = ctxD.getImageData(0, 0, W, H);
-  const dArr = imgD.data;
-  const fadeRows = 34;
-  for (let y = 0; y < H; y++) {
-    let a = 1;
-    if (y < fadeRows) a = y / fadeRows;else if (y > H - 1 - fadeRows) a = (H - 1 - y) / fadeRows;
-    a = a * a * (3 - 2 * a); // smoothstep
-    const rowOff = y * W * 4;
-    for (let x = 0; x < W; x++) {
-      dArr[rowOff + x * 4 + 3] = Math.round(dArr[rowOff + x * 4 + 3] * a);
-    }
-  }
-  ctxD.putImageData(imgD, 0, 0);
-  const diffuseMap = new THREE.CanvasTexture(cDiff);
-  diffuseMap.colorSpace = THREE.SRGBColorSpace;
-  diffuseMap.wrapS = THREE.RepeatWrapping;
-  const bumpMap = new THREE.CanvasTexture(cBump);
-  bumpMap.wrapS = THREE.RepeatWrapping;
-  const roughMap = new THREE.CanvasTexture(cRough);
-  roughMap.wrapS = THREE.RepeatWrapping;
-
-  // Swollen asymmetric spindle collar geometry (open cylinder, unit radius & height).
-  // Rotate by PI first so Three.js CylinderGeometry's u=0.5 (center of canvas
-  // texture, away from the UV seam) lands on +Z, matching the swelling,
-  // 3D orange blisters, resin drips, and close-up camera faceYaw!
-  const sleeveGeo = new THREE.CylinderGeometry(1, 1, 1, 24, 16, true);
+  // 1. Sculpted asymmetric swollen spindle sleeve (u=0.5 aligned to +Z)
+  const sleeveGeo = new THREE.CylinderGeometry(1, 1, 1, radSegs, hSegs, true);
   sleeveGeo.rotateY(Math.PI);
   const sp = sleeveGeo.attributes.position;
   for (let i = 0; i < sp.count; i++) {
     const vx = sp.getX(i),
       vy = sp.getY(i),
       vz = sp.getZ(i);
-    const theta = Math.atan2(vx, vz); // 0 at +Z (front lesion face)
-    const env = Math.sin((vy + 0.5) * Math.PI); // 0 at top/bottom, 1 at middle
-    const front = Math.max(0, Math.cos(theta));
-    const swell = 1.03 + env * (0.10 + 0.20 * front * front) + 0.045 * env * Math.sin(theta * 5 + vy * 11);
+    const theta = Math.atan2(vx, vz);
+    const swell = evalCankerRadius(theta, vy);
     sp.setXYZ(i, vx * swell, vy, vz * swell);
   }
   sleeveGeo.computeVertexNormals();
 
-  // 3D orange aecial blister pustules clustered along swollen lesion margins (+Z face)
+  // 2. Natural small Cronartium pini aecial blister pustules nestled along bark fissures
+  // and rolled callus lips (~6-15 mm real scale, NOT giant spheres!)
   const blisterParts = [];
-  for (let i = 0; i < 34; i++) {
-    const theta = (rng() - 0.5) * 2.1; // centered around +Z
-    const by = (rng() - 0.5) * 0.62;
-    const env = Math.sin((by + 0.5) * Math.PI);
-    const front = Math.max(0, Math.cos(theta));
-    const rSurf = 1.03 + env * (0.10 + 0.20 * front * front) + 0.03;
-    const g = new THREE.SphereGeometry(1, 7, 5).toNonIndexed();
-    const rx = 0.075 + rng() * 0.065;
-    const ry = 0.032 + rng() * 0.032; // compact vertically in unit height
-    const rz = 0.065 + rng() * 0.055;
-    g.scale(rx, ry, rz);
-    g.rotateY(theta);
-    g.translate(Math.sin(theta) * rSurf, by, Math.cos(theta) * rSurf);
-    blisterParts.push(g);
+  const colonyCount = isHero ? 16 : 9;
+  const perColony = isHero ? 5 : 3;
+  const bSegW = isHero ? isTouch ? 10 : 12 : isTouch ? 7 : 8;
+  const bSegH = isHero ? isTouch ? 8 : 10 : isTouch ? 5 : 6;
+  for (let c = 0; c < colonyCount; c++) {
+    const side = c % 4;
+    let cTheta, cY;
+    if (side === 0) {
+      cTheta = 0.24 + rng() * 0.56;
+      cY = (rng() - 0.46) * 0.52;
+    } else if (side === 1) {
+      cTheta = -(0.24 + rng() * 0.56);
+      cY = (rng() - 0.46) * 0.52;
+    } else if (side === 2) {
+      cTheta = (rng() - 0.5) * 0.92;
+      cY = 0.14 + rng() * 0.16;
+    } else {
+      cTheta = (rng() - 0.5) * 0.85;
+      cY = -(0.12 + rng() * 0.16);
+    }
+    const count = perColony + (rng() < 0.4 ? 1 : 0);
+    for (let j = 0; j < count; j++) {
+      const theta = cTheta + (rng() - 0.5) * 0.16;
+      const by = Math.max(-0.34, Math.min(0.34, cY + (rng() - 0.5) * 0.08));
+      const rSurf = evalCankerRadius(theta, by) - 0.012;
+      // Keep SphereGeometry INDEXED during displacement + computeVertexNormals() so
+      // lighting is silky smooth (no flat-faceted poly shading!), then convert to non-indexed.
+      const gIdx = new THREE.SphereGeometry(1, bSegW, bSegH);
+      const gp = gIdx.attributes.position;
+      const gCol = new Float32Array(gp.count * 3);
+      const sz = (0.022 + rng() * 0.028) * (j === 0 ? 1.22 : 0.82);
+      const rx = sz * (0.9 + rng() * 0.35);
+      const ry = sz * (1.0 + rng() * 0.45) / Y_ASPECT;
+      const rz = sz * (0.85 + rng() * 0.35);
+      const ph = rng() * Math.PI * 2;
+      const warmShift = rng();
+      for (let k = 0; k < gp.count; k++) {
+        let px = gp.getX(k),
+          py = gp.getY(k),
+          pz = gp.getZ(k);
+        const outT = Math.max(0, Math.min(1, (pz + 0.45) / 1.45));
+        const ang = Math.atan2(py, px);
+        const wrinkle = 1 + 0.14 * Math.sin(ang * 3 + ph) * outT + 0.08 * Math.cos(ang * 5 - ph);
+        if (pz > 0.72) pz -= (pz - 0.72) * 0.42; // subtle ruptured spore-cup crater at apex
+        px *= rx * wrinkle;
+        py *= ry * wrinkle;
+        pz *= rz * (0.94 + 0.08 * Math.sin(ang * 4 + ph));
+        gp.setXYZ(k, px, py, pz);
+        // Pale papery peridial collar at bark fissure -> rich burnt orange -> bright yellow-orange spore dust
+        let r, gr, b;
+        if (outT < 0.34) {
+          const t = outT / 0.34;
+          r = 0.78 + t * 0.14;
+          gr = 0.72 - t * 0.24;
+          b = 0.60 - t * 0.42;
+        } else if (outT < 0.78) {
+          const t = (outT - 0.34) / 0.44;
+          r = 0.92 + t * 0.06;
+          gr = 0.48 - t * 0.06 + warmShift * 0.10;
+          b = 0.18 - t * 0.12;
+        } else {
+          const t = (outT - 0.78) / 0.22;
+          r = 0.98;
+          gr = 0.56 + t * 0.26;
+          b = 0.08 + t * 0.07;
+        }
+        gCol[k * 3] = r;
+        gCol[k * 3 + 1] = gr;
+        gCol[k * 3 + 2] = b;
+      }
+      gIdx.setAttribute("color", new THREE.BufferAttribute(gCol, 3));
+      gIdx.computeVertexNormals();
+      gIdx.rotateY(theta);
+      gIdx.translate(Math.sin(theta) * rSurf, by, Math.cos(theta) * rSurf);
+      const g = gIdx.toNonIndexed();
+      gIdx.dispose();
+      blisterParts.push(g);
+    }
   }
   const blisterGeo = mergeSimpleGeoms(blisterParts);
 
-  // Glossy vertical amber/cream resin tears dripping down lower +Z lesion face
+  // 3. Outward-wound clinging glossy resin teardrops & short organic pitch runs
   const resinParts = [];
-  for (let i = 0; i < 11; i++) {
-    const theta = (rng() - 0.5) * 1.65;
-    const len = 0.14 + rng() * 0.22;
-    const by = -0.04 - rng() * 0.26;
-    const env = Math.sin((by + 0.5) * Math.PI);
-    const front = Math.max(0, Math.cos(theta));
-    const rSurf = 1.04 + env * (0.10 + 0.20 * front * front) + 0.025;
-    const g = new THREE.SphereGeometry(1, 6, 5).toNonIndexed();
-    g.scale(0.055 + rng() * 0.035, len * 0.5, 0.045 + rng() * 0.03);
-    g.rotateY(theta);
-    g.translate(Math.sin(theta) * rSurf, by, Math.cos(theta) * rSurf);
+  const dripCount = isHero ? 16 : 8;
+  const rSegs = isHero ? isTouch ? 10 : 14 : 8;
+  const vSteps = isHero ? isTouch ? 10 : 14 : 8;
+  for (let i = 0; i < dripCount; i++) {
+    const baseTheta = (rng() - 0.5) * 1.30;
+    const yTop = 0.14 - rng() * 0.28;
+    const len = 0.065 + rng() * 0.15; // realistic compact pitch runs & hanging teardrops
+    const yBot = Math.max(-0.36, yTop - len);
+    const maxW = 0.022 + rng() * 0.024;
+    const maxD = 0.024 + rng() * 0.024; // plump rounded 3D beads that catch directional specular
+    const wiggleAmp = (rng() - 0.5) * 0.055;
+    const wiggleFreq = 1.2 + rng() * 1.1;
+    const crystallized = rng() < 0.38;
+
+    // Build INDEXED smooth tube so computeVertexNormals() produces smooth rounded specular highlights
+    const vPos = [];
+    const vCol = [];
+    const vIdx = [];
+    for (let vi = 0; vi <= vSteps; vi++) {
+      const t = vi / vSteps; // 0 = top fissure source, 1 = bottom droplet tip
+      const y = yTop + (yBot - yTop) * t;
+      const th = baseTheta + wiggleAmp * Math.sin(t * Math.PI * wiggleFreq);
+      const rSurf = evalCankerRadius(th, y);
+      let profile;
+      if (t < 0.18) profile = Math.sin(t / 0.18 * Math.PI * 0.5) * 0.50;else if (t < 0.68) profile = 0.50 + 0.18 * Math.sin((t - 0.18) / 0.50 * Math.PI) + 0.26 * ((t - 0.18) / 0.50);else {
+        const u = (t - 0.68) / 0.32;
+        // Plump hanging teardrop bulb closing smoothly at tip
+        profile = Math.max(0.05, (0.76 + 0.62 * Math.sin(u * Math.PI * 0.60)) * Math.sqrt(Math.max(0, 1 - u * u)));
+      }
+      const wRad = maxW * profile;
+      const dRad = maxD * (0.85 + 0.60 * t) * profile;
+      const nx = Math.sin(th),
+        nz = Math.cos(th);
+      const tx = nz,
+        tz = -nx;
+      const cx = nx * (rSurf - 0.008),
+        cz = nz * (rSurf - 0.008);
+
+      // Deep rich translucent pine amber -> warm golden honey / pale crystallized wax at bulb tip
+      const crMix = crystallized ? 0.28 + 0.52 * t : 0.04 + 0.28 * t * t;
+      const cR = 0.56 + crMix * 0.36;
+      const cG = 0.26 + crMix * 0.52;
+      const cB = 0.04 + crMix * 0.54;
+      for (let ri = 0; ri < rSegs; ri++) {
+        const phi = ri / rSegs * Math.PI * 2;
+        const cp = Math.cos(phi),
+          sp2 = Math.sin(phi);
+        const outAmt = sp2 >= 0 ? sp2 * dRad * 1.25 : sp2 * dRad * 0.35;
+        const vx = cx + tx * (cp * wRad) + nx * (dRad * 0.32 + outAmt);
+        const vz = cz + tz * (cp * wRad) + nz * (dRad * 0.32 + outAmt);
+        vPos.push(vx, y, vz);
+        vCol.push(cR, cG, cB);
+      }
+    }
+    for (let vi = 0; vi < vSteps; vi++) {
+      const row0 = vi * rSegs;
+      const row1 = (vi + 1) * rSegs;
+      for (let ri = 0; ri < rSegs; ri++) {
+        const rn = (ri + 1) % rSegs;
+        // Outward-facing CCW winding: (+dphi) x (+dvi) = +normal
+        vIdx.push(row0 + ri, row0 + rn, row1 + ri, row0 + rn, row1 + rn, row1 + ri);
+      }
+    }
+    const gIdx = new THREE.BufferGeometry();
+    gIdx.setAttribute("position", new THREE.Float32BufferAttribute(vPos, 3));
+    gIdx.setAttribute("color", new THREE.Float32BufferAttribute(vCol, 3));
+    gIdx.setIndex(vIdx);
+    gIdx.computeVertexNormals();
+    const g = gIdx.toNonIndexed();
+    gIdx.dispose();
     resinParts.push(g);
   }
   const resinGeo = mergeSimpleGeoms(resinParts);
+  return {
+    sleeveGeo,
+    blisterGeo,
+    resinGeo
+  };
+}
+function getCankerResources() {
+  if (_cankerRes) return _cankerRes;
+  // 2:1 aspect ratio matches cylinder circumference (~1.0 m) vs height (~0.55 m)
+  // so every bark grain, crack, and spore speckle has square, undistorted texels!
+  const W = IS_TOUCH ? 512 : 1024;
+  const H = IS_TOUCH ? 256 : 512;
+
+  // Fast deterministic periodic 2D value noise + fBm for photorealistic pixel-level bark/tar
+  const hash2 = (ix, iy, seed) => {
+    let h = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return ((h ^ h >>> 16) >>> 0) / 4294967295;
+  };
+  const vnoise = (x, y, px, seed) => {
+    const x0 = Math.floor(x),
+      y0 = Math.floor(y);
+    const fx = x - x0,
+      fy = y - y0;
+    const ux = fx * fx * (3 - 2 * fx),
+      uy = fy * fy * (3 - 2 * fy);
+    const ix0 = (x0 % px + px) % px;
+    const ix1 = (ix0 + 1) % px;
+    const a = hash2(ix0, y0, seed),
+      b = hash2(ix1, y0, seed);
+    const c = hash2(ix0, y0 + 1, seed),
+      d = hash2(ix1, y0 + 1, seed);
+    return a + (b - a) * ux + (c + (d - c) * ux - (a + (b - a) * ux)) * uy;
+  };
+  const fbm = (u, v, freqX, freqY, seed) => {
+    let sum = 0,
+      amp = 0.52,
+      fx = freqX,
+      fy = freqY;
+    for (let o = 0; o < 4; o++) {
+      sum += amp * vnoise(u * fx, v * fy, fx, seed + o * 17);
+      fx *= 2;
+      fy *= 2;
+      amp *= 0.5;
+    }
+    return sum;
+  };
+  const cDiff = document.createElement("canvas");
+  cDiff.width = W;
+  cDiff.height = H;
+  const ctxD = cDiff.getContext("2d");
+  const imgD = ctxD.createImageData(W, H);
+  const dArr = imgD.data;
+  const cRough = document.createElement("canvas");
+  cRough.width = W;
+  cRough.height = H;
+  const ctxR = cRough.getContext("2d");
+  const imgR = ctxR.createImageData(W, H);
+  const rArr = imgR.data;
+  const hBuf = new Float32Array(W * H);
+  const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const sstep = (e0, e1, x) => {
+    const t = clamp01((x - e0) / (e1 - e0));
+    return t * t * (3 - 2 * t);
+  };
+  for (let y = 0; y < H; y++) {
+    const v = y / (H - 1); // 0 = top, 1 = bottom
+    for (let x = 0; x < W; x++) {
+      const u = x / W; // 0.5 = +Z front lesion center
+      const idx = y * W + x;
+      const p4 = idx * 4;
+
+      // Multi-scale Scots pine bark plates & vertical fissures
+      const warp = (fbm(u, v, 8, 4, 11) - 0.5) * 0.035;
+      const barkRidge = fbm(u + warp, v, 24, 5, 23);
+      const barkFine = fbm(u, v, 64, 14, 41);
+      const plateBreak = fbm(u, v, 14, 12, 67);
+      // Ridged deep vertical crevices
+      const rawCrack = 1 - Math.abs(barkRidge - 0.5) * 2;
+      const fissure = Math.pow(clamp01(rawCrack), 2.6);
+      const plateHeight = clamp01(barkRidge * 0.6 + barkFine * 0.25 + plateBreak * 0.15 - fissure * 0.45);
+
+      // Base Scots pine bark palette calibrated in sRGB to match HIGH pine GLB bark
+      let r = 46 + plateHeight * 86 + (plateBreak - 0.5) * 26;
+      let g = 33 + plateHeight * 60 + (plateBreak - 0.5) * 18;
+      let b = 24 + plateHeight * 40 + (plateBreak - 0.5) * 12;
+      // Subtle warm russet pine-bark flecks on raised plates
+      const russet = sstep(0.54, 0.84, plateHeight) * sstep(0.42, 0.78, plateBreak);
+      r += russet * 36;
+      g += russet * 16;
+      b += russet * 6;
+      // Deepen dark bark cracks
+      const crackDark = 1 - fissure * 0.58;
+      r *= crackDark;
+      g *= crackDark;
+      b *= crackDark;
+      let height = plateHeight;
+      let rough = 0.90 - fissure * 0.05 + (barkFine - 0.5) * 0.08;
+
+      // Organic multi-lobed tarry Cronartium pini lesion centered at (u=0.5, v=0.48)
+      const du = (u - 0.5) * 2.0; // -1..1 around trunk
+      const dv = (v - 0.48) * 2.0; // -1..1 vertically
+      const shapeNoise = (fbm(u, v, 10, 6, 91) - 0.5) * 0.28 + (barkRidge - 0.5) * 0.14;
+      const dist = Math.hypot(du / 0.44, dv / 0.68) + shapeNoise;
+      const lesionCore = 1 - sstep(0.32, 0.88, dist);
+      const lesionOuter = 1 - sstep(0.75, 1.15, dist);
+      const callusRim = sstep(0.55, 0.82, dist) * (1 - sstep(0.88, 1.18, dist));
+
+      // Resin-soaked blackened tar core (tervasroso) calibrated in sRGB so bark cracks stay legible
+      if (lesionCore > 0.001) {
+        const tarCrack = Math.pow(clamp01(1 - Math.abs(fbm(u + warp * 1.5, v, 32, 7, 113) - 0.5) * 2), 2.8);
+        const tarR = 42 + plateHeight * 52 + barkFine * 18 - tarCrack * 30;
+        const tarG = 28 + plateHeight * 34 + barkFine * 12 - tarCrack * 20;
+        const tarB = 20 + plateHeight * 22 + barkFine * 8 - tarCrack * 14;
+        r = r * (1 - lesionCore) + tarR * lesionCore;
+        g = g * (1 - lesionCore) + tarG * lesionCore;
+        b = b * (1 - lesionCore) + tarB * lesionCore;
+        height = height * (1 - lesionCore * 0.30) - lesionCore * (0.18 + tarCrack * 0.38);
+        rough = rough * (1 - lesionCore) + (0.24 + barkFine * 0.16) * lesionCore;
+      }
+
+      // Warm reddish-amber exposed inner bark & swollen callus margin
+      if (callusRim > 0.001) {
+        r += callusRim * 52 * plateHeight;
+        g += callusRim * 22 * plateHeight;
+        b += callusRim * 6 * plateHeight;
+        height += callusRim * 0.24;
+      }
+
+      // Fine granular powdery orange-yellow aecial spore dusting tucked in rim cracks
+      const sporeNoise = fbm(u, v, 48, 24, 137);
+      const sporeMask = callusRim * sstep(0.46, 0.72, sporeNoise) * (0.35 + 0.65 * fissure);
+      if (sporeMask > 0.001) {
+        const yMix = sstep(0.52, 0.80, barkFine);
+        const spR = 232 + yMix * 16;
+        const spG = 108 + yMix * 74;
+        const spB = 18 + yMix * 14;
+        r = r * (1 - sporeMask * 0.85) + spR * (sporeMask * 0.85);
+        g = g * (1 - sporeMask * 0.85) + spG * (sporeMask * 0.85);
+        b = b * (1 - sporeMask * 0.85) + spB * (sporeMask * 0.85);
+        height += sporeMask * 0.14;
+        rough = Math.max(rough, 0.92);
+      }
+
+      // Glossy wet amber & crystallized cream resin seepage down lower lesion fissures
+      const dripZone = (1 - sstep(0.0, 0.42, Math.abs(du))) * sstep(0.26, 0.44, v) * (1 - sstep(0.76, 0.94, v));
+      const dripNoise = fbm(u + warp * 0.6, v * 0.35, 36, 4, 163);
+      const resinVein = dripZone * sstep(0.60, 0.76, dripNoise) * (0.45 + 0.55 * fissure);
+      if (resinVein > 0.001) {
+        const wax = sstep(0.52, 0.82, v);
+        const resR = 175 + wax * 58;
+        const resG = 102 + wax * 112;
+        const resB = 18 + wax * 150;
+        const k = clamp01(resinVein * 1.15);
+        r = r * (1 - k) + resR * k;
+        g = g * (1 - k) + resG * k;
+        b = b * (1 - k) + resB * k;
+        height += k * 0.16;
+        rough = rough * (1 - k) + (0.10 + wax * 0.14) * k;
+      }
+
+      // Organic noise-modulated alpha feathering at top, bottom, and side/back edges
+      // so the lesion melts tightly into the real GLB pine bark with zero silhouette haze
+      const edgeNoise = (barkRidge - 0.5) * 0.12 + (plateBreak - 0.5) * 0.06;
+      const topA = sstep(0.06, 0.24, v + edgeNoise);
+      const botA = sstep(0.06, 0.24, 1 - v - edgeNoise);
+      const sideA = 1 - sstep(0.32, 0.52, Math.abs(du) + edgeNoise * 0.5);
+      const alpha = clamp01(topA * botA * sideA);
+      dArr[p4] = Math.max(0, Math.min(255, Math.round(r)));
+      dArr[p4 + 1] = Math.max(0, Math.min(255, Math.round(g)));
+      dArr[p4 + 2] = Math.max(0, Math.min(255, Math.round(b)));
+      dArr[p4 + 3] = Math.round(alpha * 255);
+      const rv = Math.max(18, Math.min(250, Math.round(rough * 255)));
+      rArr[p4] = rv;
+      rArr[p4 + 1] = rv;
+      rArr[p4 + 2] = rv;
+      rArr[p4 + 3] = 255;
+      hBuf[idx] = clamp01(height);
+    }
+  }
+  ctxD.putImageData(imgD, 0, 0);
+  ctxR.putImageData(imgR, 0, 0);
+
+  // Convert 32-bit float heightfield directly into crisp tangent-space normal map (Sobel 3x3)
+  const cNorm = document.createElement("canvas");
+  cNorm.width = W;
+  cNorm.height = H;
+  const ctxN = cNorm.getContext("2d");
+  const nImg = ctxN.createImageData(W, H);
+  const nArr = nImg.data;
+  const nStr = 4.2;
+  const hAt = (x, y) => {
+    const wx = (x + W) % W;
+    const cy2 = y < 0 ? 0 : y >= H ? H - 1 : y;
+    return hBuf[cy2 * W + wx];
+  };
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const tl = hAt(x - 1, y - 1),
+        t = hAt(x, y - 1),
+        tr = hAt(x + 1, y - 1);
+      const l = hAt(x - 1, y),
+        r = hAt(x + 1, y);
+      const bl = hAt(x - 1, y + 1),
+        b = hAt(x, y + 1),
+        br = hAt(x + 1, y + 1);
+      const dx = (tr + 2 * r + br - (tl + 2 * l + bl)) * nStr;
+      const dy = (bl + 2 * b + br - (tl + 2 * t + tr)) * nStr;
+      const dz = 1.0;
+      const inv = 1 / Math.hypot(dx, dy, dz);
+      const idx = (y * W + x) * 4;
+      nArr[idx] = Math.round((-dx * inv * 0.5 + 0.5) * 255);
+      nArr[idx + 1] = Math.round((dy * inv * 0.5 + 0.5) * 255);
+      nArr[idx + 2] = Math.round((dz * inv * 0.5 + 0.5) * 255);
+      nArr[idx + 3] = 255;
+    }
+  }
+  ctxN.putImageData(nImg, 0, 0);
+  const diffuseMap = new THREE.CanvasTexture(cDiff);
+  diffuseMap.colorSpace = THREE.SRGBColorSpace;
+  diffuseMap.wrapS = THREE.RepeatWrapping;
+  diffuseMap.anisotropy = 4;
+  const normalMap = new THREE.CanvasTexture(cNorm);
+  normalMap.wrapS = THREE.RepeatWrapping;
+  normalMap.anisotropy = 4;
+  const roughMap = new THREE.CanvasTexture(cRough);
+  roughMap.wrapS = THREE.RepeatWrapping;
+  roughMap.anisotropy = 4;
+  const hero = buildCankerGeomTier(true, IS_TOUCH);
+  const stand = buildCankerGeomTier(false, IS_TOUCH);
   const sleeveMat = new THREE.MeshStandardMaterial({
     map: diffuseMap,
-    bumpMap,
-    bumpScale: 0.035,
+    normalMap,
+    normalScale: new THREE.Vector2(1.4, 1.4),
     roughnessMap: roughMap,
-    roughness: 0.9,
-    metalness: 0.04,
+    roughness: 0.94,
+    metalness: 0.03,
     transparent: true,
     depthWrite: true,
-    alphaTest: 0.04,
-    side: THREE.DoubleSide
+    alphaTest: 0.03,
+    side: THREE.FrontSide
   });
   const blisterMat = new THREE.MeshStandardMaterial({
-    color: "#fb923c",
-    emissive: "#ea580c",
-    emissiveIntensity: 0.22,
-    roughness: 0.68,
+    vertexColors: true,
+    emissive: "#b45309",
+    emissiveIntensity: 0.10,
+    roughness: 0.78,
     metalness: 0.0
   });
-  const resinMat = new THREE.MeshStandardMaterial({
-    color: "#fde68a",
-    roughness: 0.12,
-    metalness: 0.05,
+  const resinMat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    emissive: "#291002",
+    emissiveIntensity: 0.10,
+    roughness: 0.10,
+    metalness: 0.02,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.04,
     transparent: true,
     opacity: 0.88
   });
   _cankerRes = {
-    sleeveGeo,
-    blisterGeo,
-    resinGeo,
+    hero,
+    stand,
     sleeveMat,
     blisterMat,
     resinMat
@@ -3910,7 +4165,8 @@ function getPineTrunkMetrics(hM) {
   };
 }
 
-// (s46) Pooled 3D procedural canker renderer (3 draw calls for all infected pines)
+// (s46, s52) Two-tier pooled 3D procedural canker renderer:
+// high-poly hero mesh for macro close-up inspection + instanced pool for stand trees.
 function RustCankers({
   cankers
 }) {
@@ -3925,47 +4181,73 @@ function RustCankers({
   const res = useMemo(() => getCankerResources(), []);
   const objs = useMemo(() => {
     if (!cankers || !cankers.length) return null;
-    const n = cankers.length;
-    const sleeveIm = new THREE.InstancedMesh(res.sleeveGeo, res.sleeveMat, n);
-    const blisterIm = new THREE.InstancedMesh(res.blisterGeo, res.blisterMat, n);
-    const resinIm = new THREE.InstancedMesh(res.resinGeo, res.resinMat, n);
-    sleeveIm.frustumCulled = false;
-    blisterIm.frustumCulled = false;
-    resinIm.frustumCulled = false;
+    const heroList = [];
+    const otherList = [];
+    for (const c of cankers) {
+      if (c.hero) heroList.push(c);else otherList.push(c);
+    }
     const dummy = new THREE.Object3D();
     const col = new THREE.Color();
-    let bCount = 0;
-    for (let i = 0; i < n; i++) {
-      const c = cankers[i];
+    const placeMatrix = c => {
       const tm = getPineTrunkMetrics(c.hM);
-      // Rotate model-space trunk center offset by tree yaw to match InstancedModel
       const wx = c.x + (tm.cx * c.cy + tm.cz * c.sy);
       const wz = c.z + (-tm.cx * c.sy + tm.cz * c.cy);
       const wy = c.y + c.cankerYM * U_PER_M;
       const lenU = c.cankerLenM * U_PER_M;
-      const radU = tm.r * (c.hero ? 1.08 : 1.06);
+      const radU = tm.r * (c.hero ? 1.008 : 1.006);
       dummy.position.set(wx, wy, wz);
       dummy.rotation.set(0, c.faceYaw, 0);
       dummy.scale.set(radU, lenU, radU);
       dummy.updateMatrix();
-      sleeveIm.setMatrixAt(i, dummy.matrix);
-      resinIm.setMatrixAt(i, dummy.matrix);
-      // Darker weathered bark tint on dead snags; warm active tint on living lesions
-      if (c.snag) col.setRGB(0.68, 0.65, 0.62);else if (c.hero) col.setRGB(1.05, 1.0, 0.96);else col.setRGB(0.95, 0.92, 0.88);
-      sleeveIm.setColorAt(i, col);
-      // Active orange aecial blisters on sporulating pines (hero always shows them)
-      if (!c.snag || c.hero) {
-        blisterIm.setMatrixAt(bCount++, dummy.matrix);
+      return dummy.matrix;
+    };
+    let heroGroup = null;
+    if (heroList.length) {
+      heroGroup = new THREE.Group();
+      for (const c of heroList) {
+        const mat = placeMatrix(c);
+        const sMesh = new THREE.Mesh(res.hero.sleeveGeo, res.sleeveMat);
+        const rMesh = new THREE.Mesh(res.hero.resinGeo, res.resinMat);
+        const bMesh = new THREE.Mesh(res.hero.blisterGeo, res.blisterMat);
+        for (const m of [sMesh, rMesh, bMesh]) {
+          m.matrixAutoUpdate = false;
+          m.matrix.copy(mat);
+          m.frustumCulled = false;
+          heroGroup.add(m);
+        }
       }
     }
-    sleeveIm.count = n;
-    resinIm.count = n;
-    blisterIm.count = bCount;
-    sleeveIm.instanceMatrix.needsUpdate = true;
-    if (sleeveIm.instanceColor) sleeveIm.instanceColor.needsUpdate = true;
-    resinIm.instanceMatrix.needsUpdate = true;
-    blisterIm.instanceMatrix.needsUpdate = true;
+    let sleeveIm = null,
+      blisterIm = null,
+      resinIm = null;
+    if (otherList.length) {
+      const n = otherList.length;
+      sleeveIm = new THREE.InstancedMesh(res.stand.sleeveGeo, res.sleeveMat, n);
+      blisterIm = new THREE.InstancedMesh(res.stand.blisterGeo, res.blisterMat, n);
+      resinIm = new THREE.InstancedMesh(res.stand.resinGeo, res.resinMat, n);
+      sleeveIm.frustumCulled = false;
+      blisterIm.frustumCulled = false;
+      resinIm.frustumCulled = false;
+      let bCount = 0;
+      for (let i = 0; i < n; i++) {
+        const c = otherList[i];
+        const mat = placeMatrix(c);
+        sleeveIm.setMatrixAt(i, mat);
+        resinIm.setMatrixAt(i, mat);
+        if (c.snag) col.setRGB(0.68, 0.65, 0.62);else col.setRGB(0.95, 0.92, 0.88);
+        sleeveIm.setColorAt(i, col);
+        if (!c.snag) blisterIm.setMatrixAt(bCount++, mat);
+      }
+      sleeveIm.count = n;
+      resinIm.count = n;
+      blisterIm.count = bCount;
+      sleeveIm.instanceMatrix.needsUpdate = true;
+      if (sleeveIm.instanceColor) sleeveIm.instanceColor.needsUpdate = true;
+      resinIm.instanceMatrix.needsUpdate = true;
+      blisterIm.instanceMatrix.needsUpdate = true;
+    }
     return {
+      heroGroup,
       sleeveIm,
       blisterIm,
       resinIm
@@ -3973,17 +4255,19 @@ function RustCankers({
   }, [cankers, res, modelVer]);
   useEffect(() => () => {
     if (objs) {
-      objs.sleeveIm.dispose();
-      objs.blisterIm.dispose();
-      objs.resinIm.dispose();
+      if (objs.sleeveIm) objs.sleeveIm.dispose();
+      if (objs.blisterIm) objs.blisterIm.dispose();
+      if (objs.resinIm) objs.resinIm.dispose();
     }
   }, [objs]);
   if (!objs) return null;
-  return /*#__PURE__*/React.createElement("group", null, /*#__PURE__*/React.createElement("primitive", {
+  return /*#__PURE__*/React.createElement("group", null, objs.heroGroup && /*#__PURE__*/React.createElement("primitive", {
+    object: objs.heroGroup
+  }), objs.sleeveIm && /*#__PURE__*/React.createElement("primitive", {
     object: objs.sleeveIm
-  }), /*#__PURE__*/React.createElement("primitive", {
+  }), objs.resinIm && /*#__PURE__*/React.createElement("primitive", {
     object: objs.resinIm
-  }), objs.blisterIm.count > 0 && /*#__PURE__*/React.createElement("primitive", {
+  }), objs.blisterIm && objs.blisterIm.count > 0 && /*#__PURE__*/React.createElement("primitive", {
     object: objs.blisterIm
   }));
 }
