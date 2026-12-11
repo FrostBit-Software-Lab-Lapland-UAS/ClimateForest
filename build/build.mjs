@@ -18,11 +18,14 @@ const [srcDir = "../src", outDir = "../dist"] = process.argv.slice(2);
 const BABEL_CDN_RE = /<script src="https:\/\/unpkg\.com\/@babel\/standalone[^"]*"><\/script>\s*\n?/;
 const BUILD_MARKER_RE = /<!--\s*build:\s*([a-z0-9-]+)\s+(\d+)\s+\((\d{4}-\d{2}-\d{2})\)\s*-->/;
 
+const isVrDir = path.basename(path.resolve(srcDir)).toLowerCase() === "vr";
+
 function build(file) {
   const html = fs.readFileSync(path.join(srcDir, file), "utf8");
   const bm = html.match(BUILD_MARKER_RE);
   if (!bm) throw new Error(file + ": missing standardized <!-- build: <page> <N> (YYYY-MM-DD) --> marker");
-  const expectedPage = file.replace(/\.html$/i, "");
+  const basePage = file.replace(/\.html$/i, "");
+  const expectedPage = isVrDir && !basePage.endsWith("-vr") ? `${basePage}-vr` : basePage;
   if (bm[1] !== expectedPage)
     throw new Error(`${file}: build marker page "${bm[1]}" does not match filename "${expectedPage}"`);
   const m = html.match(/<script type="text\/babel" data-type="module">([\s\S]*?)<\/script>/);
@@ -58,4 +61,11 @@ function build(file) {
 
 const files = fs.readdirSync(srcDir).filter((f) => f.endsWith(".html"));
 const report = files.map(build);
+// Copy companion ES modules (e.g. vr/vr-shared.js) alongside compiled VR pages
+if (isVrDir) {
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const jsFile of fs.readdirSync(srcDir).filter((f) => /\.(m?js)$/i.test(f))) {
+    fs.copyFileSync(path.join(srcDir, jsFile), path.join(outDir, jsFile));
+  }
+}
 console.table(report);

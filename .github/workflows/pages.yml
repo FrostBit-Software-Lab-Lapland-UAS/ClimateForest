@@ -27,7 +27,9 @@ jobs:
           node-version: "22"
 
       - name: Build precompiled dist/
-        run: node build/build.mjs . dist
+        run: |
+          node build/build.mjs . dist
+          if [ -d vr ]; then node build/build.mjs vr dist/vr; fi
 
       - name: Generate dist/site-config.json (if variables set)
         env:
