@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand-vr 7 (2026-12-11) -->
+<!-- build: stand-vr 8 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Forest Stand (Quest 3)</title>
@@ -5508,6 +5508,7 @@ const _vrUp = new THREE.Vector3(0, 1, 0);
 
 function VRStandRig({
   glRef,
+  vrCtrlRef,
   vrActive,
   vrAerial,
   setVrAerial,
@@ -5522,9 +5523,25 @@ function VRStandRig({
   worldRotRef,
   worldShiftRef,
 }) {
-  const { gl, camera, scene, invalidate } = useThree();
+  const { gl, camera, scene, invalidate, xr: r3fXr } = useThree();
   const panelOpenRef = useRef(true);
   const [panelOpen, setPanelOpen] = useState(true);
+
+  // Dedicated untouched PerspectiveCamera (parent === null) for WebXR rendering —
+  // 100% isolated from R3F / OrbitControls and identical to proven vr/test.html!
+  const xrCamera = useMemo(() => {
+    const c = new THREE.PerspectiveCamera(70, 1, 0.1, 2500);
+    c.position.set(0, 1.6, 0);
+    return c;
+  }, []);
+
+  // Disconnect R3F's built-in sessionstart/sessionend listener permanently so R3F
+  // never calls handleXRFrame or overwrites gl.xr.setAnimationLoop behind our back!
+  useEffect(() => {
+    if (r3fXr && typeof r3fXr.disconnect === "function") {
+      r3fXr.disconnect();
+    }
+  }, [r3fXr]);
 
   // Player pose in 1:1 world meters (yaw = 0 faces -Z North; +yaw turns left/CCW)
   const playerRef = useRef({ x: 0, y: 0, z: 0, yaw: 0, spawned: false });
@@ -5635,6 +5652,8 @@ function VRStandRig({
 
   const tickVRRef = useRef(null);
   const lastXRTsRef = useRef(0);
+  const latestSpawnRef = useRef({ walkSpawn: null, groundMeters: () => null });
+  latestSpawnRef.current = { walkSpawn, groundMeters };
 
   tickVRRef.current = (rawDt) => {
     try {
@@ -5805,8 +5824,8 @@ function VRStandRig({
     }
   };
 
-  // Attach controllers directly to scene root (never reparent camera!) and use
-  // gl.xr.setAnimationLoop (NOT gl.setAnimationLoop, which starts a conflicting window rAF!).
+  // (stand-vr 8) Expose prepareXR() (called BEFORE gl.xr.setSession, identical to
+  // proven vr/test.html!) and cleanupXR() (called on sessionend).
   useEffect(() => {
     const c0 = gl.xr.getController(0);
     const c1 = gl.xr.getController(1);
@@ -5830,22 +5849,23 @@ function VRStandRig({
     c0.addEventListener("connected", h0);
     c1.addEventListener("connected", h1);
 
-    if (vrActive) {
+    const prepareXR = () => {
       vrIsPresentingFlag = true;
       gl.shadowMap.enabled = false;
-      // Keep camera at scene root (parent === null) — identical to proven vr/test.html!
-      if (camera.parent) camera.parent.remove(camera);
+      gl.shadowMap.autoUpdate = false;
       scene.add(c0, c1, g0, g1);
       scene.add(teleportVis.group);
       scene.add(vrPanel.mesh);
       edges.reset();
 
-      const sx = walkSpawn && Number.isFinite(walkSpawn.x) ? walkSpawn.x * WORLD_SCALE : 0;
-      const sz = walkSpawn && Number.isFinite(walkSpawn.z) ? walkSpawn.z * WORLD_SCALE : 0;
-      const gh = groundMeters(sx, sz);
+      const curWalkSpawn = latestSpawnRef.current.walkSpawn;
+      const curGroundMeters = latestSpawnRef.current.groundMeters;
+      const sx = curWalkSpawn && Number.isFinite(curWalkSpawn.x) ? curWalkSpawn.x * WORLD_SCALE : 0;
+      const sz = curWalkSpawn && Number.isFinite(curWalkSpawn.z) ? curWalkSpawn.z * WORLD_SCALE : 0;
+      const gh = curGroundMeters(sx, sz);
       playerRef.current = {
         x: sx,
-        y: (gh !== null ? gh + 0.15 : 0) + (vrAerial ? 26 : 0),
+        y: (gh !== null ? gh + 0.12 : 0),
         z: sz,
         yaw: 0,
         spawned: gh !== null,
@@ -5853,26 +5873,31 @@ function VRStandRig({
       applyWorldPivot();
 
       panelOpenRef.current = true;
-      setPanelOpen(true);
       vrPanel.mesh.visible = true;
       vrPanel.mesh.position.set(0, 1.42, -0.95);
       vrPanel.mesh.rotation.set(0, 0, 0);
 
-      // (stand-vr 7) Stop any window.rAF started by R3F's sessionstart listener, then hook
-      // ONLY gl.xr.setAnimationLoop and render strictly inside valid WebXR frames (xrFrame != null).
+      // Register gl.setAnimationLoop BEFORE gl.xr.setSession (exact same order as vr/test.html!):
+      // when setSession fires sessionstart, Three.js automatically stops window.rAF and runs ONLY XR!
       lastXRTsRef.current = 0;
-      gl.setAnimationLoop(null);
-      gl.xr.setAnimationLoop((ts, xrFrame) => {
-        if (!xrFrame) return;
+      gl.setAnimationLoop((ts, xrFrame) => {
+        if (!gl.xr.isPresenting || !xrFrame) return;
         const dt = lastXRTsRef.current ? (ts - lastXRTsRef.current) / 1000 : 0.016;
         lastXRTsRef.current = ts;
         if (tickVRRef.current) tickVRRef.current(dt);
         vrTickHooks.forEach((fn) => { try { fn(dt); } catch {} });
-        gl.render(scene, camera);
+        try {
+          gl.render(scene, xrCamera);
+        } catch (err) {
+          if (xrDiagRef && xrDiagRef.current) xrDiagRef.current.err = "render:" + String((err && err.message) || err);
+        }
       });
-    } else {
+    };
+
+    const cleanupXR = () => {
       vrIsPresentingFlag = false;
-      gl.xr.setAnimationLoop(null);
+      gl.setAnimationLoop(null);
+      gl.shadowMap.autoUpdate = true;
       gl.shadowMap.enabled = true;
       scene.remove(c0, c1, g0, g1);
       scene.remove(teleportVis.group);
@@ -5881,11 +5906,14 @@ function VRStandRig({
       if (worldShiftRef.current) worldShiftRef.current.position.set(0, 0, 0);
       teleportVis.hide();
       invalidate();
-    }
+    };
+
+    if (vrCtrlRef) vrCtrlRef.current = { prepareXR, cleanupXR };
 
     return () => {
+      if (vrCtrlRef) vrCtrlRef.current = null;
       vrIsPresentingFlag = false;
-      gl.xr.setAnimationLoop(null);
+      gl.setAnimationLoop(null);
       c0.removeEventListener("connected", h0);
       c1.removeEventListener("connected", h1);
       scene.remove(c0, c1, g0, g1);
@@ -5893,7 +5921,7 @@ function VRStandRig({
       if (vrPanel.mesh.parent) vrPanel.mesh.parent.remove(vrPanel.mesh);
     };
     // eslint-disable-next-line
-  }, [vrActive]);
+  }, [gl, scene, xrCamera]);
 
   useEffect(() => {
     if (vrActive && typeof gl.xr.setFoveation === "function") {
@@ -5907,6 +5935,7 @@ function VRStandRig({
 function App() {
   // (stand-vr 1) Quest 3 WebXR state & comfort preferences
   const glRef = useRef(null);
+  const vrCtrlRef = useRef(null);
   const vrJumpRef = useRef(null);
   const worldRotRef = useRef(null);
   const worldShiftRef = useRef(null);
@@ -5941,16 +5970,21 @@ function App() {
       const ca = ctx && ctx.getContextAttributes ? ctx.getContextAttributes() : {};
       xrDiagRef.current = { frames: 0, presenting: false, ctxLost: false, xrCompat: !!ca.xrCompatible, hasLayers: false, rigPos: "", err: "" };
       setVrDiagText("");
+      gl.shadowMap.enabled = false;
+      gl.shadowMap.autoUpdate = false;
       await startXRSession(gl, {
         mode: "immersive-vr",
         foveation: vrComfort.foveation ? 1.0 : 0.0,
-        onStart: (session) => {
+        beforeSetSession: (session) => {
           xrDiagRef.current.hasLayers = !!(session && session.renderState && session.renderState.layers !== undefined);
+          if (vrCtrlRef.current) vrCtrlRef.current.prepareXR();
           setWalkMode(false);
           setVrAerial(false);
           setVrActive(true);
         },
+        onStart: () => {},
         onEnd: () => {
+          if (vrCtrlRef.current) vrCtrlRef.current.cleanupXR();
           const d = xrDiagRef.current;
           setVrDiagText(`XR diag: frames=${d.frames} presenting=${d.presenting} xrCompat=${d.xrCompat} layers=${d.hasLayers} ctxLost=${d.ctxLost} rig=[${d.rigPos}]${d.err ? " err=" + d.err : ""}`);
           setVrActive(false);
@@ -5958,6 +5992,8 @@ function App() {
         },
       });
     } catch (e) {
+      gl.shadowMap.autoUpdate = true;
+      gl.shadowMap.enabled = shadowsOn;
       setVrError(String((e && e.message) || e));
     }
   };
@@ -7245,7 +7281,6 @@ function App() {
       <div style={{ position: "absolute", inset: 0 }}>
         {anchor && viewCells.length > 0 && (
           <Canvas
-            frameloop={vrActive ? "never" : "always"}
             dpr={[1, 1.5]}
             camera={{ position: [120, 85, 120], fov: 55, near: 0.12, far: 2800 }}
             // (stand-vr 6) Explicit xrCompatible WebGL2 context + shadows disabled while vrActive
@@ -7298,6 +7333,7 @@ function App() {
             </group>
             <VRStandRig
               glRef={glRef}
+              vrCtrlRef={vrCtrlRef}
               vrActive={vrActive}
               vrAerial={vrAerial}
               setVrAerial={setVrAerial}

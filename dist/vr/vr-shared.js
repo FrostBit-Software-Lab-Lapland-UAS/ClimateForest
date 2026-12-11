@@ -42,7 +42,7 @@ export function createXRRenderer(canvas, { antialias = false } = {}) {
   return renderer;
 }
 
-export async function startXRSession(gl, { mode = "immersive-vr", foveation = 0.0, onStart, onEnd, onError } = {}) {
+export async function startXRSession(gl, { mode = "immersive-vr", foveation = 0.0, beforeSetSession, onStart, onEnd, onError } = {}) {
   try {
     if (!navigator.xr) throw new Error("WebXR is not available in this browser");
     const supported = await navigator.xr.isSessionSupported(mode);
@@ -58,6 +58,7 @@ export async function startXRSession(gl, { mode = "immersive-vr", foveation = 0.
       if (onEnd) onEnd();
     };
     session.addEventListener("end", handleEnd);
+    if (beforeSetSession) beforeSetSession(session, mode);
     await gl.xr.setSession(session);
     if (typeof gl.xr.setFoveation === "function") {
       try { gl.xr.setFoveation(foveation); } catch {}
