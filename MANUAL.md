@@ -1,4 +1,4 @@
-# North Finland Terrain Viewer — User Manual
+# ClimateForest 3D Visualization — User Manual
 
 Interactive 3D terrain, forest-stand, and pine blister rust (*Cronartium pini* / *tervasroso*) visualization tool for Finnish Lapland, built on open Finnish geospatial data (National Land Survey of Finland / Maanmittauslaitos and Finnish Forest Centre / Suomen metsäkeskus).
 
@@ -37,33 +37,33 @@ You can link directly to any location or specific forest stand in emails, slides
 - Coordinates use **WGS84 decimal degrees** with a dot decimal separator (e.g. `lat=66.5039&lon=25.7294`), the same format copied from Google Maps or Karttapaikka.
 - If no URL parameters are provided, the top-left panel expands automatically so the search box and presets are immediately visible.
 
-### Ready-to-Use Email Link Templates
+### Ready-to-Use Email Links
 
-Replace `<BASE_URL>` with your deployed GitHub Pages URL (for example `https://frostbit-software-lab-lapland-uas.github.io/<repo-name>`):
+Direct links to the deployed site (`https://frostbit-software-lab-lapland-uas.github.io/climateforest`):
 
 - **Regional overview — Rovaniemi / Ounasvaara:**
   ```text
-  <BASE_URL>/map.html?lat=66.503900&lon=25.729400
+  https://frostbit-software-lab-lapland-uas.github.io/climateforest/map.html?lat=66.503900&lon=25.729400
   ```
 - **Close-up forest stands — Syväsenvaara, Rovaniemi:**
   ```text
-  <BASE_URL>/index.html?lat=66.559223&lon=25.860784
+  https://frostbit-software-lab-lapland-uas.github.io/climateforest/index.html?lat=66.559223&lon=25.860784
   ```
 - **Specific forest stand (exact WFS `fid`) — Kemijärvi fertile pure pine (`stand.24022641`):**
   ```text
-  <BASE_URL>/stand.html?lat=66.750509&lon=27.370940&fid=stand.24022641
+  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=66.750509&lon=27.370940&fid=stand.24022641
   ```
 - **Specific forest stand — Sodankylä young pole pine (`stand.41374131`):**
   ```text
-  <BASE_URL>/stand.html?lat=67.428352&lon=26.629639&fid=stand.41374131
+  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=67.428352&lon=26.629639&fid=stand.41374131
   ```
 - **Specific forest stand — Rovaniemi mixed pine–birch (`stand.28504916`):**
   ```text
-  <BASE_URL>/stand.html?lat=66.559223&lon=25.860784&fid=stand.28504916
+  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=66.559223&lon=25.860784&fid=stand.28504916
   ```
 - **Specific forest stand — Sodankylä 5.2 ha mature stand for split comparison & trail (`stand.41375531`):**
   ```text
-  <BASE_URL>/stand.html?lat=67.430011&lon=26.612327&fid=stand.41375531
+  https://frostbit-software-lab-lapland-uas.github.io/climateforest/stand.html?lat=67.430011&lon=26.612327&fid=stand.41375531
   ```
 
 ---
