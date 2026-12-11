@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand-vr 8 (2026-12-11) -->
+<!-- build: stand-vr 9 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Forest Stand (Quest 3)</title>
@@ -172,7 +172,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { QUEST_UA_RE, checkXRSupport, createXRRenderer, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, buildComfortVignette, createBillboardMesh, createVRPanel } from "./vr-shared.js";
+import { QUEST_UA_RE, checkXRSupport, createXRRenderer, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, buildComfortVignette, createBillboardMesh, createVRPanel } from "./vr-shared.js?v=9";
 import { Sky } from "three/addons/objects/Sky.js";
 import * as GeoTIFF from "geotiff";
 
@@ -6544,7 +6544,10 @@ function VRStandRig({
     const h1 = onConnected(c1, g1);
     c0.addEventListener("connected", h0);
     c1.addEventListener("connected", h1);
+    let prepared = false;
     const prepareXR = () => {
+      if (prepared) return;
+      prepared = true;
       vrIsPresentingFlag = true;
       gl.shadowMap.enabled = false;
       gl.shadowMap.autoUpdate = false;
@@ -6573,8 +6576,8 @@ function VRStandRig({
       // Register gl.setAnimationLoop BEFORE gl.xr.setSession (exact same order as vr/test.html!):
       // when setSession fires sessionstart, Three.js automatically stops window.rAF and runs ONLY XR!
       lastXRTsRef.current = 0;
-      gl.setAnimationLoop((ts, xrFrame) => {
-        if (!gl.xr.isPresenting || !xrFrame) return;
+      gl.setAnimationLoop(ts => {
+        if (!gl.xr.isPresenting) return;
         const dt = lastXRTsRef.current ? (ts - lastXRTsRef.current) / 1000 : 0.016;
         lastXRTsRef.current = ts;
         if (tickVRRef.current) tickVRRef.current(dt);
@@ -6591,10 +6594,9 @@ function VRStandRig({
       });
     };
     const cleanupXR = () => {
+      prepared = false;
       vrIsPresentingFlag = false;
       gl.setAnimationLoop(null);
-      gl.shadowMap.autoUpdate = true;
-      gl.shadowMap.enabled = true;
       scene.remove(c0, c1, g0, g1);
       scene.remove(teleportVis.group);
       scene.remove(vrPanel.mesh);
@@ -6651,7 +6653,13 @@ function App() {
   });
   const [vrActive, setVrActive] = useState(false);
   const [vrError, setVrError] = useState(null);
-  const [vrDiagText, setVrDiagText] = useState("");
+  const [vrDiagText, setVrDiagText] = useState(() => {
+    try {
+      return sessionStorage.getItem("cf_vr_diag") || "";
+    } catch {
+      return "";
+    }
+  });
   const [vrAerial, setVrAerial] = useState(false);
   const [vrTab, setVrTab] = useState("stand");
   const [vrComfort, setVrComfort] = useState({
@@ -6695,18 +6703,24 @@ function App() {
           setVrAerial(false);
           setVrActive(true);
         },
-        onStart: () => {},
+        onStart: session => {
+          xrDiagRef.current.hasLayers = !!(session && session.renderState && session.renderState.layers !== undefined);
+          if (vrCtrlRef.current) vrCtrlRef.current.prepareXR();
+          setVrActive(true);
+        },
         onEnd: () => {
           if (vrCtrlRef.current) vrCtrlRef.current.cleanupXR();
           const d = xrDiagRef.current;
-          setVrDiagText(`XR diag: frames=${d.frames} presenting=${d.presenting} xrCompat=${d.xrCompat} layers=${d.hasLayers} ctxLost=${d.ctxLost} rig=[${d.rigPos}]${d.err ? " err=" + d.err : ""}`);
+          const msg = `v9 XR diag: frames=${d.frames} presenting=${d.presenting} xrCompat=${d.xrCompat} layers=${d.hasLayers} ctxLost=${d.ctxLost} rig=[${d.rigPos}]${d.err ? " err=" + d.err : ""}`;
+          try {
+            sessionStorage.setItem("cf_vr_diag", msg);
+          } catch {}
+          setVrDiagText(msg);
           setVrActive(false);
           setVrAerial(false);
         }
       });
     } catch (e) {
-      gl.shadowMap.autoUpdate = true;
-      gl.shadowMap.enabled = shadowsOn;
       setVrError(String(e && e.message || e));
     }
   };
@@ -8284,19 +8298,19 @@ function App() {
       near: 0.12,
       far: 2800
     }
-    // (stand-vr 6) Explicit xrCompatible WebGL2 context + shadows disabled while vrActive
-    // so R3F configure() never re-enables gl.shadowMap.enabled during Quest 3 XR!
+    // (stand-vr 9) Explicit xrCompatible WebGL2 context + shadows={false} ALWAYS so
+    // gl.shadowMap FBOs & shader recompiles never interfere with Quest 3 XRProjectionLayer!
     ,
     gl: canvas => createXRRenderer(canvas, {
       antialias: false
     }),
-    shadows: !vrActive && shadowsOn
+    shadows: false
   }, /*#__PURE__*/React.createElement("color", {
     attach: "background",
     args: [theme === "dark" ? "#22304a" : "#87ceeb"]
   }), /*#__PURE__*/React.createElement("ambientLight", {
-    intensity: vrActive ? 0.55 : 0.7
-  }), vrActive ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("hemisphereLight", {
+    intensity: 0.55
+  }), /*#__PURE__*/React.createElement("hemisphereLight", {
     args: ["#e0f2fe", "#14532d", 0.95]
   }), /*#__PURE__*/React.createElement("directionalLight", {
     position: [140, 190, 90],
@@ -8304,24 +8318,7 @@ function App() {
   }), /*#__PURE__*/React.createElement("directionalLight", {
     position: [-120, 80, -140],
     intensity: 0.35
-  })) : skyOn ? /*#__PURE__*/React.createElement(Atmosphere, {
-    theme: theme,
-    hour: hour,
-    shadows: shadowsOn,
-    walk: walkMode,
-    vrActive: vrActive,
-    vrAerial: vrAerial
-  }) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(ShadowSun, {
-    dir: FIXED_SUN_DIR,
-    intensity: 1.2,
-    shadows: shadowsOn,
-    walk: walkMode,
-    vrActive: vrActive,
-    vrAerial: vrAerial
-  }), /*#__PURE__*/React.createElement("directionalLight", {
-    position: [-120, 80, -140],
-    intensity: 0.3
-  })), /*#__PURE__*/React.createElement("group", {
+  }), /*#__PURE__*/React.createElement("group", {
     ref: worldRotRef
   }, /*#__PURE__*/React.createElement("group", {
     ref: worldShiftRef
@@ -8465,7 +8462,7 @@ function App() {
       fontSize: 12,
       color: xrSupport.vr ? "#86efac" : "#94a3b8"
     }
-  }, xrSupport.vr ? "WebXR Ready · True 1:1 Stereo" : "Desktop Preview (open in Quest 3 Browser for Stereo VR)"), /*#__PURE__*/React.createElement("a", {
+  }, xrSupport.vr ? "WebXR Ready · True 1:1 Stereo · v9" : "Desktop Preview (open in Quest 3 Browser for Stereo VR) · v9"), /*#__PURE__*/React.createElement("a", {
     href: viewLL ? "../stand.html?lat=" + viewLL.lat.toFixed(7) + "&lon=" + viewLL.lon.toFixed(7) + (selStand && selStand.id ? "&fid=" + encodeURIComponent(String(selStand.id)) : "") : "../stand.html",
     style: {
       fontSize: 12,
