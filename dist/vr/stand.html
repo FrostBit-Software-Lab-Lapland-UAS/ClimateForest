@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand-vr 3 (2026-12-11) -->
+<!-- build: stand-vr 4 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Forest Stand (Quest 3)</title>
@@ -172,7 +172,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { QUEST_UA_RE, checkXRSupport, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, buildComfortVignette, createBillboardMesh, createVRPanel } from "./vr-shared.js";
+import { QUEST_UA_RE, checkXRSupport, createXRRenderer, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, buildComfortVignette, createBillboardMesh, createVRPanel } from "./vr-shared.js";
 import { Sky } from "three/addons/objects/Sky.js";
 import * as GeoTIFF from "geotiff";
 
@@ -6160,7 +6160,8 @@ function VRStandRig({
   vrJumpRef,
   panelSpec,
   onQuickCanker,
-  onNextTrailStop
+  onNextTrailStop,
+  xrDiagRef
 }) {
   const {
     gl,
@@ -6190,10 +6191,17 @@ function VRStandRig({
     right: null
   });
 
-  // Expose renderer to 2D Enter VR button
+  // Expose renderer to 2D Enter VR button & watch for WebGL context loss
   useEffect(() => {
     glRef.current = gl;
-  }, [gl, glRef]);
+    const dom = gl && gl.domElement;
+    if (!dom) return;
+    const onLost = e => {
+      if (xrDiagRef && xrDiagRef.current) xrDiagRef.current.ctxLost = true;
+    };
+    dom.addEventListener("webglcontextlost", onLost);
+    return () => dom.removeEventListener("webglcontextlost", onLost);
+  }, [gl, glRef, xrDiagRef]);
 
   // Dispose procedural VR meshes on unmount
   useEffect(() => () => {
@@ -6314,6 +6322,12 @@ function VRStandRig({
   useFrame((_, rawDt) => {
     if (!vrActive || !rigRef.current) return;
     try {
+      if (xrDiagRef && xrDiagRef.current) {
+        xrDiagRef.current.frames++;
+        xrDiagRef.current.presenting = !!gl.xr.isPresenting;
+        const p = rigRef.current.position;
+        xrDiagRef.current.rigPos = `${p.x.toFixed(1)},${p.y.toFixed(1)},${p.z.toFixed(1)}`;
+      }
       const dt = Math.min(0.05, rawDt || 0.016);
       const rig = rigRef.current;
 
@@ -6444,7 +6458,7 @@ function VRStandRig({
       vigLevelRef.current += (targetVig - vigLevelRef.current) * Math.min(1, dt * 8);
       vignette.setIntensity(vigLevelRef.current);
     } catch (err) {
-      // Never let an XR input quirk abort R3F's gl.render(scene, camera)
+      if (xrDiagRef && xrDiagRef.current) xrDiagRef.current.err = String(err && err.message || err);
     }
   });
   return /*#__PURE__*/React.createElement("group", {
@@ -6456,12 +6470,22 @@ function App() {
   const glRef = useRef(null);
   const vrJumpRef = useRef(null);
   const trailCycleRef = useRef(0);
+  const xrDiagRef = useRef({
+    frames: 0,
+    presenting: false,
+    ctxLost: false,
+    xrCompat: false,
+    hasLayers: false,
+    rigPos: "",
+    err: ""
+  });
   const [xrSupport, setXrSupport] = useState({
     vr: false,
     ar: false
   });
   const [vrActive, setVrActive] = useState(false);
   const [vrError, setVrError] = useState(null);
+  const [vrDiagText, setVrDiagText] = useState("");
   const [vrAerial, setVrAerial] = useState(false);
   const [vrTab, setVrTab] = useState("stand");
   const [vrComfort, setVrComfort] = useState({
@@ -6481,15 +6505,30 @@ function App() {
       return;
     }
     try {
+      const ctx = gl.getContext ? gl.getContext() : null;
+      const ca = ctx && ctx.getContextAttributes ? ctx.getContextAttributes() : {};
+      xrDiagRef.current = {
+        frames: 0,
+        presenting: false,
+        ctxLost: false,
+        xrCompat: !!ca.xrCompatible,
+        hasLayers: false,
+        rigPos: "",
+        err: ""
+      };
+      setVrDiagText("");
       await startXRSession(gl, {
         mode: "immersive-vr",
         foveation: vrComfort.foveation ? 1.0 : 0.0,
-        onStart: () => {
+        onStart: session => {
+          xrDiagRef.current.hasLayers = !!(session && session.renderState && session.renderState.layers !== undefined);
           setWalkMode(false);
           setVrAerial(false);
           setVrActive(true);
         },
         onEnd: () => {
+          const d = xrDiagRef.current;
+          setVrDiagText(`XR diag: frames=${d.frames} presenting=${d.presenting} xrCompat=${d.xrCompat} layers=${d.hasLayers} ctxLost=${d.ctxLost} rig=[${d.rigPos}]${d.err ? " err=" + d.err : ""}`);
           setVrActive(false);
           setVrAerial(false);
         }
@@ -8072,17 +8111,13 @@ function App() {
       near: 0.12,
       far: 2800
     }
-    // (stand-vr 3) Quest 3 WebXR fixes:
-    //  - xrCompatible: true at context creation prevents CONTEXT_LOST_WEBGL on Enter VR
-    //  - antialias: false avoids Three.js r160 XRProjectionLayer samples:4 black screen on Quest 3
-    //  - constant dpr avoids calling setSize/setPixelRatio during active XR presentation
-    //  - standard depth buffer (no logarithmicDepthBuffer) for Adreno Early-Z speed
+    // (stand-vr 4) Explicit WebGL2 context with xrCompatible: true (Three.js r160
+    // ignores xrCompatible in WebGLRenderer options), antialias: false to avoid
+    // r160 XRProjectionLayer samples:4 black screen on Quest 3, standard depth buffer.
     ,
-    gl: {
-      antialias: false,
-      xrCompatible: true,
-      powerPreference: "high-performance"
-    },
+    gl: canvas => createXRRenderer(canvas, {
+      antialias: false
+    }),
     shadows: true
   }, /*#__PURE__*/React.createElement("color", {
     attach: "background",
@@ -8150,7 +8185,8 @@ function App() {
     vrJumpRef: vrJumpRef,
     panelSpec: vrPanelSpec,
     onQuickCanker: inspectCankerCloseup,
-    onNextTrailStop: cycleNextTrailStop
+    onNextTrailStop: cycleNextTrailStop,
+    xrDiagRef: xrDiagRef
   }), /*#__PURE__*/React.createElement(VRWorldSigns, {
     signs: worldSigns,
     visible: vrActive && !hideSigns
@@ -8260,7 +8296,17 @@ function App() {
       padding: "5px 12px",
       borderRadius: 8
     }
-  }, vrError)), walkMode && !demoMode && /*#__PURE__*/React.createElement("div", {
+  }, vrError), vrDiagText && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: "#bae6fd",
+      background: "rgba(15,23,42,0.92)",
+      border: "1px solid rgba(56,189,248,0.4)",
+      padding: "4px 10px",
+      borderRadius: 8,
+      fontFamily: "monospace"
+    }
+  }, vrDiagText)), walkMode && !demoMode && /*#__PURE__*/React.createElement("div", {
     style: {
       position: "absolute",
       left: 18,

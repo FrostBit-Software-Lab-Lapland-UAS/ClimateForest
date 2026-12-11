@@ -23,6 +23,25 @@ export async function checkXRSupport() {
   return { vr, ar };
 }
 
+// Create a WebGLRenderer whose underlying WebGL2 context is explicitly created
+// with xrCompatible: true (Three.js r160's WebGLRenderer constructor ignores
+// xrCompatible in its options object, forcing a late makeXRCompatible() switch
+// that can drop the WebGL context on Quest 3).
+export function createXRRenderer(canvas, { antialias = false } = {}) {
+  const attrs = {
+    alpha: true,
+    depth: true,
+    stencil: false,
+    antialias,
+    powerPreference: "high-performance",
+    xrCompatible: true,
+  };
+  const ctx = canvas.getContext("webgl2", attrs) || canvas.getContext("webgl", attrs);
+  const renderer = new THREE.WebGLRenderer({ canvas, context: ctx || undefined, antialias });
+  renderer.xr.enabled = true;
+  return renderer;
+}
+
 export async function startXRSession(gl, { mode = "immersive-vr", foveation = 0.0, onStart, onEnd, onError } = {}) {
   try {
     if (!navigator.xr) throw new Error("WebXR is not available in this browser");
