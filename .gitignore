@@ -1,1 +1,3 @@
 build/babel.min.js
+site-config.json
+dist/site-config.json

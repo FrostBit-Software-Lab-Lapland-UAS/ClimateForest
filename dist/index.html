@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: index 68 (2026-12-09) -->
+<!-- build: index 69 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>Forest stands</title>
@@ -1708,7 +1708,9 @@ const MODEL_SCALE = 1; // fine-tune if models look off; 1 = normalized
 const IS_TOUCH = (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false);
 function treeModelUrl(species, size, lod) {
   const name = species === 1 ? "Pine" : species === 2 ? "Spruce" : "Birch";
-  return `${siteCfg.modelsBase}models/Tree_${name}_${size}_${lod}.glb`;
+  const base = siteCfg.modelsBase;
+  const prefix = /\/models\/$/i.test(base) ? base : `${base}models/`;
+  return `${prefix}Tree_${name}_${size}_${lod}.glb`;
 }
 const treeModelCache = new Map(); // "sp/size/lod" -> {done, model}
 const treeModelLoaded = new Set(); // subscribers bumped on every load
@@ -1721,7 +1723,7 @@ function loadTreeModel(species, size, lod) {
     model: null
   };
   treeModelCache.set(key, entry);
-  new GLTFLoader().load(treeModelUrl(species, size, lod), gltf => {
+  siteCfgReady.then(() => new GLTFLoader().load(treeModelUrl(species, size, lod), gltf => {
     const parts = [];
     let bb = null;
     gltf.scene.updateMatrixWorld(true);
@@ -1759,7 +1761,7 @@ function loadTreeModel(species, size, lod) {
     entry.done = true;
     treeModelLoaded.forEach(fn => fn());
   } // 404 etc
-  );
+  ));
   return entry;
 }
 
