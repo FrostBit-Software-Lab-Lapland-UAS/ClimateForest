@@ -2,6 +2,8 @@
 
 Sources for the North Finland Terrain Viewer — 3D terrain and forest-stand visualization for Finnish Lapland, plus an in-progress Swedish edition (`se/`).
 
+For end-user instructions, controls, pine blister rust simulator walkthroughs, and shareable URL query parameters (`?lat=&lon=&fid=`), see **[MANUAL.md](./MANUAL.md)**.
+
 ## Repository layout
 
 The deployed site consists of **standalone single-file HTML apps** (React via esm.sh CDN + Babel, no build step). These HTML files *are* the sources:
