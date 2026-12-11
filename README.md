@@ -1,8 +1,8 @@
-# terrain-viewer
+# ClimateForest
 
-Sources for the North Finland Terrain Viewer — 3D terrain and forest-stand visualization for Finnish Lapland, plus an in-progress Swedish edition (`se/`).
+Sources for **ClimateForest 3D Visualization** — 3D terrain, forest-stand, and pine blister rust visualization for Finnish Lapland, plus an in-progress Swedish edition (`se/`).
 
-For end-user instructions, controls, pine blister rust simulator walkthroughs, and shareable URL query parameters (`?lat=&lon=&fid=`), see **[MANUAL.md](./MANUAL.md)**.
+For end-user instructions, controls, pine blister rust simulator walkthroughs, and shareable URL query parameters (`?lat=&lon=&fid=`), see **[MANUAL.md](./MANUAL.md)** (or the printable **[MANUAL.pdf](./MANUAL.pdf)**).
 
 ## Repository layout
 
@@ -28,7 +28,7 @@ node build/build.mjs . dist   # or: node build/build.mjs <srcDir> <outDir>
 
 ## Installation & Deployment
 
-All internal links and fetches (`key.php`, `search.php`, `models/Tree_*.glb`, `index.html`, `stand.html`, `map.html`) use **relative paths**, so the app runs out of the box from any web root or subdirectory (e.g. `https://example.com/terrain-viewer/`).
+All internal links and fetches (`key.php`, `search.php`, `models/Tree_*.glb`, `index.html`, `stand.html`, `map.html`) use **relative paths**, so the app runs out of the box from any web root or subdirectory (e.g. `https://example.com/ClimateForest/`).
 
 ### Quick start — Regional view only (`map.html`)
 
@@ -46,13 +46,13 @@ The Finnish 2 m DEM and geocoding endpoints require a free **MML (National Land 
 2. **Keep `config.php` outside the web root** (e.g. `../config.php` or `../../config.php`, referenced by `key.php` and `search.php`) so your MML API key can never be served as plain text if PHP is ever disabled.
 3. **Clone or upload the project** to your web server:
    ```bash
-   git clone <your-repo-url> terrain-viewer
+   git clone https://github.com/FrostBit-Software-Lab-Lapland-UAS/ClimateForest.git
    ```
    Serve the precompiled **`dist/`** directory (recommended for mobile speed — no Babel download/transpile) or copy `dist/*.html` to your web root.
 4. **Wire up the server-only files (`key.php`, `search.php`, `models/`)**:
    - Place `key.php`, `search.php`, and your `models/` folder (`Tree_<Pine|Spruce|Birch>_<S|M|L>_<LOW|MEDIUM|HIGH>.glb`) alongside the deployed HTML files — or keep them in a separate directory outside the git checkout and symlink them into `dist/`:
      ```bash
-     cd terrain-viewer/dist
+     cd ClimateForest/dist
      ln -s /path/to/terrain-assets/key.php .
      ln -s /path/to/terrain-assets/search.php .
      ln -s /path/to/terrain-assets/models .
@@ -62,8 +62,8 @@ The Finnish 2 m DEM and geocoding endpoints require a free **MML (National Land 
    Copy `site-config.example.json` to `site-config.json` alongside the deployed HTML files and set your external base URLs:
    ```json
    {
-     "apiBase": "https://api.example.com/terrain-viewer",
-     "modelsBase": "https://assets.example.com/terrain-viewer"
+     "apiBase": "https://api.example.com/climateforest",
+     "modelsBase": "https://assets.example.com/climateforest"
    }
    ```
    - `apiBase` prefixes `key.php` and `search.php` (used by `index.html`, `stand.html`, and `map.html`).
