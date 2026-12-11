@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand-vr 2 (2026-12-11) -->
+<!-- build: stand-vr 3 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Forest Stand (Quest 3)</title>
@@ -5611,6 +5611,7 @@ function VRStandRig({
       const gh = groundMeters(sx, sz);
       rig.position.set(sx, (gh !== null ? gh : 0) + (vrAerial ? 26 : 0), sz);
       rig.rotation.set(0, 0, 0);
+      rig.updateMatrixWorld(true);
 
       panelOpenRef.current = true;
       setPanelOpen(true);
@@ -5645,6 +5646,7 @@ function VRStandRig({
 
   useFrame((_, rawDt) => {
     if (!vrActive || !rigRef.current) return;
+    try {
     const dt = Math.min(0.05, rawDt || 0.016);
     const rig = rigRef.current;
 
@@ -5774,6 +5776,9 @@ function VRStandRig({
     const targetVig = vrComfort.vignette ? movingAmt : 0;
     vigLevelRef.current += (targetVig - vigLevelRef.current) * Math.min(1, dt * 8);
     vignette.setIntensity(vigLevelRef.current);
+    } catch (err) {
+      // Never let an XR input quirk abort R3F's gl.render(scene, camera)
+    }
   });
 
   return <group ref={rigRef} />;
@@ -5793,7 +5798,7 @@ function App() {
     snapTurn: true,
     vignette: true,
     fastWalk: false,
-    foveation: true,
+    foveation: false,
   });
 
   useEffect(() => {
@@ -7109,10 +7114,14 @@ function App() {
       <div style={{ position: "absolute", inset: 0 }}>
         {anchor && viewCells.length > 0 && (
           <Canvas
-            dpr={vrActive ? 1 : [1, 1.5]}
+            dpr={[1, 1.5]}
             camera={{ position: [120, 85, 120], fov: 55, near: 0.12, far: 2800 }}
-            // (stand-vr 1) Standard depth buffer (no logarithmicDepthBuffer) for Quest 3 Early-Z stereo speed
-            gl={{ antialias: true, powerPreference: "high-performance" }}
+            // (stand-vr 3) Quest 3 WebXR fixes:
+            //  - xrCompatible: true at context creation prevents CONTEXT_LOST_WEBGL on Enter VR
+            //  - antialias: false avoids Three.js r160 XRProjectionLayer samples:4 black screen on Quest 3
+            //  - constant dpr avoids calling setSize/setPixelRatio during active XR presentation
+            //  - standard depth buffer (no logarithmicDepthBuffer) for Adreno Early-Z speed
+            gl={{ antialias: false, xrCompatible: true, powerPreference: "high-performance" }}
             shadows
           >
             <color attach="background" args={[theme === "dark" ? "#22304a" : "#9fc4e8"]} />

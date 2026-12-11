@@ -23,29 +23,26 @@ export async function checkXRSupport() {
   return { vr, ar };
 }
 
-export async function startXRSession(gl, { mode = "immersive-vr", foveation = 1.0, onStart, onEnd, onError } = {}) {
+export async function startXRSession(gl, { mode = "immersive-vr", foveation = 0.0, onStart, onEnd, onError } = {}) {
   try {
     if (!navigator.xr) throw new Error("WebXR is not available in this browser");
     const supported = await navigator.xr.isSessionSupported(mode);
     if (!supported) throw new Error(`${mode} is not supported on this device`);
-    const ctx = gl.getContext ? gl.getContext() : null;
-    if (ctx && typeof ctx.makeXRCompatible === "function") {
-      try { await ctx.makeXRCompatible(); } catch {}
-    }
     const optionalFeatures = ["local-floor", "bounded-floor"];
     if (mode === "immersive-ar") optionalFeatures.push("dom-overlay");
+    // Request XR session directly inside the click gesture (canvas already created with xrCompatible: true)
     const session = await navigator.xr.requestSession(mode, { optionalFeatures });
     gl.xr.enabled = true;
     gl.xr.setReferenceSpaceType("local-floor");
-    if (typeof gl.xr.setFoveation === "function") {
-      try { gl.xr.setFoveation(foveation); } catch {}
-    }
     const handleEnd = () => {
       session.removeEventListener("end", handleEnd);
       if (onEnd) onEnd();
     };
     session.addEventListener("end", handleEnd);
     await gl.xr.setSession(session);
+    if (typeof gl.xr.setFoveation === "function") {
+      try { gl.xr.setFoveation(foveation); } catch {}
+    }
     if (onStart) onStart(session, mode);
     return session;
   } catch (err) {
@@ -317,6 +314,7 @@ export function buildComfortVignette() {
   mesh.position.set(0, 0, -0.22);
   mesh.renderOrder = 999;
   mesh.frustumCulled = false;
+  mesh.visible = false; // stays hidden until smooth movement ramps intensity
   return {
     mesh,
     setIntensity(v) {

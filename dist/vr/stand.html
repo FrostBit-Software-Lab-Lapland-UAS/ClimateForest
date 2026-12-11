@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand-vr 2 (2026-12-11) -->
+<!-- build: stand-vr 3 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Forest Stand (Quest 3)</title>
@@ -6280,6 +6280,7 @@ function VRStandRig({
       const gh = groundMeters(sx, sz);
       rig.position.set(sx, (gh !== null ? gh : 0) + (vrAerial ? 26 : 0), sz);
       rig.rotation.set(0, 0, 0);
+      rig.updateMatrixWorld(true);
       panelOpenRef.current = true;
       setPanelOpen(true);
       vrPanel.mesh.visible = true;
@@ -6312,135 +6313,139 @@ function VRStandRig({
   }, [vrActive, vrComfort.foveation, gl]);
   useFrame((_, rawDt) => {
     if (!vrActive || !rigRef.current) return;
-    const dt = Math.min(0.05, rawDt || 0.016);
-    const rig = rigRef.current;
+    try {
+      const dt = Math.min(0.05, rawDt || 0.016);
+      const rig = rigRef.current;
 
-    // 1. Pending external teleport jumps (VR Tablet buttons / A / B shortcuts)
-    if (vrJumpRef.current) {
-      const j = vrJumpRef.current;
-      vrJumpRef.current = null;
-      const nextAerial = j.aerial !== undefined ? j.aerial : false;
-      if (j.aerial !== undefined) setVrAerial(nextAerial);
-      teleportRigTo(j.x, j.z, j.yaw ?? null, nextAerial);
-      if (j.closePanel) {
-        panelOpenRef.current = false;
-        setPanelOpen(false);
-        vrPanel.mesh.visible = false;
+      // 1. Pending external teleport jumps (VR Tablet buttons / A / B shortcuts)
+      if (vrJumpRef.current) {
+        const j = vrJumpRef.current;
+        vrJumpRef.current = null;
+        const nextAerial = j.aerial !== undefined ? j.aerial : false;
+        if (j.aerial !== undefined) setVrAerial(nextAerial);
+        teleportRigTo(j.x, j.z, j.yaw ?? null, nextAerial);
+        if (j.closePanel) {
+          panelOpenRef.current = false;
+          setPanelOpen(false);
+          vrPanel.mesh.visible = false;
+        }
       }
-    }
-    const session = gl.xr.getSession();
-    const inp = readQuestInput(session);
+      const session = gl.xr.getSession();
+      const inp = readQuestInput(session);
 
-    // 2. Left Y -> toggle floating VR Control Tablet in front of player
-    if (edges.pressed("L_Y", inp.left.btnSecondary)) {
-      const next = !panelOpenRef.current;
-      panelOpenRef.current = next;
-      setPanelOpen(next);
-      vrPanel.mesh.visible = next;
-      if (next) summonPanelInFront();
-    }
-
-    // 3. Left X -> toggle Aerial Overview (+26 m above canopy) <-> Ground Walk (1:1)
-    if (edges.pressed("L_X", inp.left.btnPrimary)) {
-      const nextAerial = !vrAerial;
-      setVrAerial(nextAerial);
-      camera.getWorldPosition(_vrHeadW);
-      const gh = groundMeters(_vrHeadW.x, _vrHeadW.z);
-      if (gh !== null) rig.position.y = nextAerial ? gh + 26 : gh;
-    }
-
-    // 4. Right A -> instant Teleport to Stem Canker Close-up (1.15 m facing hero pine)
-    if (edges.pressed("R_A", inp.right.btnPrimary) && onQuickCanker) {
-      onQuickCanker();
-    }
-
-    // 5. Right B -> cycle Guided Infestation Trail stops
-    if (edges.pressed("R_B", inp.right.btnSecondary) && onNextTrailStop) {
-      onNextTrailStop();
-    }
-
-    // 6. Left Thumbstick -> smooth head-directed walk (or aerial flight)
-    let movingAmt = 0;
-    if (Math.abs(inp.left.sx) > 0.01 || Math.abs(inp.left.sy) > 0.01) {
-      camera.getWorldDirection(_vrHeadDir);
-      _vrHeadDir.y = 0;
-      if (_vrHeadDir.lengthSq() > 1e-4) _vrHeadDir.normalize();
-      const rightX = -_vrHeadDir.z,
-        rightZ = _vrHeadDir.x;
-      const baseSpeed = vrComfort.fastWalk ? 5.2 : 2.6;
-      const speed = vrAerial ? baseSpeed * 3.2 : baseSpeed;
-      const fwd = -inp.left.sy;
-      const strafe = inp.left.sx;
-      rig.position.x += (_vrHeadDir.x * fwd + rightX * strafe) * speed * dt;
-      rig.position.z += (_vrHeadDir.z * fwd + rightZ * strafe) * speed * dt;
-      camera.getWorldPosition(_vrHeadW);
-      const gh = groundMeters(_vrHeadW.x, _vrHeadW.z);
-      if (gh !== null) {
-        const targetY = vrAerial ? gh + 26 : gh;
-        rig.position.y += (targetY - rig.position.y) * Math.min(1, dt * 10);
+      // 2. Left Y -> toggle floating VR Control Tablet in front of player
+      if (edges.pressed("L_Y", inp.left.btnSecondary)) {
+        const next = !panelOpenRef.current;
+        panelOpenRef.current = next;
+        setPanelOpen(next);
+        vrPanel.mesh.visible = next;
+        if (next) summonPanelInFront();
       }
-      movingAmt = Math.min(1, Math.hypot(fwd, strafe));
-    }
 
-    // 7. Right Thumbstick Left/Right -> Snap Turn (+-30 deg) or Smooth Turn around head XZ
-    const snapRight = edges.pressed("R_SNAP_R", inp.right.sx > 0.65);
-    const snapLeft = edges.pressed("R_SNAP_L", inp.right.sx < -0.65);
-    let turnDelta = 0;
-    if (vrComfort.snapTurn) {
-      if (snapRight) turnDelta = -Math.PI / 6;else if (snapLeft) turnDelta = Math.PI / 6;
-    } else if (Math.abs(inp.right.sx) > 0.05) {
-      turnDelta = -inp.right.sx * 1.65 * dt;
-      movingAmt = Math.max(movingAmt, Math.abs(inp.right.sx) * 0.7);
-    }
-    if (turnDelta !== 0) {
-      camera.getWorldPosition(_vrHeadW);
-      const ox = rig.position.x - _vrHeadW.x;
-      const oz = rig.position.z - _vrHeadW.z;
-      const c = Math.cos(turnDelta),
-        s = Math.sin(turnDelta);
-      rig.position.x = _vrHeadW.x + (ox * c + oz * s);
-      rig.position.z = _vrHeadW.z + (-ox * s + oz * c);
-      rig.rotation.y += turnDelta;
-    }
-
-    // 8. Right Thumbstick Forward -> Parabolic Teleport Arc (release to teleport!)
-    const rCtrl = ctrlMapRef.current.right || gl.xr.getController(1);
-    const aimTeleport = inp.right.sy < -0.58 && !vrAerial;
-    if (aimTeleport && rCtrl) {
-      teleportingRef.current = true;
-      teleportHitRef.current = teleportVis.update(rCtrl, groundMeters);
-    } else if (teleportingRef.current) {
-      teleportingRef.current = false;
-      teleportVis.hide();
-      if (teleportHitRef.current) {
-        teleportRigTo(teleportHitRef.current.x, teleportHitRef.current.z, null, false);
-        teleportHitRef.current = null;
+      // 3. Left X -> toggle Aerial Overview (+26 m above canopy) <-> Ground Walk (1:1)
+      if (edges.pressed("L_X", inp.left.btnPrimary)) {
+        const nextAerial = !vrAerial;
+        setVrAerial(nextAerial);
+        camera.getWorldPosition(_vrHeadW);
+        const gh = groundMeters(_vrHeadW.x, _vrHeadW.z);
+        if (gh !== null) rig.position.y = nextAerial ? gh + 26 : gh;
       }
-    }
 
-    // 9. Right Controller Laser -> Interactive 3D VR Tablet raycast (hover, click, slider drag)
-    const trigJustPressed = edges.pressed("R_TRIG", inp.right.trigger);
-    if (panelOpenRef.current && vrPanel.mesh.visible && rCtrl) {
-      rCtrl.getWorldPosition(_vrRayOrigin);
-      rCtrl.getWorldQuaternion(_vrRayQuat);
-      _vrRayDir.set(0, 0, -1).applyQuaternion(_vrRayQuat).normalize();
-      raycaster.set(_vrRayOrigin, _vrRayDir);
-      const hits = raycaster.intersectObject(vrPanel.mesh, false);
-      if (hits.length && hits[0].uv) {
-        rightLaser.setHit(hits[0].distance, inp.right.trigger ? "#4ade80" : "#38bdf8");
-        vrPanel.setHover(hits[0].uv, inp.right.trigger, trigJustPressed);
+      // 4. Right A -> instant Teleport to Stem Canker Close-up (1.15 m facing hero pine)
+      if (edges.pressed("R_A", inp.right.btnPrimary) && onQuickCanker) {
+        onQuickCanker();
+      }
+
+      // 5. Right B -> cycle Guided Infestation Trail stops
+      if (edges.pressed("R_B", inp.right.btnSecondary) && onNextTrailStop) {
+        onNextTrailStop();
+      }
+
+      // 6. Left Thumbstick -> smooth head-directed walk (or aerial flight)
+      let movingAmt = 0;
+      if (Math.abs(inp.left.sx) > 0.01 || Math.abs(inp.left.sy) > 0.01) {
+        camera.getWorldDirection(_vrHeadDir);
+        _vrHeadDir.y = 0;
+        if (_vrHeadDir.lengthSq() > 1e-4) _vrHeadDir.normalize();
+        const rightX = -_vrHeadDir.z,
+          rightZ = _vrHeadDir.x;
+        const baseSpeed = vrComfort.fastWalk ? 5.2 : 2.6;
+        const speed = vrAerial ? baseSpeed * 3.2 : baseSpeed;
+        const fwd = -inp.left.sy;
+        const strafe = inp.left.sx;
+        rig.position.x += (_vrHeadDir.x * fwd + rightX * strafe) * speed * dt;
+        rig.position.z += (_vrHeadDir.z * fwd + rightZ * strafe) * speed * dt;
+        camera.getWorldPosition(_vrHeadW);
+        const gh = groundMeters(_vrHeadW.x, _vrHeadW.z);
+        if (gh !== null) {
+          const targetY = vrAerial ? gh + 26 : gh;
+          rig.position.y += (targetY - rig.position.y) * Math.min(1, dt * 10);
+        }
+        movingAmt = Math.min(1, Math.hypot(fwd, strafe));
+      }
+
+      // 7. Right Thumbstick Left/Right -> Snap Turn (+-30 deg) or Smooth Turn around head XZ
+      const snapRight = edges.pressed("R_SNAP_R", inp.right.sx > 0.65);
+      const snapLeft = edges.pressed("R_SNAP_L", inp.right.sx < -0.65);
+      let turnDelta = 0;
+      if (vrComfort.snapTurn) {
+        if (snapRight) turnDelta = -Math.PI / 6;else if (snapLeft) turnDelta = Math.PI / 6;
+      } else if (Math.abs(inp.right.sx) > 0.05) {
+        turnDelta = -inp.right.sx * 1.65 * dt;
+        movingAmt = Math.max(movingAmt, Math.abs(inp.right.sx) * 0.7);
+      }
+      if (turnDelta !== 0) {
+        camera.getWorldPosition(_vrHeadW);
+        const ox = rig.position.x - _vrHeadW.x;
+        const oz = rig.position.z - _vrHeadW.z;
+        const c = Math.cos(turnDelta),
+          s = Math.sin(turnDelta);
+        rig.position.x = _vrHeadW.x + (ox * c + oz * s);
+        rig.position.z = _vrHeadW.z + (-ox * s + oz * c);
+        rig.rotation.y += turnDelta;
+      }
+
+      // 8. Right Thumbstick Forward -> Parabolic Teleport Arc (release to teleport!)
+      const rCtrl = ctrlMapRef.current.right || gl.xr.getController(1);
+      const aimTeleport = inp.right.sy < -0.58 && !vrAerial;
+      if (aimTeleport && rCtrl) {
+        teleportingRef.current = true;
+        teleportHitRef.current = teleportVis.update(rCtrl, groundMeters);
+      } else if (teleportingRef.current) {
+        teleportingRef.current = false;
+        teleportVis.hide();
+        if (teleportHitRef.current) {
+          teleportRigTo(teleportHitRef.current.x, teleportHitRef.current.z, null, false);
+          teleportHitRef.current = null;
+        }
+      }
+
+      // 9. Right Controller Laser -> Interactive 3D VR Tablet raycast (hover, click, slider drag)
+      const trigJustPressed = edges.pressed("R_TRIG", inp.right.trigger);
+      if (panelOpenRef.current && vrPanel.mesh.visible && rCtrl) {
+        rCtrl.getWorldPosition(_vrRayOrigin);
+        rCtrl.getWorldQuaternion(_vrRayQuat);
+        _vrRayDir.set(0, 0, -1).applyQuaternion(_vrRayQuat).normalize();
+        raycaster.set(_vrRayOrigin, _vrRayDir);
+        const hits = raycaster.intersectObject(vrPanel.mesh, false);
+        if (hits.length && hits[0].uv) {
+          rightLaser.setHit(hits[0].distance, inp.right.trigger ? "#4ade80" : "#38bdf8");
+          vrPanel.setHover(hits[0].uv, inp.right.trigger, trigJustPressed);
+        } else {
+          rightLaser.setIdle(5, "#38bdf8");
+          vrPanel.setHover(null, inp.right.trigger, false);
+        }
       } else {
-        rightLaser.setIdle(5, "#38bdf8");
-        vrPanel.setHover(null, inp.right.trigger, false);
+        rightLaser.setIdle(4, "#38bdf8");
       }
-    } else {
-      rightLaser.setIdle(4, "#38bdf8");
-    }
 
-    // 10. Comfort Vignette smooth ramp
-    const targetVig = vrComfort.vignette ? movingAmt : 0;
-    vigLevelRef.current += (targetVig - vigLevelRef.current) * Math.min(1, dt * 8);
-    vignette.setIntensity(vigLevelRef.current);
+      // 10. Comfort Vignette smooth ramp
+      const targetVig = vrComfort.vignette ? movingAmt : 0;
+      vigLevelRef.current += (targetVig - vigLevelRef.current) * Math.min(1, dt * 8);
+      vignette.setIntensity(vigLevelRef.current);
+    } catch (err) {
+      // Never let an XR input quirk abort R3F's gl.render(scene, camera)
+    }
   });
   return /*#__PURE__*/React.createElement("group", {
     ref: rigRef
@@ -6463,7 +6468,7 @@ function App() {
     snapTurn: true,
     vignette: true,
     fastWalk: false,
-    foveation: true
+    foveation: false
   });
   useEffect(() => {
     checkXRSupport().then(setXrSupport);
@@ -8060,17 +8065,22 @@ function App() {
       inset: 0
     }
   }, anchor && viewCells.length > 0 && /*#__PURE__*/React.createElement(Canvas, {
-    dpr: vrActive ? 1 : [1, 1.5],
+    dpr: [1, 1.5],
     camera: {
       position: [120, 85, 120],
       fov: 55,
       near: 0.12,
       far: 2800
     }
-    // (stand-vr 1) Standard depth buffer (no logarithmicDepthBuffer) for Quest 3 Early-Z stereo speed
+    // (stand-vr 3) Quest 3 WebXR fixes:
+    //  - xrCompatible: true at context creation prevents CONTEXT_LOST_WEBGL on Enter VR
+    //  - antialias: false avoids Three.js r160 XRProjectionLayer samples:4 black screen on Quest 3
+    //  - constant dpr avoids calling setSize/setPixelRatio during active XR presentation
+    //  - standard depth buffer (no logarithmicDepthBuffer) for Adreno Early-Z speed
     ,
     gl: {
-      antialias: true,
+      antialias: false,
+      xrCompatible: true,
       powerPreference: "high-performance"
     },
     shadows: true
