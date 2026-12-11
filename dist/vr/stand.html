@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand-vr 1 (2026-12-11) -->
+<!-- build: stand-vr 2 (2026-12-11) -->
 <!-- Pixel-art spruce favicon (inline SVG data URI, c20) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23e2f3e8%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Forest Stand (Quest 3)</title>
@@ -7152,7 +7152,7 @@ function App() {
       } else {
         // (stand-vr 1) Auto-load Kemijärvi fertile pure pine case study so Quest 3
         // users can tap "Enter VR" immediately and land inside an active forest stand!
-        applyCaseStudy(OPEN_DATA_CASE_STUDIES[0]);
+        openCaseStudy(OPEN_DATA_CASE_STUDIES[0]);
       }
     } catch (e) {}
   }, []);
@@ -7748,8 +7748,8 @@ function App() {
           id: "cs-" + cs.id,
           label: cs.title.split(" · ")[0],
           sub: cs.title.split(" · ")[1] || cs.badge,
-          active: activeCase === cs.id,
-          onClick: () => applyCaseStudy(cs)
+          active: !!(selStand && String(selStand.id) === cs.fid),
+          onClick: () => openCaseStudy(cs)
         }))
       });
       stRows.push({
@@ -7759,8 +7759,8 @@ function App() {
           id: "cs-" + cs.id,
           label: cs.title.split(" · ")[0],
           sub: cs.title.split(" · ")[1] || cs.badge,
-          active: activeCase === cs.id,
-          onClick: () => applyCaseStudy(cs)
+          active: !!(selStand && String(selStand.id) === cs.fid),
+          onClick: () => openCaseStudy(cs)
         }))
       });
       stRows.push({
@@ -7912,7 +7912,7 @@ function App() {
           label: rust.trail ? "Trail: ON" : "Walk Trail",
           active: rust.trail,
           accent: "#0d9488",
-          onClick: () => rust.trail ? stopInfestationTrail() : startInfestationTrail(null)
+          onClick: () => rust.trail ? exitInfestationTrail() : startInfestationTrail(null)
         }, {
           id: "r-s1",
           label: "Stop 1",
@@ -8046,7 +8046,7 @@ function App() {
       rows: stRows
     };
     // eslint-disable-next-line
-  }, [selStand, rust, rustMeta, vrTab, vrAerial, vrComfort, cankerInspect, activeCase, standOp, shadowsOn, skyOn, placeName]);
+  }, [selStand, rust, rustMeta, vrTab, vrAerial, vrComfort, cankerInspect, standOp, shadowsOn, skyOn, placeName]);
   return /*#__PURE__*/React.createElement("div", {
     style: {
       width: "100%",
@@ -8190,7 +8190,7 @@ function App() {
     style: {
       position: "absolute",
       left: "50%",
-      bottom: 18,
+      bottom: 46,
       transform: "translateX(-50%)",
       zIndex: 60,
       display: "flex",

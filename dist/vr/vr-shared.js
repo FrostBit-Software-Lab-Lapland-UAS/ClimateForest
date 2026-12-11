@@ -28,6 +28,10 @@ export async function startXRSession(gl, { mode = "immersive-vr", foveation = 1.
     if (!navigator.xr) throw new Error("WebXR is not available in this browser");
     const supported = await navigator.xr.isSessionSupported(mode);
     if (!supported) throw new Error(`${mode} is not supported on this device`);
+    const ctx = gl.getContext ? gl.getContext() : null;
+    if (ctx && typeof ctx.makeXRCompatible === "function") {
+      try { await ctx.makeXRCompatible(); } catch {}
+    }
     const optionalFeatures = ["local-floor", "bounded-floor"];
     if (mode === "immersive-ar") optionalFeatures.push("dom-overlay");
     const session = await navigator.xr.requestSession(mode, { optionalFeatures });
