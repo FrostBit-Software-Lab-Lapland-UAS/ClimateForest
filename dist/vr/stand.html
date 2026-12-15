@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: stand-vr 10 (2026-12-11) -->
+<!-- build: stand-vr 11 (2026-12-15) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Forest Stand (Quest 3)</title>
 <script type="importmap">
@@ -59,6 +59,7 @@
     font-size: 12px; color: #93c5fd; text-decoration: none;
     padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(147, 197, 253, 0.35);
   }
+  .pill-link.active { background: #166534; color: #f0fdf4; border-color: #4ade80; font-weight: 700; }
   #vr-err { display: none; font-size: 12px; color: #fecaca; background: rgba(127, 29, 29, 0.94); padding: 5px 12px; border-radius: 8px; }
   #vr-diag { display: none; font-size: 11px; color: #bae6fd; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(56, 189, 248, 0.45); padding: 4px 10px; border-radius: 8px; font-family: monospace; }
   .hide-in-vr { transition: opacity 0.15s ease; }
@@ -81,8 +82,11 @@
 <div id="vr-bar" class="hide-in-vr">
   <div id="vr-pill">
     <button id="btn-vr" disabled>Loading Stand…</button>
-    <span id="vr-ready">Checking WebXR · v10</span>
-    <a id="link-2d" class="pill-link" href="../stand.html">2D Stand</a>
+    <span id="vr-ready">Checking WebXR · v11</span>
+    <a id="link-map" class="pill-link" href="map.html">Regional</a>
+    <a id="link-index" class="pill-link" href="index.html">Stands</a>
+    <span class="pill-link active">Stand</span>
+    <a id="link-2d" class="pill-link" href="../stand.html">2D</a>
   </div>
   <div id="vr-err"></div>
   <div id="vr-diag"></div>
@@ -96,7 +100,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as GeoTIFF from "geotiff";
-import { checkXRSupport, createXRRenderer, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, createVRPanel, createBillboardMesh } from "./vr-shared.js?v=10";
+import { checkXRSupport, createXRRenderer, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, createVRPanel, createBillboardMesh } from "./vr-shared.js?v=12";
 
 // ---------------- constants & config ----------------
 const CELL_M = 500;
@@ -194,6 +198,8 @@ const elCaseRow = document.getElementById("case-row");
 const elStatus = document.getElementById("status-line");
 const btnVR = document.getElementById("btn-vr");
 const elReady = document.getElementById("vr-ready");
+const elLinkMap = document.getElementById("link-map");
+const elLinkIndex = document.getElementById("link-index");
 const elLink2D = document.getElementById("link-2d");
 const elErr = document.getElementById("vr-err");
 const elDiag = document.getElementById("vr-diag");
@@ -1173,6 +1179,8 @@ let apiKey = "";
 let anchor = null; // { e, n, h }
 let loadedCells = []; // [{ key, i, j, dem, forests, streams }]
 let selStand = null;
+let curLat = OPEN_DATA_CASE_STUDIES[0].lat;
+let curLon = OPEN_DATA_CASE_STUDIES[0].lon;
 let curCaseId = OPEN_DATA_CASE_STUDIES[0].id;
 let placeName = OPEN_DATA_CASE_STUDIES[0].place;
 let standOp = "none"; // "none" | "thin"
@@ -1834,6 +1842,42 @@ function exitVR() {
   const s = renderer.xr.getSession();
   if (s) s.end().catch(() => {});
 }
+function navigateVR(url) {
+  const s = renderer.xr.getSession();
+  if (s) s.end().catch(() => {}).finally(() => {
+    window.location.href = url;
+  });else window.location.href = url;
+}
+function navCoordsQ() {
+  return `?lat=${curLat.toFixed(6)}&lon=${curLon.toFixed(6)}`;
+}
+function levelButtonsRow() {
+  return {
+    type: "buttons",
+    height: 44,
+    items: [{
+      id: "lvl-map",
+      label: "Regional Map",
+      onClick: () => navigateVR("map.html" + navCoordsQ())
+    }, {
+      id: "lvl-idx",
+      label: "Stands Terrain",
+      onClick: () => navigateVR("index.html" + navCoordsQ())
+    }, {
+      id: "lvl-std",
+      label: "1:1 Stand",
+      active: true,
+      accent: "#15803d",
+      onClick: () => {}
+    }, {
+      id: "vr-exit",
+      label: "Exit VR",
+      bg: "#7f1d1d",
+      border: "#ef4444",
+      onClick: exitVR
+    }]
+  };
+}
 function redrawVRPanel() {
   const sp = selStand && selStand.properties || {};
   const st = rustMeta && rustMeta.stats || null;
@@ -1865,7 +1909,7 @@ function redrawVRPanel() {
     });
     rows.push({
       type: "buttons",
-      height: 56,
+      height: 50,
       items: [{
         id: "vr-canker",
         label: "Inspect Stem Canker",
@@ -1892,7 +1936,7 @@ function redrawVRPanel() {
     });
     rows.push({
       type: "buttons",
-      height: 54,
+      height: 48,
       items: OPEN_DATA_CASE_STUDIES.slice(0, 2).map(cs => ({
         id: "cs-" + cs.id,
         label: cs.short,
@@ -1903,7 +1947,7 @@ function redrawVRPanel() {
     });
     rows.push({
       type: "buttons",
-      height: 54,
+      height: 48,
       items: OPEN_DATA_CASE_STUDIES.slice(2, 4).map(cs => ({
         id: "cs-" + cs.id,
         label: cs.short,
@@ -1914,7 +1958,7 @@ function redrawVRPanel() {
     });
     rows.push({
       type: "buttons",
-      height: 46,
+      height: 42,
       items: [{
         id: "vr-center",
         label: "Center in Stand",
@@ -1931,14 +1975,13 @@ function redrawVRPanel() {
           standOp = standOp === "thin" ? "none" : "thin";
           applyRustAndBuildScene();
         }
-      }, {
-        id: "vr-exit",
-        label: "Exit VR",
-        bg: "#7f1d1d",
-        border: "#ef4444",
-        onClick: exitVR
       }]
     });
+    rows.push({
+      type: "section",
+      label: "VR View Levels (Regional → Stands → Stand)"
+    });
+    rows.push(levelButtonsRow());
   } else if (vrTab === "rust") {
     rows.push({
       type: "buttons",
@@ -2152,14 +2195,13 @@ function redrawVRPanel() {
           }
           redrawVRPanel();
         }
-      }, {
-        id: "c-exit2",
-        label: "Exit VR",
-        bg: "#7f1d1d",
-        border: "#ef4444",
-        onClick: exitVR
       }]
     });
+    rows.push({
+      type: "section",
+      label: "VR View Levels (Regional → Stands → Stand)"
+    });
+    rows.push(levelButtonsRow());
   }
   vrPanel.draw({
     title: "ClimateForest VR — Forest Stand",
@@ -2210,8 +2252,13 @@ async function loadStandAt(lat, lon, fid, label) {
   setStatus("Fetching 2 m DEM & Metsäkeskus WFS stand…");
   btnVR.disabled = true;
   btnVR.textContent = "Loading Stand…";
+  curLat = lat;
+  curLon = lon;
   placeName = label || `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E`;
-  elLink2D.href = `../stand.html?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}` + (fid ? `&fid=${encodeURIComponent(fid)}` : "");
+  const qLL = `?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}`;
+  elLinkMap.href = "map.html" + qLL;
+  elLinkIndex.href = "index.html" + qLL;
+  elLink2D.href = `../stand.html${qLL}` + (fid ? `&fid=${encodeURIComponent(fid)}` : "");
   try {
     await siteCfgReady;
     if (!apiKey) {
@@ -2533,7 +2580,7 @@ btnVR.onclick = async () => {
         hideEls.forEach(el => {
           el.style.display = "";
         });
-        setDiag(`v10 XR diag: frames=${xrDiag.frames} xrFrames=${xrDiag.xrFrames} ctxLost=${xrDiag.ctxLost} rig=[${xrDiag.rig}]${xrDiag.err ? " err=" + xrDiag.err : ""}`);
+        setDiag(`v11 XR diag: frames=${xrDiag.frames} xrFrames=${xrDiag.xrFrames} ctxLost=${xrDiag.ctxLost} rig=[${xrDiag.rig}]${xrDiag.err ? " err=" + xrDiag.err : ""}`);
       }
     });
   } catch (e) {
@@ -2548,7 +2595,7 @@ btnVR.onclick = async () => {
 
 // ---------------- Startup ----------------
 checkXRSupport().then(sup => {
-  elReady.textContent = sup.vr ? "WebXR Ready · True 1:1 Stereo · v10" : "Desktop Preview · Open in Quest 3 Browser · v10";
+  elReady.textContent = sup.vr ? "WebXR Ready · True 1:1 Stereo · v11" : "Desktop Preview · Open in Quest 3 Browser · v11";
 });
 const params = new URLSearchParams(window.location.search);
 const pLat = parseFloat(params.get("lat"));

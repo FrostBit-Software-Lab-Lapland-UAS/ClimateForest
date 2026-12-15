@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- build: index-vr 1 (2026-12-11) -->
+<!-- build: index-vr 2 (2026-12-15) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233d8a45%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%232f6b33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%231e4d2b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236b4423%22%2F%3E%3C%2Fsvg%3E" />
 <title>ClimateForest VR — Close-Up Terrain (Quest 3)</title>
 <script type="importmap">
@@ -77,6 +77,7 @@
     font-size: 12px; color: #93c5fd; text-decoration: none;
     padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(147, 197, 253, 0.35);
   }
+  .pill-link.active { background: #0369a1; color: #f0f9ff; border-color: #38bdf8; font-weight: 700; }
   #vr-err { display: none; font-size: 12px; color: #fecaca; background: rgba(127, 29, 29, 0.94); padding: 5px 12px; border-radius: 8px; }
   #vr-diag { display: none; font-size: 11px; color: #bae6fd; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(56, 189, 248, 0.45); padding: 4px 10px; border-radius: 8px; font-family: monospace; }
 </style>
@@ -102,9 +103,11 @@
 <div id="vr-bar" class="hide-in-vr">
   <div id="vr-pill">
     <button id="btn-vr" disabled>Loading Terrain…</button>
-    <span id="vr-ready">Checking WebXR · v1</span>
-    <a id="link-stand" class="pill-link" href="stand.html">Stand VR</a>
-    <a id="link-2d" class="pill-link" href="../index.html">2D View</a>
+    <span id="vr-ready">Checking WebXR · v2</span>
+    <a id="link-map" class="pill-link" href="map.html">Regional</a>
+    <span class="pill-link active">Stands</span>
+    <a id="link-stand" class="pill-link" href="stand.html">Stand</a>
+    <a id="link-2d" class="pill-link" href="../index.html">2D</a>
   </div>
   <div id="vr-err"></div>
   <div id="vr-diag"></div>
@@ -121,7 +124,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as GeoTIFF from "geotiff";
-import { checkXRSupport, createXRRenderer, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, createVRPanel } from "./vr-shared.js?v=11";
+import { checkXRSupport, createXRRenderer, startXRSession, createEdgeTracker, readQuestInput, buildControllerGripVisual, buildLaserVisual, buildTeleportVisuals, createVRPanel } from "./vr-shared.js?v=12";
 
 // ---------------- constants & config ----------------
 const CELL_M = 500;
@@ -198,6 +201,8 @@ const elSelOpen = document.getElementById("sel-open");
 const elStatus = document.getElementById("status-line");
 const btnVR = document.getElementById("btn-vr");
 const elReady = document.getElementById("vr-ready");
+const elLinkMap = document.getElementById("link-map");
+const elLinkStand = document.getElementById("link-stand");
 const elLink2D = document.getElementById("link-2d");
 const elErr = document.getElementById("vr-err");
 const elDiag = document.getElementById("vr-diag");
@@ -1085,6 +1090,7 @@ function updateSelectedUI() {
   elSelTitle.textContent = `${sp} · ${selStand.id || "Stand"}`;
   elSelMeta.textContent = `Area: ${p.AREA ? Number(p.AREA).toFixed(2) + " ha" : "—"} · Height: ${p.MEANHEIGHT ? Number(p.MEANHEIGHT).toFixed(1) + " m" : "—"} · Stems: ${p.STEMCOUNT ? Math.round(Number(p.STEMCOUNT)) + "/ha" : "—"} · Mix: ${Math.round((p.PROPORTIONPINE || 0) * mul)}/${Math.round((p.PROPORTIONSPRUCE || 0) * mul)}/${Math.round((p.PROPORTIONOTHER || 0) * mul)}%`;
   elSelOpen.href = getStandUrl(selStand);
+  elLinkStand.href = getStandUrl(selStand);
 }
 
 // 2D desktop click-to-pick stand
@@ -1149,7 +1155,10 @@ async function loadLocation(lat, lon, label, placeId = "") {
   curPlaceId = placeId;
   placeName = label || `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E`;
   elSub.textContent = placeName;
-  elLink2D.href = `../index.html?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}`;
+  const qLL = `?lat=${lat.toFixed(6)}&lon=${lon.toFixed(6)}`;
+  elLinkMap.href = "map.html" + qLL;
+  elLinkStand.href = "stand.html" + qLL;
+  elLink2D.href = `../index.html${qLL}`;
   for (const b of elPlaceRow.querySelectorAll(".place-btn")) b.classList.toggle("active", b.dataset.id === placeId);
   btnVR.disabled = true;
   btnVR.textContent = "Loading Terrain…";
@@ -1238,6 +1247,41 @@ for (const pl of PLACES) {
 function exitVR() {
   const s = renderer.xr.getSession();
   if (s) s.end().catch(() => {});
+}
+function navigateVR(url) {
+  const s = renderer.xr.getSession();
+  if (s) s.end().catch(() => {}).finally(() => {
+    window.location.href = url;
+  });else window.location.href = url;
+}
+function levelButtonsRow() {
+  const qLL = `?lat=${curLat.toFixed(6)}&lon=${curLon.toFixed(6)}`;
+  const standUrl = selStand ? getStandUrl(selStand) : "stand.html" + qLL;
+  return {
+    type: "buttons",
+    height: 46,
+    items: [{
+      id: "lvl-map",
+      label: "Regional Map",
+      onClick: () => navigateVR("map.html" + qLL)
+    }, {
+      id: "lvl-idx",
+      label: "Stands Terrain",
+      active: true,
+      accent: "#0369a1",
+      onClick: () => {}
+    }, {
+      id: "lvl-std",
+      label: selStand ? "1:1 Selected Stand" : "1:1 Stand",
+      onClick: () => navigateVR(standUrl)
+    }, {
+      id: "vr-exit",
+      label: "Exit VR",
+      bg: "#7f1d1d",
+      border: "#ef4444",
+      onClick: exitVR
+    }]
+  };
 }
 function redrawVRPanel() {
   const sp = selStand && selStand.properties || null;
@@ -1349,25 +1393,10 @@ function redrawVRPanel() {
       }]
     });
     rows.push({
-      type: "buttons",
-      height: 46,
-      items: [{
-        id: "go-stand-def",
-        label: "Open Stand VR (Kemijärvi)",
-        onClick: () => {
-          const s = renderer.xr.getSession();
-          if (s) s.end().catch(() => {}).finally(() => {
-            window.location.href = "stand.html";
-          });else window.location.href = "stand.html";
-        }
-      }, {
-        id: "vr-exit",
-        label: "Exit VR",
-        bg: "#7f1d1d",
-        border: "#ef4444",
-        onClick: exitVR
-      }]
+      type: "section",
+      label: "VR View Levels (Regional → Stands → Stand)"
     });
+    rows.push(levelButtonsRow());
   } else if (vrTab === "places") {
     rows.push({
       type: "section",
@@ -1432,14 +1461,13 @@ function redrawVRPanel() {
           }
           redrawVRPanel();
         }
-      }, {
-        id: "c-exit2",
-        label: "Exit VR",
-        bg: "#7f1d1d",
-        border: "#ef4444",
-        onClick: exitVR
       }]
     });
+    rows.push({
+      type: "section",
+      label: "VR View Levels (Regional → Stands → Stand)"
+    });
+    rows.push(levelButtonsRow());
   }
   vrPanel.draw({
     title: "ClimateForest VR — Close-Up Terrain",
@@ -1684,7 +1712,7 @@ btnVR.onclick = async () => {
         hideEls.forEach(el => {
           el.style.display = "";
         });
-        setDiag(`index-vr v1 diag: frames=${xrDiag.frames} xrFrames=${xrDiag.xrFrames} ctxLost=${xrDiag.ctxLost} rig=[${xrDiag.rig}]${xrDiag.err ? " err=" + xrDiag.err : ""}`);
+        setDiag(`index-vr v2 diag: frames=${xrDiag.frames} xrFrames=${xrDiag.xrFrames} ctxLost=${xrDiag.ctxLost} rig=[${xrDiag.rig}]${xrDiag.err ? " err=" + xrDiag.err : ""}`);
       }
     });
   } catch (e) {
@@ -1699,7 +1727,7 @@ btnVR.onclick = async () => {
 
 // ---------------- Startup ----------------
 checkXRSupport().then(sup => {
-  elReady.textContent = sup.vr ? "WebXR Ready · Drone + 1:1 Walk · v1" : "Desktop Preview · Open in Quest 3 Browser · v1";
+  elReady.textContent = sup.vr ? "WebXR Ready · Drone + 1:1 Walk · v2" : "Desktop Preview · Open in Quest 3 Browser · v2";
 });
 const params = new URLSearchParams(window.location.search);
 const pLat = parseFloat(params.get("lat"));

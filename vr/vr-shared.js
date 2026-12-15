@@ -170,17 +170,19 @@ export function buildLaserVisual(color = "#38bdf8", defaultLen = 6) {
     new THREE.Vector3(0, 0, -1),
   ]);
   const lineMat = new THREE.LineBasicMaterial({
-    color, transparent: true, opacity: 0.78, depthWrite: false,
+    color, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false,
   });
   const line = new THREE.Line(lineGeo, lineMat);
   line.scale.z = defaultLen;
+  line.renderOrder = 980;
   group.add(line);
 
   const dot = new THREE.Mesh(
     new THREE.SphereGeometry(0.009, 10, 8),
-    new THREE.MeshBasicMaterial({ color: "#ffffff" })
+    new THREE.MeshBasicMaterial({ color: "#ffffff", depthTest: false, depthWrite: false })
   );
   dot.visible = false;
+  dot.renderOrder = 981;
   group.add(dot);
 
   return {
@@ -391,9 +393,10 @@ export function createBillboardMesh({ title, sub = "", color = "#f97316", widthM
   const heightM = widthM * (H / W);
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(widthM, heightM),
-    new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false })
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false })
   );
-  mesh.renderOrder = 20;
+  mesh.renderOrder = 900;
+  mesh.frustumCulled = false;
   return {
     mesh,
     dispose() {
@@ -418,16 +421,20 @@ export function createVRPanel({ widthM = 0.66, heightM = 0.45, pxW = 1024, pxH =
   texture.anisotropy = 8;
 
   const geo = new THREE.PlaneGeometry(widthM, heightM);
-  const mat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide });
+  const mat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = "vr-ui-panel";
+  mesh.renderOrder = 950;
+  mesh.frustumCulled = false;
 
   // Subtle dark bezel behind panel so edges look solid in stereo
   const bezel = new THREE.Mesh(
     new THREE.PlaneGeometry(widthM + 0.016, heightM + 0.016),
-    new THREE.MeshBasicMaterial({ color: "#0f172a", side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: "#0f172a", side: THREE.DoubleSide, depthTest: false, depthWrite: false })
   );
   bezel.position.z = -0.002;
+  bezel.renderOrder = 949;
+  bezel.frustumCulled = false;
   mesh.add(bezel);
 
   let hitBoxes = []; // { id, type, x, y, w, h, item }
