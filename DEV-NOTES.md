@@ -64,3 +64,26 @@ Condensed developer notes from terrain-viewer development sessions. Newest first
 3. Syntax-check compiled `dist/*.html` modules (`node --check`) and verify UTF-8 integrity (no mojibake, Finnish `ä`/`ö` intact).
 4. Update the timeline in `DEV-NOTES.md`, commit atomically, and push to `origin/main`.
 5. Deploy `dist/` to any static/PHP web host and verify the live build marker via `view-source`.
+
+## Planned Phase 5 — Northern Finland Moose Browsing Damage (*Hirvituhot*)
+
+Planned final phase (after Quest 3 VR Phases 3 `/vr/map.html` + Passthrough MR and 4 links/manuals): add Northern Finland moose (*Alces alces*) browsing damage scenarios alongside *Cronartium pini* blister rust in `stand.html` & `vr/stand.html`.
+
+### Verified open-data sources & ecological baseline
+- **Metsäkeskus WFS (`avoin.metsakeskus.fi`, CC BY 4.0, no key):** Live `v1:stand` sapling compartments (`DEVELOPMENTCLASS` `T1`/`T2`, `MEANHEIGHT`, `STEMCOUNT`, `PROPORTIONPINE/SPRUCE/OTHER`, `FERTILITYCLASS`) + `Taimikon varhaishoito` / `Taimikonhoito` grids. *(Individual landowner compensation polygons in *Hirvieläinvahinkoarviot* are not exposed in public WFS for privacy; aggregated ArcGIS/PowerBI maps live on `metsakeskus.fi`.)*
+- **Luke & Suomen riistakeskus:** NFI/VMI moose damage trends & species-shift statistics (`luonnonvaratieto.luke.fi`), downloadable Lapland *hirvitalousalue* boundaries (`riista.fi`), and 2024–2026 Lapland density targets (~13,639–19,831 moose total; highest Northern Finland densities **3.1–3.2 moose / 1,000 ha** in Lounais-Lappi, **≤ 2.4–2.5 / 1,000 ha** elsewhere in Lapland).
+- **Empirical parameters (*Nikula, Hallikainen, Jalkanen, Hyppönen & Mäkitalo 2008, Silva Fennica*; *Heikkilä & Härkönen 1993*):** Peak Scots pine leader-browsing window **0.75–2.99 m** (snow-protected below 0.75 m, leader escape above ~3 m); risk rises with lower elevation / higher effective temperature sum, overtopping broadleaf (birch/rowan) trees, heavy soil scarification, and low pine stem density; repeated browsing drives succession from Scots pine toward downy birch (*Betula pubescens*) or Norway spruce.
+
+### Verified live Metsäkeskus WFS Lapland sapling stands (CC BY 4.0)
+1. **Simo, Lounais-Lappi / Meri-Lappi (peak winter-range density):** `stand.37733016` (`lat=65.712713, lon=25.262895`) — 5.85 ha, `T2`, 2.12 m, 8 yr, 2,000/ha, 47% pine / 53% birch, mesic (`fert 3`).
+2. **Rovaniemi lowland valley — paired uncleaned vs. cleaned contrast:**
+   - Uncleaned thicket: `stand.28505604` (`lat=66.550326, lon=25.917915`) — 2.33 ha, `T2`, 2.77 m, 15 yr, 8,306/ha, 51% pine / 49% birch (`fert 4`).
+   - Adjacent cleaned pine: `stand.28505605` (`lat=66.551370, lon=25.910062`) — 4.35 ha, 3.68 m, 21 yr, 2,388/ha, 97% pine / 3% birch (`fert 4`).
+3. **Pello, Tornionjoki valley (sparse dry-heath high per-stem loss):** `stand.74363851` (`lat=66.783458, lon=24.042137`) — 1.50 ha, `T2`, 2.00 m, 10 yr, 1,600/ha, 48% pine / 52% birch, dry heath (`fert 5`).
+4. **Sodankylä, Central Lapland (post-browsing birch shift / deep-snow yard):** `stand.41374182` (`lat=67.423873, lon=26.651908`) — 6.30 ha, `T2`, 3.52 m, 21 yr, 1,400/ha, 35% pine / 65% birch (`fert 4`). *(Companion severely understocked sapling stand in Kemijärvi: `stand.74434050`, `lat=66.747594, lon=27.366516`, 1.51 ha, 3.22 m, 280/ha.)*
+
+### Planned simulation presets (Phase 5)
+- **Target Density (~2.0 moose / 1,000 ha):** 10–20% lateral shoot browsing on 1–3 m pines, <5% stem breakage, stand reaches 3 m escape height on schedule.
+- **Lounais-Lappi High Density (~3.2+ / 1,000 ha):** 35–55% leader browsing on 0.75–2.99 m pines, 15–25% stem snaps/forking, 2–5 yr height-growth delay, bushy/crooked crowns & bark stripping.
+- **Deep-Snow Winter Yard (*Talvilaidun*):** 65–85% pine damage with heavy stem breakage, mortality gaps, and 10–20 yr shift toward downy birch & understory spruce.
+- **Split-Stand Silvicultural Mitigations:** Timely broadleaf cleaning (removing overtopping birch while retaining non-competing low decoy browse) vs. uncleaned thicket, and high-density pine / site-adapted spruce-birch mix on mesic (`fert 3`) sites.
